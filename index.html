@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scholarly library | ArabicLiterature</title>
+<style>
+:root{--green:#21483b;--ink:#233d33;--muted:#687c70;--line:#d9dfd5;--paper:#faf8f2}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:var(--ink);font:15px/1.6 system-ui,Segoe UI,sans-serif}
+header{background:var(--green);padding:15px max(18px,calc((100vw - 1450px)/2));color:#fff}
+header a{color:#fff;text-decoration:none;font-weight:650;margin-right:25px}
+main{max-width:1450px;margin:30px auto;padding:0 18px}
+h1{font:normal 37px Georgia,serif;margin:0 0 7px}
+.muted{color:var(--muted)}.intro{max-width:980px}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr) 270px;gap:16px;margin-top:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.paper{background:var(--paper);min-height:68vh;padding:28px 35px}
+h2{font-size:17px;margin:0 0 14px}.title{font:normal 27px/1.6 "Amiri","Noto Naskh Arabic",serif;text-align:center;direction:rtl;margin:0}
+.byline{text-align:center;margin:2px 0 17px;font-size:13px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{padding:9px;width:100%;border:1px solid #b7c8bc;border-radius:8px;background:white}
+button{border:1px solid #b9c8bc;border-radius:8px;padding:8px 12px;background:#fff;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.48;cursor:default}.primary{background:var(--green);border-color:var(--green);color:white}
+label{font-size:12px;font-weight:650;display:block;margin:10px 0 4px}
+.controlrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0}
+.worklist{max-height:60vh;overflow:auto}.work{border:0;border-bottom:1px solid #edf0e9;border-radius:0;padding:11px 8px;text-align:left;width:100%;display:block}
+.work[aria-current=true]{background:#e5efe7;border-radius:8px}
+.work small{display:block;color:var(--muted);font-size:11px}
+.status{font-size:12px;color:var(--muted);margin:9px 0}
+.reading{direction:rtl;text-align:right;font:var(--arabic-font-size,26px)/2.05 "Amiri","Noto Naskh Arabic","Traditional Arabic",serif}
+.passage{margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.passage[lang=ar]{unicode-bidi:plaintext}
+.heading{font:normal 23px/1.8 "Amiri","Noto Naskh Arabic",serif;color:#315e49;text-align:center;margin:22px 0 10px}
+.meta{font:12px/1.4 system-ui,sans-serif;color:#879489;direction:ltr;text-align:left;border-top:1px solid #e7e8df;margin:14px 0 4px;padding-top:7px}
+.token{background:transparent;border:0;border-radius:3px;padding:0 1px;color:inherit;font:inherit;line-height:inherit}
+.token:hover,.token:focus-visible{background:#eddcae}
+.token.selected{background:#d3e8d9}
+.token.ambiguous{text-decoration:underline dotted #b17b2e;text-underline-offset:5px}
+.token.unresolved{border-bottom:1px dashed #a2a2a2}
+.editorial-marker{font:11px/1.2 system-ui,sans-serif;color:#8b9288;vertical-align:super;padding:0 3px}
+.candidates{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:12px}
+.candidates ol{padding-left:20px;margin:7px 0}
+.candidates li{margin-bottom:7px}
+.provisional{color:#996821;font-weight:600}
+.passage.verse{border-right:3px solid #b2c8b8;padding-right:15px;margin-right:10px}
+.word{border-top:1px solid var(--line);padding:10px 0}
+.word .surface{font:27px/1.7 "Amiri",serif;direction:rtl;text-align:right}
+.word dl{display:grid;grid-template-columns:90px 1fr;font-size:13px;gap:5px;margin:8px 0}
+.word dt{color:var(--muted)}.word dd{margin:0;overflow-wrap:anywhere}
+.warning{background:#f9f0db;border-radius:9px;padding:10px;font-size:12px}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+summary{cursor:pointer;font-weight:650}
+.loadmore{display:block;margin:20px auto}
+[hidden]{display:none!important}
+#notices{font-size:12px;color:var(--muted);margin-top:20px}
+@media(max-width:1100px){.layout{grid-template-columns:220px minmax(0,1fr)}.analysis{grid-column:2}.paper{padding:22px}}
+@media(max-width:700px){.layout{display:block}.layout>.panel{margin:14px 0}.worklist{max-height:260px}.reading{font-size:23px}.paper{padding:20px;min-height:unset}h1{font-size:30px}}
+</style><script src="./pages-reader.js"></script></head><body>
+<header><a href="index.html">ArabicLiterature · الأدب العربي</a><a id="searchLink" href="search.html">Corpus search</a><a id="historyLink" href="analysis-versions.html">Analysis history</a></header>
+<main><h1>Scholarly library</h1>
+<p id="libraryIntro" class="intro muted">Read indexed Arabic works continuously, explore provisional AAW2 morphological analyses, and propose scholarly corrections.</p>
+<div class="layout">
+<aside class="panel"><h2>Browse works</h2>
+<label for="filter">Title or author</label><input id="filter" placeholder="Search entire library">
+<label for="century">Century (AH)</label><select id="century"><option value="">All centuries</option></select>
+<label for="genre">Genre</label><select id="genre"><option value="">All genres</option></select>
+<div id="workstatus" class="status" role="status">Loading indexed works…</div><div id="works" class="worklist"></div>
+<div class="controlrow"><button id="prevworks" disabled>Previous</button><button id="nextworks" disabled>Next</button></div>
+</aside>
+<section class="panel paper" id="readingPanel"><h2 id="title" class="title">Choose a work</h2><p id="byline" class="muted byline"></p>
+<div class="controlrow"><span id="locator" class="status">—</span><label for="fontsize">Arabic font <select id="fontsize"><option value="23">Small</option><option value="26" selected>Medium</option><option value="30">Large</option><option value="34">Extra large</option></select></label></div>
+<div id="reading" class="reading" lang="ar" aria-live="polite"></div>
+<button class="primary loadmore" id="more" hidden>Continue reading</button><p id="notices" role="status">Only texts in the authorized reading index appear here.</p>
+</section>
+<aside class="panel analysis"><h2 id="analysisHeading">Word analysis</h2>
+<p id="analysisNotice" class="warning">These are form-level hypotheses, not verified contextual readings. Dotted underlining indicates ambiguity.</p>
+<div id="word" class="word">Select a word to see its analysis.</div>
+<details id="correctDetails"><summary>Suggest a correction</summary>
+<p id="proposalPolicy" class="muted" style="font-size:12px">Proposals are saved privately for later editorial review. No text or annotation is changed automatically.</p>
+<form id="correction"><label for="field">Correction type</label><select id="field">
+<option value="lemma">Lemma</option><option value="root">Root</option><option value="pos">Part of speech</option><option value="tokenization">Tokenization</option><option value="text">Text</option><option value="structure">Structure</option><option value="other">Other</option></select>
+<label for="suggestion">Suggested change</label><textarea id="suggestion" rows="2" maxlength="300" required></textarea>
+<label for="reason">Reason or supporting evidence</label><textarea id="reason" rows="3" maxlength="2000" required></textarea>
+<label for="reviewer">Name (optional)</label><input id="reviewer" maxlength="120">
+<div class="controlrow"><button type="submit" class="primary" id="submit" disabled>Submit for review</button></div>
+<div class="status" id="correctionstatus" role="status">Select a word, or choose text/structure for a work-level proposal.</div>
+</form></details></aside></div></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let listing=[],catalogTotal=0,offset=0,selectedWork=null,selectedWorkMeta=null,selectedSourceVersion="",nextStart=null,selectedToken=null,loadSerial=0,querySerial=0,debounce=null;
+const pages=window.aawPages;
+let deepLink=pages ? new URLSearchParams(location.search) : null;
+if(pages){
+ $("searchLink").hidden=$("historyLink").hidden=true;
+ $("proposalPolicy").textContent="Suggestions open in GitHub Issues. Their visibility follows the repository access settings.";
+ $("reviewer").hidden=true;
+ document.querySelector('label[for="reviewer"]').hidden=true;
+ $("submit").textContent="Open GitHub issue";
+}
+async function api(path,options){if(pages)return pages.read(path);const r=await fetch(path,options);const data=await r.json();if(!r.ok)throw Error(data.error||"Request failed");return data}
+// Human-facing rendering only. Keep raw AAW2 values unchanged in SQLite.
+// A segmented AAW2 value is NOT automatically a verified lexical lemma/root.
+function arabicCandidateDisplay(value){
+  if(typeof value!=="string"||!value.trim())return {display:"Not available",raw:value||"",segmented:false};
+  // @ separates analysis components, often including enclitics. The final
+  // component may be a possessive or object suffix, NOT the lexical lemma.
+  // Show ALL components in source order rather than selecting the last one.
+  const parts=value.split("@");
+  if(parts.length===1)return {display:value,raw:value,segmented:false};
+  return {display:parts.join(" + ")+" (segmented analysis)",
+    raw:value,segmented:true};
+}
+function readableRoot(value){
+  if(typeof value!=="string"||!value.trim())return "Not established";
+  if(value.includes("@"))return "Not established (segmented AAW2 value)";
+  return value;
+}
+// AAW2's POS field is a @-delimited *sequence* of morphological tags.
+// The f3lNN family identifies a verb-pattern class, not the inflected tense,
+// person, number or gender. The code alone must not imply such features.
+let posDefinitions={},posAliases={};
+if(!pages)Promise.all(["tools/aaw2_pos_registry.json","tools/aaw2_pos_extensions.json","tools/aaw2_pos_aliases.json"].map(path=>fetch(path).then(r=>{if(!r.ok)throw Error("POS registry unavailable");return r.json()}))).then(sources=>{
+ posDefinitions=Object.fromEntries(sources.slice(0,2).flatMap(data=>data.tags).map(row=>[row.code,row.definition_ar]));
+ posAliases=sources[2].aliases;
+ if(selectedToken)detail(selectedToken);
+}).catch(()=>{});
+function readablePos(value){
+ if(typeof value!=="string"||!value.trim())return "Not established";
+ return value.split("@").map(tag=>(posDefinitions[tag]||posDefinitions[posAliases[tag]]) ? tag+": "+(posDefinitions[tag]||posDefinitions[posAliases[tag]])+(posAliases[tag]?" (alias: "+posAliases[tag]+")":"") : "AAW2 tag "+tag+" (definition unavailable)").join(" + ");
+}
+function detail(token){
+selectedToken=token;const panel=$("word");panel.replaceChildren();
+if(!token){panel.textContent="Select a word to inspect its proposed reading.";return}
+const surface=document.createElement("div");surface.className="surface";surface.textContent=token.surface;panel.append(surface);
+if(token.analysis_published===false){
+  $("correctionstatus").textContent="Source token: "+token.id;
+  return;
+}
+for(const approved of token.approved_corrections||[]){
+  const box=document.createElement("p"), source=document.createElement("a");
+  box.textContent="Reviewed "+approved.field+": "+approved.value+" · ";
+  source.href=approved.issue;source.textContent="GitHub review";
+  box.append(source);panel.append(box);
+}
+if(token.source_reading){
+ const reading=token.source_reading,box=document.createElement("section"),heading=document.createElement("h3");
+ heading.textContent="Source-supported reading";box.append(heading);
+ const form=document.createElement("p");form.textContent=reading.surface_reading+" | dictionary lemma: "+reading.lemma+" | root: "+reading.root;box.append(form);
+ const explanation=document.createElement("p");explanation.textContent=reading.explanation;box.append(explanation);
+ const source=document.createElement("a");source.href=reading.reference_url;source.textContent=reading.reference;box.append(source);panel.append(box);
+}
+const baselineHeading=document.createElement("h3");baselineHeading.textContent="Original AAW2 dictionary hypothesis";panel.append(baselineHeading);
+const ambiguous=token.status==="ambiguous";
+const preferred=ambiguous&&Boolean(token.preferred_lemma);
+const lemmaRaw=preferred?token.preferred_lemma:token.lemma;
+const rootRaw=preferred?token.preferred_root:token.root;
+const posRaw=preferred?token.preferred_pos:token.pos;
+const parsedLemma=arabicCandidateDisplay(lemmaRaw);
+const parsedRoot=arabicCandidateDisplay(rootRaw);
+const dl=document.createElement("dl");
+for(const [k,v] of [
+    ["Lemma",parsedLemma.segmented?"Not isolated from AAW2 segments":parsedLemma.display],
+    ...(parsedLemma.segmented?[["Dictionary lemma + clitics (not inflected surface)",parsedLemma.display]]:[]),
+    ["Root",parsedRoot.segmented?"Not isolated from AAW2 segments":readableRoot(rootRaw)],
+    ["Morphology",readablePos(posRaw)],
+    ["Status",token.status],
+    ["Scope",token.analysis_scope==="normalized_form_not_context_disambiguated"?
+      "Form-level; not context-verified":(token.analysis_scope||"Unreviewed")]
+]){
+const dt=document.createElement("dt");dt.textContent=k;
+const dd=document.createElement("dd");dd.textContent=v;
+if(preferred&&["Lemma","Root","Morphology"].includes(k))dd.title="Provisional AAW2 preference; not context-verified";
+dl.append(dt,dd)}
+panel.append(dl);
+if(token.structured_analysis&&token.structured_analysis.stem){
+ const analysis=token.structured_analysis, structure=document.createElement("p");
+ structure.textContent="Segmented lexical host: "+analysis.stem.lemma+
+   " | root: "+(analysis.stem.root||"Not isolated")+
+   " | segments: "+analysis.segments.map(s=>s.lemma+" ("+(s.pos_definition?s.pos_definition.definition_ar:s.role)+")").join(" + ");
+ panel.append(structure);
+}
+if(token.contextual_ranking){
+ const rank=token.contextual_ranking, box=document.createElement("section");
+ const heading=document.createElement("h3");heading.textContent="Contextual suggestion (experimental)";box.append(heading);
+ const note=document.createElement("p");
+ note.textContent=rank.suggestion?arabicCandidateDisplay(rank.suggestion.lemma).display+" | "+readablePos(rank.suggestion.pos):
+    (rank.reason==="tied_rule_preferences"?"Several candidates share the same rule preference; no selection.":"No contextual preference established.");
+ box.append(note);
+ if(rank.lexical_suggestion){const lexical=document.createElement("p"),reading=rank.lexical_suggestion;
+ lexical.textContent="Shared lexical reading: "+arabicCandidateDisplay(reading.lemma).display+
+  " | root: "+reading.root+" | "+reading.coarse_pos+". Exact POS unresolved: "+reading.pos_variants.join(", ");
+ box.append(lexical);}
+ const held=rank.selection_held_candidates||0;
+ if(held){const hold=document.createElement("p");hold.className="warning";
+ hold.textContent=held+" candidate(s) held out of automatic selection pending segment or tag verification. Original values remain available.";
+ box.append(hold);}
+ const rules=document.createElement("p");rules.className="muted";
+ rules.textContent=rank.suggestion?(rank.candidates[0].context_reasons||[]).map(r=>r.rule+": "+r.explanation).join(" "):"";
+ box.append(rules);
+ const explanation=document.createElement("p");explanation.className="muted";
+ explanation.textContent="Original AAW2 analysis and ambiguity remain unchanged. Rule weights are preferences, not confidence probabilities. Search uses the original index.";
+ box.append(explanation);
+ const details=document.createElement("details"),label=document.createElement("summary");
+ label.textContent="Contextual candidate order";details.append(label);
+ const list=document.createElement("ol");
+ for(const candidate of rank.candidates){const li=document.createElement("li");
+  li.textContent=arabicCandidateDisplay(candidate.lemma).display+" | "+readablePos(candidate.pos)+" | preference weight "+candidate.context_score+
+   (candidate.selection_eligibility?" | "+candidate.selection_eligibility.status+": "+candidate.selection_eligibility.reasons.join(", "):"");
+  list.append(li)}
+ details.append(list);box.append(details);panel.append(box);
+}
+if(!ambiguous && token.status==="direct_dictionary_evidence"){
+ const caveat=document.createElement("p");caveat.className="muted";
+ caveat.style.fontSize="12px";
+ caveat.textContent="Dictionary-backed form analysis; its grammatical reading has not been checked against this sentence.";
+ panel.append(caveat);
+}
+if([lemmaRaw,rootRaw,posRaw].some(v=>typeof v==="string"&&v.includes("@"))){
+ const raw=document.createElement("details");raw.className="raw-analysis";
+ const summary=document.createElement("summary");summary.textContent="Original AAW2 values";raw.append(summary);
+ const data=document.createElement("dl");
+ for(const [name,value] of [["Lemma",lemmaRaw],["Root",rootRaw],["Morphological code",posRaw]]){
+   const dt=document.createElement("dt");dt.textContent=name;
+   const dd=document.createElement("dd");dd.textContent=value||"Not available";
+   data.append(dt,dd)}
+ raw.append(data);panel.append(raw);
+}
+if(ambiguous){
+const p=document.createElement("p");p.className="warning";
+p.textContent=preferred?
+  "AAW2's preferred analysis is provisional. Segmented fields may include attached pronouns or particles; their components are not independently verified lemmas or roots. Status remains ambiguous.":
+  "Ambiguous form-level analysis: no preferred reading is stored in this index.";
+panel.append(p);
+const suggestions=document.createElement("div");suggestions.className="candidates";
+const heading=document.createElement("b");heading.textContent="Other suggested analyses";
+suggestions.append(heading);
+const alt=Array.isArray(token.alternatives)?token.alternatives:[];
+if(alt.length){
+const list=document.createElement("ol");
+for(const option of alt){
+const item=document.createElement("li");
+item.textContent=arabicCandidateDisplay(option.lemma).display+
+  (option.root?" · root "+readableRoot(option.root):"")+
+  (option.pos?" · "+readablePos(option.pos):"");
+list.append(item)}suggestions.append(list)
+}else{
+const note=document.createElement("p");note.className="muted";
+note.textContent=token.candidate_count>1?
+  "AAW2 reports "+token.candidate_count+" candidate analyses, but this reading index does not contain their individual alternatives.":
+  "No other candidate readings are available in this index.";
+suggestions.append(note)
+}
+panel.append(suggestions)
+}
+if(!ambiguous){
+ const button=document.createElement("button");button.type="button";
+ button.textContent="Report incorrect contextual analysis";
+ button.style.marginTop="10px";button.style.fontSize="12px";
+ button.onclick=()=>{
+   $("correctDetails").open=true;
+   $("field").value="pos";
+   $("reason").value="The selected AAW2 form-level analysis is incompatible with this context. Current morphology: "+(posRaw||"not available")+". Please review the token in its sentence.";
+   $("suggestion").focus();
+ };
+ panel.append(button);
+}
+$("correctionstatus").textContent="Token: "+token.id
+}
+function drawWorks(){
+const root=$("works");root.replaceChildren();
+for(const w of listing){const btn=document.createElement("button");btn.className="work";btn.setAttribute("aria-current",String(w.id===selectedWork));
+btn.textContent=w.title;const sub=document.createElement("small");const ambiguity=w.token_count?(100*w.ambiguous_count/w.token_count).toFixed(1):"0.0";
+sub.textContent=w.author+" · "+(w.genre||"Unclassified")+(pages?"":" · "+ambiguity+"% ambiguous");btn.append(sub);btn.onclick=()=>openWork(w.id);root.append(btn)}
+$("workstatus").textContent=catalogTotal.toLocaleString()+" matching works · "+listing.length+" on this page";
+$("prevworks").disabled=offset===0;$("nextworks").disabled=offset+listing.length>=catalogTotal;
+}
+async function loadWorks(newOffset=0){const call=++querySerial;try{
+const params=new URLSearchParams({limit:"50",offset:String(newOffset)});
+const q=$("filter").value.trim();if(q)params.set("query",q);
+if($("century").value)params.set("century",$("century").value);
+if($("genre").value)params.set("genre",$("genre").value);
+const data=await api("/api/works?"+params);
+if(call!==querySerial)return;offset=newOffset;listing=data.works;catalogTotal=data.total;
+if($("genre").options.length===1)for(const g of data.genres||[]){const o=document.createElement("option");o.value=g;o.textContent=g;$("genre").append(o)}
+if(pages&&data.analysis_published===false){
+ $("libraryIntro").textContent="Read the OpenITI works processed by AAW2 and suggest source corrections.";
+ $("analysisHeading").textContent="Source token";
+ $("analysisNotice").hidden=true;
+ for(const option of $("field").options) if(["lemma","root","pos"].includes(option.value)) option.disabled=true;
+ if($("field").selectedOptions[0]?.disabled)$("field").value="text";
+}
+drawWorks();
+if(!selectedWork&&deepLink?.get("work")){
+ const link=deepLink;deepLink=null;
+ const start=Number(link.get("passage")||0);
+ await openWork(link.get("work"),Number.isSafeInteger(start)&&start>=0?start:0);
+ document.getElementById(link.get("token"))?.click();
+}else if(!selectedWork&&listing.length)await openWork(listing[0].id);
+}catch(e){if(call===querySerial)$("workstatus").textContent="Library unavailable: "+e.message}}
+function appendSourceFragment(target,fragment){
+    // Show source/editorial numbering separately styled; never delete digits
+    // from the underlying source or change their position in the research data.
+    if(!selectedSourceVersion.startsWith("0216IbnQuraybAsmaci.Asmaciyyat.")){
+        target.append(document.createTextNode(fragment));return}
+    const regexp=/(^|\s)([0-9]{1,3})(?=\s|$)/g;
+    let from=0,match;
+    while((match=regexp.exec(fragment))!==null){
+        const start=match.index+match[1].length;
+        target.append(document.createTextNode(fragment.slice(from,start)));
+        const sup=document.createElement("sup");sup.className="editorial-marker";
+        sup.title="Number in the OpenITI source edition; not an AAW2 analysis";
+        sup.textContent=match[2];target.append(sup);from=start+match[2].length;
+    }
+    target.append(document.createTextNode(fragment.slice(from)));
+}
+function renderItem(item){
+const p=item.passage,outer=document.createElement("section");
+outer.className="passage"+(p.text.includes("%~%")?" verse":"");outer.dataset.index=p.index;
+if(p.heading){const last=$("reading").lastElementChild;if(!last||last.dataset.heading!==p.heading){
+const heading=document.createElement("div");heading.className="heading";heading.textContent=p.heading;
+outer.append(heading)}}outer.dataset.heading=p.heading||"";
+const body=document.createElement("div");body.className="arabic";const source=p.text||"";let cursor=0;let broken=false;
+for(const token of item.tokens){const i=source.indexOf(token.surface,cursor);if(i<cursor){broken=true;break}
+appendSourceFragment(body,source.slice(cursor,i));
+const b=document.createElement("button");b.type="button";b.className="token"+(token.status==="ambiguous"?" ambiguous":(["unresolved_candidate","not_in_coverage","timeout_review"].includes(token.status)?" unresolved":""));
+b.textContent=token.surface;b.title=token.status;b.onclick=()=>{document.querySelectorAll(".token.selected").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");detail(token)};
+if(pages)b.id=token.id;
+body.append(b);cursor=i+token.surface.length}
+if(broken){body.replaceChildren(document.createTextNode(source));}
+else appendSourceFragment(body,source.slice(cursor));
+outer.append(body);
+if(p.page_marker||p.source_line!==null){const meta=document.createElement("div");meta.className="meta";meta.textContent=(p.page_marker||"")+" · source line "+(p.source_line??"unknown");outer.append(meta)}
+return outer;
+}
+async function readMore(){if(!selectedWork||nextStart===null)return;const serial=loadSerial;
+$("more").disabled=true;try{const data=await api("/api/passages?work="+encodeURIComponent(selectedWork)+"&start="+nextStart+"&limit=8");
+if(serial!==loadSerial)return;
+selectedSourceVersion=data.work.source_version||"";
+selectedWorkMeta=data.work;
+for(const item of data.items)$("reading").append(renderItem(item));
+nextStart=data.next_start;$("more").hidden=nextStart===null;$("more").disabled=false;
+$("locator").textContent="Passages "+$("reading").querySelectorAll(".passage").length+" / "+data.passage_count;
+$("notices").textContent=(data.work.source_license.startsWith("RIGHTS_NOT_REVIEWED")?"PRIVATE RESEARCH PREVIEW — NOT CLEARED FOR PUBLICATION OR REDISTRIBUTION. ":"")+"Source: "+data.work.source_version+" · License: "+data.work.source_license+(data.work.source_attribution?" · "+data.work.source_attribution:"")+(data.analysis_published===false?"":" · Automatic, preliminary AAW2 analysis");
+}catch(e){if(serial===loadSerial){$("notices").textContent="Unable to load: "+e.message;$("more").disabled=false}}}
+async function openWork(id,start=0){selectedWork=id;selectedWorkMeta=null;loadSerial++;const serial=loadSerial;selectedToken=null;nextStart=start;
+$("title").textContent="Loading…";$("byline").textContent="";$("reading").replaceChildren();$("more").hidden=true;detail(null);
+$("submit").disabled=false;drawWorks();
+await readMore();
+if(serial!==loadSerial)return;
+// Fill title/author after first chunk, without requesting the whole text.
+const item=selectedWorkMeta||listing.find(x=>x.id===id);
+if(item){$("title").textContent=item.title;$("byline").textContent=item.author+" · "+(item.source_license.startsWith("RIGHTS_NOT_REVIEWED")?"PRIVATE PREVIEW — bibliographical and redistribution review pending":(item.century_ah?item.century_ah+"th century AH ("+item.date_basis+")":"Date not assigned"))}
+else $("title").textContent="Selected work";
+}
+$("more").onclick=readMore;
+$("prevworks").onclick=()=>loadWorks(Math.max(0,offset-50));
+$("nextworks").onclick=()=>loadWorks(offset+50);
+$("filter").oninput=()=>{clearTimeout(debounce);debounce=setTimeout(()=>loadWorks(0),220)};
+$("century").onchange=()=>loadWorks(0);$("genre").onchange=()=>loadWorks(0);
+$("fontsize").onchange=()=>{$("reading").style.setProperty("--arabic-font-size",$("fontsize").value+"px")};
+$("correction").onsubmit=async e=>{e.preventDefault();if(!selectedWork)return;const field=$("field").value;
+const workLevel=["text","structure","other"].includes(field);
+if(!workLevel&&!selectedToken){$("correctionstatus").textContent="Select a word before proposing a lexical correction.";return}
+if(pages){
+  try{await pages.issue(selectedWorkMeta,selectedToken,field,$("suggestion").value,$("reason").value)}
+  catch(err){$("correctionstatus").textContent=err.message}
+  return
+}
+$("submit").disabled=true;try{const result=await api("/api/corrections",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+work_id:selectedWork,token_id:workLevel?"":selectedToken.id,field,
+suggestion:$("suggestion").value,reason:$("reason").value,reviewer:$("reviewer").value})});
+$("correctionstatus").textContent="Proposal #"+result.proposal_id+" saved privately for review.";
+$("suggestion").value="";$("reason").value="";
+}catch(err){$("correctionstatus").textContent="Not saved: "+err.message}finally{$("submit").disabled=false}};
+for(let i=1;i<=20;i++){const o=document.createElement("option");o.value=String(i);o.textContent=i+"th century AH";$("century").append(o)}
+loadWorks();
+</script></body></html>

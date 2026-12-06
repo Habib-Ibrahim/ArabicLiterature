@@ -1,0 +1,105 @@
+/* Static adapter included only in Pages exports. */
+"use strict";
+(() => {
+    let catalogue, approved;
+    const chunks = new Map();
+    const load = async url => {
+        const response = await fetch(url);
+        if (!response.ok) throw Error("Reader file unavailable: " + response.status);
+        return response.json();
+    };
+    const loadGzip = async url => {
+        const response = await fetch(url);
+        if (!response.ok) throw Error("Passage unavailable: " + response.status);
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if (bytes[0] !== 31 || bytes[1] !== 139) return JSON.parse(new TextDecoder().decode(bytes));
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+        return new Response(stream).json();
+    };
+    const index = () => catalogue ??= load("./catalogue.json");
+    const corrections = () => approved ??= load("./approved-corrections.json").then(rows => {
+        const byToken = new Map();
+        for (const row of rows) {
+            if (!byToken.has(row.token_id)) byToken.set(row.token_id, []);
+            byToken.get(row.token_id).push(row);
+        }
+        return byToken;
+    });
+
+    async function read(path) {
+        const {searchParams: query, pathname: route} = new URL(path, location.origin);
+        const config = await index();
+        if (route === "/api/works") {
+            const needle = (query.get("query") || "").normalize("NFC").toLowerCase();
+            const century = query.get("century"), genre = query.get("genre");
+            const matching = config.works.filter(work =>
+                (!century || String(work.century_ah) === century) &&
+                (!genre || work.genre === genre) &&
+                (!needle || (work.title + " " + work.author + " " + work.source_version)
+                    .normalize("NFC").toLowerCase().includes(needle)));
+            const offset = Number(query.get("offset") || 0), limit = Number(query.get("limit") || 50);
+            return {works: matching.slice(offset, offset + limit), total: matching.length,
+                genres: [...new Set(config.works.map(work => work.genre).filter(Boolean))].sort(),
+                analysis_published: config.include_analysis};
+        }
+        if (route !== "/api/passages") throw Error("Unsupported static reader route");
+        const work = config.works.find(entry => entry.id === query.get("work"));
+        if (!work) throw Error("Work is not in this release");
+        const start = Number(query.get("start") || 0), limit = Number(query.get("limit") || 8);
+        if (!Number.isSafeInteger(start) || start < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 32) {
+            throw Error("Invalid passage range");
+        }
+        const end = Math.min(start + limit, work.passage_count), data = [];
+        for (let cursor = Math.floor(start / config.chunk_size) * config.chunk_size; cursor < end; cursor += config.chunk_size) {
+            const path = work.id + "/" + cursor + ".json";
+            if (!chunks.has(path)) {
+                if (chunks.size >= 24) chunks.delete(chunks.keys().next().value);
+                const range = work.passage_routes.find(([first, last]) => first <= cursor && cursor <= last);
+                if (!range) throw Error("No site assigned to this passage");
+                const url = new URL(path + ".gz", new URL(range[2], document.baseURI));
+                const pending = loadGzip(url).catch(error => { chunks.delete(path); throw error; });
+                chunks.set(path, pending);
+            }
+            data.push(...await chunks.get(path));
+        }
+        const edits = await corrections();
+        const items = data.filter(row => row.passage.index >= start && row.passage.index < end).map(row => ({
+            passage: row.passage,
+            tokens: row.tokens.map(([ordinal,surface,lemma,root,pos,status,analysis_scope]) => {
+                const id = work.id + ".w" + String(ordinal).padStart(8, "0");
+                const token = {id, surface, lemma, root, pos, status: status || "source_text",
+                    analysis_scope, passage_index: row.passage.index, analysis_published: config.include_analysis};
+                token.approved_corrections = (edits.get(id) || []).filter(edit =>
+                    edit.source_version === work.source_version && edit.source_sha256 === work.source_sha256 &&
+                    edit.surface === surface && ["lemma","root","pos"].includes(edit.field) &&
+                    edit.original === token[edit.field]);
+                return token;
+            }),
+        }));
+        return {work, items, passage_count: work.passage_count, next_start: end < work.passage_count ? end : null,
+            analysis_published: config.include_analysis};
+    }
+
+    async function issue(work, token, field, proposed, reason) {
+        const {issues_repo: repo} = await index();
+        if (!work || !/^[\w.-]+\/[\w.-]+$/.test(repo)) throw Error("GitHub issue repository unavailable");
+        const permalink = new URL(location.pathname, location.origin);
+        permalink.searchParams.set("work", work.id);
+        if (token) {
+            permalink.searchParams.set("passage", token.passage_index);
+            permalink.searchParams.set("token", token.id);
+        }
+        const source = {source_version: work.source_version, source_sha256: work.source_sha256,
+            token_id: token?.id ?? null, surface: token?.surface ?? null, field,
+            original: token && ["lemma","root","pos"].includes(field) ? token[field] ?? null : null};
+        const draft = new URL("https://github.com/" + repo + "/issues/new");
+        draft.searchParams.set("title", "Correction (" + field + "): " + (token?.surface || work.title));
+        const tick = String.fromCharCode(96);
+        const fence = tick.repeat(3);
+        const metadata = JSON.stringify(source, null, 2).replaceAll(tick, "\\u0060");
+        draft.searchParams.set("body", permalink.href + "\n\n" + fence + "json\n" + metadata +
+            "\n" + fence + "\n\nProposed change\n" + proposed + "\n\nEvidence\n" + reason);
+        location.assign(draft);
+    }
+    window.aawPages = {read, issue};
+})();
