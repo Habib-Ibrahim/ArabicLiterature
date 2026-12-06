@@ -1,0 +1,77 @@
+"use strict";
+(() => {
+    const cache = new Map();
+    const states = {
+        pool_unavailable: "Cached candidates unavailable",
+        no_suggestion: "No contextual suggestion",
+        suggested: "Contextual suggestion",
+    };
+    const load = (url, compressed = false) => {
+        if (!cache.has(url)) {
+            if (cache.size >= 24) cache.delete(cache.keys().next().value);
+            cache.set(url, fetch(url).then(async response => {
+                if (!response.ok) throw Error("Analysis file unavailable");
+                if (!compressed) return response.json();
+                const bytes = new Uint8Array(await response.arrayBuffer());
+                if (bytes[0] !== 31 || bytes[1] !== 139) return JSON.parse(new TextDecoder().decode(bytes));
+                return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+            }).catch(error => { cache.delete(url); throw error; }));
+        }
+        return cache.get(url);
+    };
+    const lexical = (lemma, root, pos) => lemma || root || pos ? {lemma, root, pos} : null;
+
+    async function read(work, token) {
+        const manifest = await load("./analysis-manifest.json");
+        if (manifest.format !== "per-work-site-table-and-chunk-packs-v1") throw Error("Unsupported analysis format");
+        const entry = manifest.works[work.id];
+        if (!entry || entry.source_sha256 !== work.source_sha256) throw Error("Analysis source differs from the text");
+        const prefix = work.id + ".w";
+        const ordinal = Number(token.id.slice(prefix.length));
+        if (!token.id.startsWith(prefix) || !Number.isSafeInteger(ordinal) || ordinal < 1) throw Error("Invalid token ID");
+        const route = entry.packs.find(([first, last]) => first <= ordinal && ordinal <= last);
+        if (!route) throw Error("No published analysis for this token");
+        const [start,, site] = route;
+        if (!/^ArabicLiterature(?:-Volumes-[23])?$/.test(site)) throw Error("Invalid analysis site");
+        const base = "../" + site + "/analysis/" + work.id + "/";
+        const [[first, ids, extras], table] = await Promise.all([
+            load(base + start + ".json.gz", true), load(base + "table.json.gz", true),
+        ]);
+        if (first !== start) throw Error("Analysis pack does not match the token range");
+        const offset = ordinal - first;
+        const row = table[ids[offset]];
+        if (!Array.isArray(row) || row.length !== 10) throw Error("Analysis record unavailable");
+        const [lemma, root, pos, status, scope, pl, pr, pp, preferenceStatus, contextState] = row;
+        const [, suggestions, heuristic] = extras.find(extra => extra[0] === offset) || [null, [], null];
+        return {form: lexical(lemma, root, pos), preference: lexical(pl, pr, pp), status, scope, preferenceStatus,
+                contextState, suggestions, heuristic, predictionBundle: entry.predictions_sha256};
+    }
+
+    function render(panel, data) {
+        const section = (title, readings, empty) => {
+            const box = document.createElement("section");
+            const heading = document.createElement("h3");
+            heading.textContent = title;
+            box.append(heading);
+            for (const reading of readings) {
+                const item = document.createElement("p");
+                item.textContent = [reading.lemma, reading.root, reading.pos || reading.category, reading.rule]
+                    .filter(Boolean).join(" · ");
+                box.append(item);
+            }
+            if (!readings.length) {
+                const note = document.createElement("p");
+                note.textContent = empty;
+                box.append(note);
+            }
+            panel.append(box);
+        };
+        const form = data.form || data.preference;
+        section(data.form ? "Form-based analysis" : data.preference ? "Form-based preference (provisional)" : "Form-based analysis",
+                form ? [form] : [], "No form-based reading stored");
+        section("Contextual analysis", data.suggestions, states[data.contextState] || "Contextual analysis unavailable");
+        if (data.heuristic) section("Heuristic suggestion (unreviewed)", [data.heuristic], "");
+    }
+
+    window.aawPublicAnalysis = {read, render};
+})();

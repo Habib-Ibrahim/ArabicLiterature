@@ -92,6 +92,16 @@
         const source = {source_version: work.source_version, source_sha256: work.source_sha256,
             token_id: token?.id ?? null, surface: token?.surface ?? null, field,
             original: token && ["lemma","root","pos"].includes(field) ? token[field] ?? null : null};
+        if (token?.publicAnalysis) {
+            const review = token.publicAnalysis;
+            source.original = (review.form || review.preference)?.[field] ?? null;
+            source.predictions_sha256 = review.predictionBundle;
+            source.form_reading = review.form;
+            source.form_preference = review.preference;
+            source.context_state = review.contextState;
+            source.contextual_suggestions = review.suggestions;
+            source.heuristic_suggestion = review.heuristic;
+        }
         const draft = new URL("https://github.com/" + repo + "/issues/new");
         draft.searchParams.set("title", "Correction (" + field + "): " + (token?.surface || work.title));
         const tick = String.fromCharCode(96);
