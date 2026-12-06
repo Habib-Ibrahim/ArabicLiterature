@@ -55,8 +55,15 @@
             box.append(heading);
             for (const reading of readings) {
                 const item = document.createElement("p");
-                item.textContent = [reading.lemma, reading.root, reading.pos || reading.category, reading.rule]
-                    .filter(Boolean).join(" · ");
+                item.textContent = [reading.lemma, reading.root].filter(Boolean).join(" · ");
+                if (reading.pos && window.aawPublicPos) {
+                    if (item.textContent) item.append(" · ");
+                    window.aawPublicPos.append(item, reading.pos);
+                } else if (reading.pos || reading.category) {
+                    if (item.textContent) item.append(" · ");
+                    item.append(reading.pos || reading.category);
+                }
+                if (reading.rule) item.append(" · ", reading.rule);
                 box.append(item);
             }
             if (!readings.length) {

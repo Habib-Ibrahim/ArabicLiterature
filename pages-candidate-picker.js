@@ -101,7 +101,14 @@
                 const word = document.createElement("bdi");
                 word.textContent = reading[0];
                 const details = document.createElement("small");
-                details.textContent = [reading[1], reading[2]].filter(Boolean).join(" · ");
+                details.textContent = reading[1] || "";
+                if (reading[2] && window.aawPublicPos) {
+                    if (details.textContent) details.append(" · ");
+                    window.aawPublicPos.append(details, reading[2]);
+                } else if (reading[2]) {
+                    if (details.textContent) details.append(" · ");
+                    details.append(reading[2]);
+                }
                 button.append(word, details);
                 button.addEventListener("click", () => choose(token, reading, data));
                 section.append(button);
