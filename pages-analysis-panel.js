@@ -60,6 +60,16 @@
                 } else {
                     item.textContent = [reading.lemma, reading.root, reading.pos || reading.category].filter(Boolean).join(" · ");
                 }
+                const parts = typeof reading.root === "string" ? reading.root.split("@") : [];
+                const tags = typeof reading.pos === "string" ? reading.pos.split("@") : [];
+                const lookups = parts.length === tags.length ? parts.filter((root, i) =>
+                    /^[\u0621-\u064A\u064B-\u065F\u0670]{2,12}$/.test(root) && /^(ism|f3l|adj)/.test(tags[i])) : [];
+                for (const root of new Set(lookups)) {
+                    const lookup = document.createElement("a");
+                    lookup.href = "./dictionary.html?root=" + encodeURIComponent(root);
+                    lookup.textContent = "Lisān: " + root;
+                    item.append(" ", lookup);
+                }
                 if (reading.rule) {
                     const rule = document.createElement("small");
                     rule.textContent = reading.rule;
@@ -73,11 +83,12 @@
                 box.append(note);
             }
             panel.append(box);
+            return box;
         };
         const form = data.form || data.preference;
         section(data.form ? "Form-based analysis" : data.preference ? "Form-based preference (provisional)" : "Form-based analysis",
                 form ? [form] : [], "No form-based reading stored");
-        section("Contextual analysis", data.suggestions, states[data.contextState] || "Contextual analysis unavailable");
+        section("Contextual analysis", data.suggestions, states[data.contextState] || "Contextual analysis unavailable").className = "contextual-analysis-status";
         if (data.heuristic) section("Heuristic suggestion (unreviewed)", [data.heuristic], "");
     }
 

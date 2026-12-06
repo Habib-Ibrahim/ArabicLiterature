@@ -12,7 +12,14 @@
     h2 { margin-block: 0 .3em; }
     .source { font-size: .9rem; }
     bdi { overflow-wrap: anywhere; }
+    #lisan-search { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    #lisan-query { flex: 1 1 14rem; min-width: 0; font: inherit; padding: .35rem; }
+    #lisan-search button { font: inherit; padding: .35rem .7rem; }
+    #lisan-results { padding-inline-start: 1.5rem; }
+    #lisan-results li { margin-block: .8rem; }
+    #lisan-results small, #lisan-results li a { display: block; }
   </style>
+  <script defer src="./pages-lisan-index.js"></script>
 </head>
 <body>
   <header>
@@ -22,6 +29,17 @@
     <nav aria-label="المواد"><a href="#ktb">كتب</a><a href="#alm">علم</a><a href="#ayn">عين</a></nav>
   </header>
   <main>
+    <section aria-labelledby="lisan-heading">
+      <h2 id="lisan-heading">فهرس مواد لسان العرب</h2>
+      <p>ابحث عن مادّة أو جذر في ٩٬١٥٥ مدخلاً موسوماً في نصّ OpenITI. المواد الثلاث أدناه تتضمّن شواهد مدروسة.</p>
+      <form id="lisan-search" role="search">
+        <label for="lisan-query">المادّة أو الجذر</label>
+        <input id="lisan-query" name="root" type="search" dir="rtl" autocomplete="off">
+        <button type="submit">ابحث</button>
+      </form>
+      <p id="lisan-status" role="status"></p>
+      <ul id="lisan-results"></ul>
+    </section>
     <article id="ktb">
       <h2>كَتَبَ</h2>
       <p>الجذر: ك ت ب. خَطَّ الكلام، ويأتي في سياق المراسلة.</p>

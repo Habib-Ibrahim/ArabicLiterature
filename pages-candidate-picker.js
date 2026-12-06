@@ -22,8 +22,13 @@
         }));
         const entry = index.works[work.id];
         if (!entry) return {state: "unpublished"};
+        const file = work.id + ".json.gz";
+        const route = typeof entry.url === "string" ? entry.url.split("/") : [];
+        const onOtherVolume = route.length === 4 && route[0] === ".." &&
+            /^ArabicLiterature-Volumes-(?:[2-9]|[1-9][0-9]+)$/.test(route[1]) &&
+            route[2] === "analysis-candidates" && route[3] === file;
         if (index.format !== "pages-candidates-v1" || entry.source_sha256 !== work.source_sha256 ||
-            entry.url !== "./analysis-candidates/" + work.id + ".json.gz") {
+            (entry.url !== "./analysis-candidates/" + file && !onOtherVolume)) {
             throw Error("Candidate source does not match the published text");
         }
         const prefix = work.id + ".w";
@@ -38,7 +43,23 @@
                 throw error;
             }));
         }
-        const [ids, table] = await files.get(entry.url);
+        const payload = await files.get(entry.url);
+        if (entry.kind === "native-paired") {
+            if (payload.work.id !== work.id || payload.work.source_sha256 !== work.source_sha256 ||
+                payload.tokens.length !== work.token_count) throw Error("Native analysis work does not match the text");
+            const [pool, form, contextual] = payload.tokens[ordinal - 1] || [];
+            const table = payload.analysis_table;
+            const options = payload.candidate_pools[pool];
+            if (!Array.isArray(options)) throw Error("Native candidate pool is incomplete");
+            const reading = id => id === -1 ? null : table[id];
+            const candidates = options.map(reading);
+            if (candidates.some(c => !Array.isArray(c))) throw Error("Native candidate table is incomplete");
+            const paired = {form: reading(form), contextual: reading(contextual), sha: entry.candidate_sha256};
+            if (paired.form === undefined || paired.contextual === undefined) throw Error("Native paired reading is incomplete");
+            return {state: options.length ? "available" : "empty", candidates, paired,
+                    provenance: entry.provenance, sha: entry.candidate_sha256};
+        }
+        const [ids, table] = payload;
         if (ids.length !== work.token_count) throw Error("Candidate count differs from the text");
         const id = ids[ordinal - 1];
         if (id === -1) return {state: "unavailable"};
@@ -83,6 +104,27 @@
         try {
             const data = await read(work, token);
             if (!section.isConnected) return;
+            if (data.paired) {
+                token.publicNativePair = data.paired;
+                if (!token.publicAnalysis.suggestions?.length) panel.querySelector(".contextual-analysis-status")?.remove();
+                const paired = document.createElement("section");
+                for (const [label, reading] of [
+                    ["Native AAW2 rerun: form-based", data.paired.form],
+                    ["Native AAW2 rerun: contextual (experimental)", data.paired.contextual],
+                ]) {
+                    const heading = document.createElement("h3");
+                    heading.textContent = label;
+                    const detail = document.createElement("div");
+                    if (reading && window.aawPublicPos) {
+                        const [lemma, root, pos] = reading;
+                        window.aawPublicPos.appendReading(detail, {lemma, root, pos});
+                    } else {
+                        detail.textContent = reading ? reading.filter(Boolean).join(" · ") : "No reading selected.";
+                    }
+                    paired.append(heading, detail);
+                }
+                panel.insertBefore(paired, section);
+            }
             if (data.state !== "available") {
                 status.textContent = {
                     unpublished: "Candidate lists are not published for this work.",

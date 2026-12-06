@@ -50,6 +50,9 @@ summary{cursor:pointer;font-weight:650}
 .loadmore{display:block;margin:20px auto}
 [hidden]{display:none!important}
 #notices{font-size:12px;color:var(--muted);margin-top:20px}
+.analysis-return{display:none}
+@media(min-width:1101px){.analysis{position:sticky;top:12px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior-y:contain}}
+@media(max-width:1100px){.analysis-return:not([hidden]){display:inline-block;margin:0 0 0.6em}}
 @media(max-width:1100px){.layout{grid-template-columns:220px minmax(0,1fr)}.analysis{grid-column:2}.paper{padding:22px}}
 @media(max-width:700px){.layout{display:block}.layout>.panel{margin:14px 0}.worklist{max-height:260px}.reading{font-size:23px}.paper{padding:20px;min-height:unset}h1{font-size:30px}}
 </style><script src="./pages-reader.js"></script><script defer src="./pages-pos-labels.js"></script><script defer src="./pages-analysis-panel.js"></script><script defer src="./pages-candidate-picker.js"></script></head><body>
@@ -69,7 +72,8 @@ summary{cursor:pointer;font-weight:650}
 <div id="reading" class="reading" lang="ar" aria-live="polite"></div>
 <button class="primary loadmore" id="more" hidden>Continue reading</button><p id="notices" role="status">Only texts in the authorized reading index appear here.</p>
 </section>
-<aside class="panel analysis"><h2 id="analysisHeading">Word analysis</h2>
+<aside class="panel analysis" aria-labelledby="analysisHeading" tabindex="0"><h2 id="analysisHeading">Word analysis</h2>
+<button type="button" class="analysis-return" id="analysisReturn" hidden>Back to selected word</button>
 <p id="analysisNotice" class="warning">These are form-level hypotheses, not verified contextual readings. Dotted underlining indicates ambiguity.</p>
 <div id="word" class="word">Select a word to see its analysis.</div>
 <details id="correctDetails"><summary>Suggest a correction</summary>
@@ -126,9 +130,22 @@ function readablePos(value){
  if(typeof value!=="string"||!value.trim())return "Not established";
  return value.split("@").map(tag=>(posDefinitions[tag]||posDefinitions[posAliases[tag]]) ? tag+": "+(posDefinitions[tag]||posDefinitions[posAliases[tag]])+(posAliases[tag]?" (alias: "+posAliases[tag]+")":"") : "AAW2 tag "+tag+" (definition unavailable)").join(" + ");
 }
+$("analysisReturn").onclick=()=>{
+ if(!selectedToken)return;
+ const word=document.getElementById(selectedToken.id);
+ if(word){word.scrollIntoView({block:"center"});word.focus({preventScroll:true});}
+};
 function detail(token){
 window.aawCandidatePicker?.clear();
+const changedToken=selectedToken!==token;
 selectedToken=token;const panel=$("word");panel.replaceChildren();
+const analysis=panel.closest(".analysis");
+analysis.scrollTop=0;
+$("analysisReturn").hidden=!token;
+if(token&&changedToken&&window.matchMedia("(max-width:1100px)").matches){
+ const bounds=analysis.getBoundingClientRect();
+ if(bounds.top<0||bounds.top+75>window.innerHeight)analysis.scrollIntoView({block:"start"});
+}
 if(!token){panel.textContent="Select a word to inspect its proposed reading.";return}
 const surface=document.createElement("div");surface.className="surface";surface.textContent=token.surface;panel.append(surface);
 if(token.analysis_published===false && window.aawPublicAnalysis && selectedWorkMeta){

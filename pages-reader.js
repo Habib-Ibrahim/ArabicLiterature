@@ -102,6 +102,13 @@
             source.contextual_suggestions = review.suggestions;
             source.heuristic_suggestion = review.heuristic;
         }
+        if (token?.publicNativePair) {
+            const pair = token.publicNativePair;
+            source.native_pair_sha256 = pair.sha;
+            const decode = row => row ? {lemma: row[0], root: row[1], pos: row[2]} : null;
+            source.native_form_reading = decode(pair.form);
+            source.native_contextual_reading = decode(pair.contextual);
+        }
         if (field === "analysis") {
             const choice = token?.publicCandidate;
             if (!choice || choice.value !== proposed) throw Error("Choose an analysis from the candidate list again.");
