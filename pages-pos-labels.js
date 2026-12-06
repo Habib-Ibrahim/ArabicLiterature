@@ -21,5 +21,46 @@
             parent.append(meaning, " (", raw, ")");
         });
     }
-    window.aawPublicPos = {describe, append};
+    function appendReading(parent, {lemma, root, pos, category}) {
+        const parts = value => typeof value === "string" && value ? value.split("@") : [];
+        const lemmas = parts(lemma), roots = parts(root), tags = parts(pos);
+        function line(box, label, value, dir) {
+            if (!value) return;
+            const row = document.createElement("span");
+            row.style.display = "block";
+            const content = document.createElement("bdi");
+            content.dir = dir;
+            content.textContent = value;
+            row.append(label + " ", content);
+            box.append(row);
+        }
+        function block() {
+            const box = document.createElement("span");
+            box.style.display = "block";
+            box.style.padding = "0.35em 0";
+            parent.append(box);
+            return box;
+        }
+        if (lemmas.length > 1 && lemmas.length === tags.length) {
+            for (let i = 0; i < tags.length; i++) {
+                const segment = block();
+                segment.style.borderInlineStart = "2px solid #c7d7ca";
+                segment.style.marginBlock = "0.35em";
+                segment.style.paddingInlineStart = "0.6em";
+                line(segment, "Segment " + (i + 1), lemmas[i], "rtl");
+                if (roots.length === lemmas.length) line(segment, "AAW2 root field", roots[i], "rtl");
+                append(segment, tags[i]);
+            }
+            if (roots.length && roots.length !== lemmas.length) {
+                line(block(), "AAW2 root field (unsegmented)", root, "rtl");
+            }
+        } else {
+            const reading = block();
+            line(reading, "Lemma", lemma, "rtl");
+            line(reading, "Root", root, "rtl");
+            for (const tag of tags) append(block(), tag);
+            if (!tags.length && category) line(reading, "Category", category, "auto");
+        }
+    }
+    window.aawPublicPos = {describe, append, appendReading};
 })();

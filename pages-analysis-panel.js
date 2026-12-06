@@ -55,15 +55,16 @@
             box.append(heading);
             for (const reading of readings) {
                 const item = document.createElement("p");
-                item.textContent = [reading.lemma, reading.root].filter(Boolean).join(" · ");
-                if (reading.pos && window.aawPublicPos) {
-                    if (item.textContent) item.append(" · ");
-                    window.aawPublicPos.append(item, reading.pos);
-                } else if (reading.pos || reading.category) {
-                    if (item.textContent) item.append(" · ");
-                    item.append(reading.pos || reading.category);
+                if (window.aawPublicPos) {
+                    window.aawPublicPos.appendReading(item, reading);
+                } else {
+                    item.textContent = [reading.lemma, reading.root, reading.pos || reading.category].filter(Boolean).join(" · ");
                 }
-                if (reading.rule) item.append(" · ", reading.rule);
+                if (reading.rule) {
+                    const rule = document.createElement("small");
+                    rule.textContent = reading.rule;
+                    item.append(rule);
+                }
                 box.append(item);
             }
             if (!readings.length) {
