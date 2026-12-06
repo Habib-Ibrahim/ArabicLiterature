@@ -102,6 +102,13 @@
             source.contextual_suggestions = review.suggestions;
             source.heuristic_suggestion = review.heuristic;
         }
+        if (field === "analysis") {
+            const choice = token?.publicCandidate;
+            if (!choice || choice.value !== proposed) throw Error("Choose an analysis from the candidate list again.");
+            source.selected_candidate = choice.reading;
+            source.candidate_source = choice.source;
+            source.candidate_bundle_sha256 = choice.sha256;
+        }
         const draft = new URL("https://github.com/" + repo + "/issues/new");
         draft.searchParams.set("title", "Correction (" + field + "): " + (token?.surface || work.title));
         const tick = String.fromCharCode(96);

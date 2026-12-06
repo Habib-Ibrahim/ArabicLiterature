@@ -52,7 +52,7 @@ summary{cursor:pointer;font-weight:650}
 #notices{font-size:12px;color:var(--muted);margin-top:20px}
 @media(max-width:1100px){.layout{grid-template-columns:220px minmax(0,1fr)}.analysis{grid-column:2}.paper{padding:22px}}
 @media(max-width:700px){.layout{display:block}.layout>.panel{margin:14px 0}.worklist{max-height:260px}.reading{font-size:23px}.paper{padding:20px;min-height:unset}h1{font-size:30px}}
-</style><script src="./pages-reader.js"></script><script defer src="./pages-analysis-panel.js"></script></head><body>
+</style><script src="./pages-reader.js"></script><script defer src="./pages-analysis-panel.js"></script><script defer src="./pages-candidate-picker.js"></script></head><body>
 <header><a href="index.html">ArabicLiterature · الأدب العربي</a><a href="dictionary.html">Dictionary · المعجم</a><a id="searchLink" href="search.html">Corpus search</a><a id="historyLink" href="analysis-versions.html">Analysis history</a></header>
 <main><h1>Scholarly library</h1>
 <p id="libraryIntro" class="intro muted">Read indexed Arabic works continuously, explore provisional AAW2 morphological analyses, and propose scholarly corrections.</p>
@@ -75,7 +75,7 @@ summary{cursor:pointer;font-weight:650}
 <details id="correctDetails"><summary>Suggest a correction</summary>
 <p id="proposalPolicy" class="muted" style="font-size:12px">Proposals are saved privately for later editorial review. No text or annotation is changed automatically.</p>
 <form id="correction"><label for="field">Correction type</label><select id="field">
-<option value="lemma">Lemma</option><option value="root">Root</option><option value="pos">Part of speech</option><option value="tokenization">Tokenization</option><option value="text">Text</option><option value="structure">Structure</option><option value="other">Other</option></select>
+<option value="analysis" disabled>Choose an AAW2 candidate</option><option value="lemma">Lemma</option><option value="root">Root</option><option value="pos">Part of speech</option><option value="tokenization">Tokenization</option><option value="text">Text</option><option value="structure">Structure</option><option value="other">Other</option></select>
 <label for="suggestion">Suggested change</label><textarea id="suggestion" rows="2" maxlength="300" required></textarea>
 <label for="reason">Reason or supporting evidence</label><textarea id="reason" rows="3" maxlength="2000" required></textarea>
 <label for="reviewer">Name (optional)</label><input id="reviewer" maxlength="120">
@@ -127,6 +127,7 @@ function readablePos(value){
  return value.split("@").map(tag=>(posDefinitions[tag]||posDefinitions[posAliases[tag]]) ? tag+": "+(posDefinitions[tag]||posDefinitions[posAliases[tag]])+(posAliases[tag]?" (alias: "+posAliases[tag]+")":"") : "AAW2 tag "+tag+" (definition unavailable)").join(" + ");
 }
 function detail(token){
+window.aawCandidatePicker?.clear();
 selectedToken=token;const panel=$("word");panel.replaceChildren();
 if(!token){panel.textContent="Select a word to inspect its proposed reading.";return}
 const surface=document.createElement("div");surface.className="surface";surface.textContent=token.surface;panel.append(surface);
@@ -139,6 +140,7 @@ if(token.analysis_published===false && window.aawPublicAnalysis && selectedWorkM
     if(selectedToken!==token)return;
     pending.remove();token.publicAnalysis=data;
     window.aawPublicAnalysis.render(panel,data);
+    window.aawCandidatePicker?.render(panel,selectedWorkMeta,token);
     for(const field of fields)field.disabled=false;
     $("correctionstatus").textContent="Token: "+token.id;
   }).catch(()=>{
