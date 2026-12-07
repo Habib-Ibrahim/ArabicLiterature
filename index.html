@@ -39,10 +39,10 @@ label{font-size:12px;font-weight:650;display:block;margin:10px 0 4px}
 .work small{display:block;color:var(--muted);font-size:11px}
 .status{font-size:12px;color:var(--muted);margin:9px 0}
 .reading{direction:rtl;text-align:right;font:var(--arabic-font-size,26px)/2.05 "Amiri","Noto Naskh Arabic","Traditional Arabic",serif}
-.passage{margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.passage{margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .passage[lang=ar]{unicode-bidi:plaintext}
 .heading{font:normal 23px/1.8 "Amiri","Noto Naskh Arabic",serif;color:#315e49;text-align:center;margin:22px 0 10px}
-.meta{font:12px/1.4 system-ui,sans-serif;color:#879489;direction:ltr;text-align:left;border-top:1px solid #e7e8df;margin:14px 0 4px;padding-top:7px}
+.source-marker{font:11px/1 system-ui,sans-serif;color:var(--muted);margin-inline-start:.55em;vertical-align:super;white-space:nowrap}
 .token{background:transparent;border:0;border-radius:3px;padding:0 1px;color:inherit;font:inherit;line-height:inherit}
 .token:hover,.token:focus-visible{background:#eddcae}
 .token.selected{background:#d3e8d9}
@@ -417,7 +417,18 @@ body.append(b);cursor=i+token.surface.length}
 if(broken){body.replaceChildren(document.createTextNode(source));}
 else appendSourceFragment(body,source.slice(cursor));
 outer.append(body);
-if(p.page_marker||p.source_line!==null){const meta=document.createElement("div");meta.className="meta";meta.textContent=(p.page_marker||"")+" · source line "+(p.source_line??"unknown");outer.append(meta)}
+const line=p.source_line;
+if(line!=null||p.page_marker){
+ const marker=document.createElement("sup");
+ marker.className="source-marker";
+ marker.dir="ltr";
+ marker.textContent="["+(line??p.page_marker)+"]";
+ const citation=[p.page_marker,line==null?"":"OpenITI source line "+line].filter(Boolean).join(" · ");
+ marker.title=citation;
+ marker.setAttribute("role","img");
+ marker.setAttribute("aria-label",citation);
+ body.append(marker);
+}
 return outer;
 }
 async function readMore(){if(!selectedWork||nextStart===null)return;const serial=loadSerial;
