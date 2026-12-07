@@ -55,7 +55,7 @@ summary{cursor:pointer;font-weight:650}
 @media(max-width:1100px){.analysis-return:not([hidden]){display:inline-block;margin:0 0 0.6em}}
 @media(max-width:1100px){.layout{grid-template-columns:220px minmax(0,1fr)}.analysis{grid-column:2}.paper{padding:22px}}
 @media(max-width:700px){.layout{display:block}.layout>.panel{margin:14px 0}.worklist{max-height:260px}.reading{font-size:23px}.paper{padding:20px;min-height:unset}h1{font-size:30px}}
-</style><script src="./pages-reader.js"></script><script defer src="./pages-pos-labels.js"></script><script defer src="./pages-analysis-panel.js"></script><script defer src="./pages-candidate-picker.js"></script></head><body>
+</style><script src="./pages-reader.js"></script><script defer src="./pages-pos-labels.js"></script><script defer src="./pages-analysis-panel.js"></script><script defer src="./pages-candidate-picker.js"></script><script defer src="./pages-evidence.js"></script></head><body>
 <header><a href="index.html">ArabicLiterature · الأدب العربي</a><a href="dictionary.html">Dictionary · المعجم</a><a id="searchLink" href="search.html">Corpus search</a><a id="historyLink" href="analysis-versions.html">Analysis history</a></header>
 <main><h1>Scholarly library</h1>
 <p id="libraryIntro" class="intro muted">Read indexed Arabic works continuously, explore provisional AAW2 morphological analyses, and propose scholarly corrections.</p>
@@ -75,6 +75,9 @@ summary{cursor:pointer;font-weight:650}
 <aside class="panel analysis" aria-labelledby="analysisHeading" tabindex="0"><h2 id="analysisHeading">Word analysis</h2>
 <button type="button" class="analysis-return" id="analysisReturn" hidden>Back to selected word</button>
 <p id="analysisNotice" class="warning">These are form-level hypotheses, not verified contextual readings. Dotted underlining indicates ambiguity.</p>
+<nav id="disagreements" hidden aria-label="Contextual disagreements">
+<div class="controlrow"><button id="prevDisagreement" type="button" disabled>Previous disagreement</button><button id="nextDisagreement" type="button" disabled>Next disagreement</button></div>
+<p class="muted" id="disagreementStatus" aria-live="polite"></p></nav>
 <div id="word" class="word">Select a word to see its analysis.</div>
 <details id="correctDetails"><summary>Suggest a correction</summary>
 <p id="proposalPolicy" class="muted" style="font-size:12px">Proposals are saved privately for later editorial review. No text or annotation is changed automatically.</p>
@@ -135,12 +138,20 @@ $("analysisReturn").onclick=()=>{
  const word=document.getElementById(selectedToken.id);
  if(word){word.scrollIntoView({block:"center"});word.focus({preventScroll:true});}
 };
+async function jumpToDisagreement(entry){
+ const work=selectedWork;
+ await openWork(work,entry[1]);
+ if(selectedWork!==work)return;
+ const token=document.getElementById(work+".w"+String(entry[0]).padStart(8,"0"));
+ if(token){token.scrollIntoView({block:"center"});token.click();}
+}
 function detail(token){
 window.aawCandidatePicker?.clear();
 const changedToken=selectedToken!==token;
 selectedToken=token;const panel=$("word");panel.replaceChildren();
 const analysis=panel.closest(".analysis");
 analysis.scrollTop=0;
+window.aawEvidence?.navigation(selectedWorkMeta,token,jumpToDisagreement);
 $("analysisReturn").hidden=!token;
 if(token&&changedToken&&window.matchMedia("(max-width:1100px)").matches){
  const bounds=analysis.getBoundingClientRect();
@@ -157,6 +168,7 @@ if(token.analysis_published===false && window.aawPublicAnalysis && selectedWorkM
     if(selectedToken!==token)return;
     pending.remove();token.publicAnalysis=data;
     window.aawPublicAnalysis.render(panel,data);
+    window.aawEvidence?.render(panel,selectedWorkMeta,token,data);
     window.aawCandidatePicker?.render(panel,selectedWorkMeta,token);
     for(const field of fields)field.disabled=false;
     $("correctionstatus").textContent="Token: "+token.id;
@@ -370,6 +382,7 @@ $("more").disabled=true;try{const data=await api("/api/passages?work="+encodeURI
 if(serial!==loadSerial)return;
 selectedSourceVersion=data.work.source_version||"";
 selectedWorkMeta=data.work;
+window.aawEvidence?.navigation(selectedWorkMeta,selectedToken,jumpToDisagreement);
 for(const item of data.items)$("reading").append(renderItem(item));
 nextStart=data.next_start;$("more").hidden=nextStart===null;$("more").disabled=false;
 $("locator").textContent="Passages "+$("reading").querySelectorAll(".passage").length+" / "+data.passage_count;

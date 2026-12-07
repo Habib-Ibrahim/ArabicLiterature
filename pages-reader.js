@@ -68,7 +68,8 @@
             tokens: row.tokens.map(([ordinal,surface,lemma,root,pos,status,analysis_scope]) => {
                 const id = work.id + ".w" + String(ordinal).padStart(8, "0");
                 const token = {id, surface, lemma, root, pos, status: status || "source_text",
-                    analysis_scope, passage_index: row.passage.index, analysis_published: config.include_analysis};
+                    analysis_scope, passage_index: row.passage.index, page_marker: row.passage.page_marker,
+                    source_line: row.passage.source_line, analysis_published: config.include_analysis};
                 token.approved_corrections = (edits.get(id) || []).filter(edit =>
                     edit.source_version === work.source_version && edit.source_sha256 === work.source_sha256 &&
                     edit.surface === surface && ["lemma","root","pos"].includes(edit.field) &&
