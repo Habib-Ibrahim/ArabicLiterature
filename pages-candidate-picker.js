@@ -94,8 +94,8 @@
     }
 
     async function render(panel, work, token) {
-        const section = document.createElement("section");
-        const title = document.createElement("h3");
+        const section = document.createElement("details");
+        const title = document.createElement("summary");
         title.textContent = "Other AAW2 candidates";
         const status = document.createElement("p");
         status.textContent = "Loading candidates…";

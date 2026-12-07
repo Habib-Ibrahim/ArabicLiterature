@@ -9,7 +9,7 @@
         const hosts = tags.map((tag, index) => lexical.has(tag) ? index : -1).filter(index => index >= 0);
         if (hosts.length !== 1) return null;
         const [index] = hosts;
-        return {lemma: lemmas[index], root: roots.length === tags.length ? roots[index] || null : null};
+        return {lemma: lemmas[index], root: roots.length === tags.length ? roots[index] || null : null, pos: tags[index]};
     }
 
     function describe(value) {
@@ -58,6 +58,11 @@
             if (stem) {
                 line(summary, "Main lemma", stem.lemma, "rtl");
                 line(summary, "Main root", stem.root || "Not isolated", stem.root ? "rtl" : "ltr");
+                const mainPos = document.createElement("span");
+                mainPos.className = "main-pos";
+                mainPos.append("Main POS ");
+                append(mainPos, stem.pos);
+                summary.append(mainPos);
             } else {
                 line(summary, "Main segment", "Not established", "ltr");
             }
