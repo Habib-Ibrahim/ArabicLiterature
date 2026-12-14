@@ -121,6 +121,11 @@
             source.selected_candidate = choice.reading;
             source.candidate_source = choice.source;
             source.candidate_bundle_sha256 = choice.sha256;
+            if (choice.version === "4.0-phase1") {
+                source.candidate_version = choice.version;
+                source.original = token.publicAnalysis?.phase1?.reading || null;
+                source.review_kind = "scholarly-selection-from-native-v4-alternatives";
+            }
         }
         if (field === "analysis_review") {
             const choice = token?.publicScholarlyReading;

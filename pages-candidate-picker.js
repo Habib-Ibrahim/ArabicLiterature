@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-    let manifest;
+    let manifest, v4Manifest;
     const files = new Map();
     const fetchJson = async (url, compressed = false, sha = null) => {
         const response = await fetch(url);
@@ -16,24 +16,43 @@
     };
 
     async function read(work, token) {
-        const index = await (manifest ??= fetchJson("./candidates-manifest.json").catch(error => {
-            manifest = undefined;
-            throw error;
-        }));
-        const entry = index.works[work.id];
-        if (!entry) return {state: "unpublished"};
+        const phase1 = token.publicAnalysis?.phase1;
+        const isPhase1 = ["selected","unresolved"].includes(phase1?.state);
+        let index, entry;
+        if (isPhase1) {
+            index = await (v4Manifest ??= fetchJson("./candidates-v4-manifest.json").catch(error => {
+                v4Manifest = undefined;
+                throw error;
+            }));
+            if (index.version !== "4.0-phase1" ||
+                index.engine_revision !== "b886dfb128fa6e6e40425197127b7bd9cd408904" ||
+                index.selected_release_sha256 !== "be434a22e439d774c48821b25bd1a1b16a66e68c0ca75a7f9dcf720b6c5622dc" ||
+                index.work_count !== 333 || Object.keys(index.works || {}).length !== 333)
+                throw Error("Invalid v4 candidate release manifest");
+            entry = index.works[work.id];
+            if (!entry || entry.version !== "4.0-phase1" || entry.kind !== "native-paired" ||
+                entry.token_count !== work.token_count || entry.url !== "./analysis-candidates-v4/" + work.id + ".json.gz")
+                throw Error("V4 candidate release does not match the displayed analysis");
+        } else {
+            index = await (manifest ??= fetchJson("./candidates-manifest.json").catch(error => {
+                manifest = undefined;
+                throw error;
+            }));
+            entry = index.works[work.id];
+            if (!entry) return {state: "unpublished"};
+        }
         const file = work.id + ".json.gz";
         const route = typeof entry.url === "string" ? entry.url.split("/") : [];
         const onOtherVolume = route.length === 4 && route[0] === ".." &&
             /^ArabicLiterature-Volumes-(?:[2-9]|[1-9][0-9]+)$/.test(route[1]) &&
             route[2] === "analysis-candidates" && route[3] === file;
         if (index.format !== "pages-candidates-v1" || entry.source_sha256 !== work.source_sha256 ||
-            (entry.url !== "./analysis-candidates/" + file && !onOtherVolume)) {
+            (!isPhase1 && entry.url !== "./analysis-candidates/" + file && !onOtherVolume)) {
             throw Error("Candidate source does not match the published text");
         }
         const prefix = work.id + ".w";
         const ordinal = Number(token.id.slice(prefix.length));
-        if (!token.id.startsWith(prefix) || !Number.isSafeInteger(ordinal) || ordinal < 1) {
+        if (!token.id.startsWith(prefix) || !Number.isSafeInteger(ordinal) || ordinal < 1 || ordinal > work.token_count) {
             throw Error("Invalid token ID");
         }
         if (!files.has(entry.url)) {
@@ -53,11 +72,19 @@
             if (!Array.isArray(options)) throw Error("Native candidate pool is incomplete");
             const reading = id => id === -1 ? null : table[id];
             const candidates = options.map(reading);
-            if (candidates.some(c => !Array.isArray(c))) throw Error("Native candidate table is incomplete");
+            if (candidates.some(c => !Array.isArray(c) || c.length !== 3 ||
+                    c.some(v => v !== null && typeof v !== "string")) ||
+                    ![form,contextual].every(c => c === -1 || options.includes(c)))
+                throw Error("Native candidate table or selections are incomplete");
             const paired = {form: reading(form), contextual: reading(contextual), sha: entry.candidate_sha256};
             if (paired.form === undefined || paired.contextual === undefined) throw Error("Native paired reading is incomplete");
-            return {state: options.length ? "available" : "empty", candidates, paired,
-                    provenance: entry.provenance, sha: entry.candidate_sha256};
+            if (isPhase1) {
+                const expected = phase1.reading ? ["lemma","root","pos"].map(k=>phase1.reading[k] ?? null) : null;
+                if (JSON.stringify(expected) !== JSON.stringify(paired.contextual))
+                    throw Error("V4 candidate contextual selection differs from the published result");
+            }
+            return {state: options.length ? "available" : "empty", candidates, paired, isPhase1,
+                    version: entry.version || null, provenance: entry.provenance, sha: entry.candidate_sha256};
         }
         const [ids, table] = payload;
         if (ids.length !== work.token_count) throw Error("Candidate count differs from the text");
@@ -83,7 +110,7 @@
         const [lemma, root, pos] = reading;
         const value = JSON.stringify({lemma, root, pos});
         token.publicCandidate = {reading: {lemma, root, pos}, source: data.provenance,
-                                 sha256: data.sha, value};
+                                 sha256: data.sha, value, version: data.version || null};
         const field = document.getElementById("field");
         field.querySelector('option[value="analysis"]').disabled = false;
         field.value = "analysis";
@@ -96,16 +123,20 @@
     async function render(panel, work, token) {
         const section = document.createElement("details");
         const title = document.createElement("summary");
-        title.textContent = "Other AAW2 candidates";
+        const isPhase1 = ["selected","unresolved"].includes(token.publicAnalysis?.phase1?.state);
+        title.textContent = isPhase1 ? "AAW2 v4 alternatives — choose the correct reading" : "Other AAW2 candidates";
         const status = document.createElement("p");
         status.textContent = "Loading candidates…";
         section.append(title, status);
-        panel.append(section);
+        const v4 = isPhase1 ? panel.querySelector(".phase1-analysis") : null;
+        if (v4 && v4.parentElement === panel) panel.insertBefore(section, v4.nextSibling);
+        else panel.append(section);
+        if (isPhase1) section.open = true;
         try {
             const data = await read(work, token);
             if (!section.isConnected) return;
-            if (data.paired) {
-                token.publicNativePair = data.paired;
+            if (data.paired) token.publicNativePair = data.paired;
+            if (data.paired && !data.isPhase1) {
                 if (!token.publicAnalysis.suggestions?.length) panel.querySelector(".contextual-analysis-status")?.remove();
                 const paired = document.createElement("section");
                 for (const [label, reading] of [
@@ -133,10 +164,14 @@
                 }[data.state];
                 return;
             }
-            status.textContent = data.provenance + ". Choose a reading to open a correction draft.";
-            const baseline = token.publicAnalysis.form || token.publicAnalysis.preference;
+            status.textContent = data.isPhase1
+                ? data.candidates.length + " native AAW2 v4 candidate(s) returned for this token. Choose the correct reading for editorial review. The current automatic selection is marked."
+                : data.provenance + ". Choose a reading to open a correction draft.";
+            const baseline = data.isPhase1 ? token.publicAnalysis.phase1.reading :
+                (token.publicAnalysis.form || token.publicAnalysis.preference);
             for (const reading of data.candidates) {
-                if (baseline && reading.every((value, i) => value === (baseline[["lemma", "root", "pos"][i]] ?? null))) continue;
+                const current = baseline && reading.every((value, i) => value === (baseline[["lemma", "root", "pos"][i]] ?? null));
+                if (!data.isPhase1 && current) continue;
                 const button = document.createElement("button");
                 button.type = "button";
                 button.className = "work";
@@ -146,12 +181,19 @@
                 } else {
                     button.textContent = [lemma, root, pos].filter(Boolean).join(" · ");
                 }
+                if (data.isPhase1 && current) {
+                    const mark = document.createElement("small");
+                    mark.textContent = " — current v4 selection";
+                    button.append(mark);
+                }
                 button.addEventListener("click", () => choose(token, reading, data));
                 section.append(button);
             }
             if (!section.querySelector("button")) status.textContent = "No alternative to the displayed reading is available.";
         } catch {
-            if (section.isConnected) status.textContent = "Candidate data could not be verified or loaded.";
+            if (section.isConnected) status.textContent = isPhase1
+                ? "V4 candidate data could not be verified or loaded. You can still enter a scholarly reading below."
+                : "Candidate data could not be verified or loaded.";
         }
     }
 
