@@ -75,7 +75,8 @@ summary{cursor:pointer;font-weight:650}
 }
 @media(max-width:700px){.reader-tools nav{margin-inline-start:0}.reading{font-size:var(--arabic-font-size,23px)}.paper{padding:16px;min-height:unset}h1{font-size:30px}}
 .phase1-analysis{border-left:4px solid var(--green);padding-left:12px;margin-bottom:14px}.phase1-analysis small{color:var(--muted)}
-</style><script src="./pages-reader.js"></script><script defer src="./pages-pos-labels.js?v=layout-1"></script><script defer src="./pages-phase1.js?v=4.0-phase1"></script><script defer src="./pages-analysis-panel.js?v=4.0-phase1"></script><script defer src="./pages-candidate-picker.js?v=layout-1"></script><script defer src="./pages-evidence.js"></script></head><body>
+.scholarly-reading{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.scholarly-reading label{display:block;margin-top:8px}.scholarly-reading input{width:100%;box-sizing:border-box;margin:3px 0 8px}.scholarly-reading button.work{margin:3px 0;text-align:start;width:100%}.scholarly-reading summary{cursor:pointer;font-weight:650;margin:8px 0}
+</style><script src="./pages-reader.js?v=scholarly-review-1"></script><script defer src="./pages-pos-labels.js?v=layout-1"></script><script defer src="./pages-phase1.js?v=4.0-phase1"></script><script defer src="./pages-analysis-panel.js?v=4.0-phase1"></script><script defer src="./pages-candidate-picker.js?v=layout-1"></script><script defer src="./pages-scholarly-reading.js?v=1"></script><script defer src="./pages-evidence.js"></script></head><body>
 <header><a href="index.html">ArabicLiterature · الأدب العربي</a><a href="dictionary.html">Dictionary · المعجم</a><a id="searchLink" href="search.html">Corpus search</a><a id="historyLink" href="analysis-versions.html">Analysis history</a></header>
 <main><h1>Scholarly library</h1>
 <p id="libraryIntro" class="intro muted">Read indexed Arabic works continuously, explore provisional AAW2 morphological analyses, and propose scholarly corrections.</p>
@@ -110,7 +111,7 @@ summary{cursor:pointer;font-weight:650}
 <details id="correctDetails"><summary>Suggest a correction</summary>
 <p id="proposalPolicy" class="muted" style="font-size:12px">Proposals are saved privately for later editorial review. No text or annotation is changed automatically.</p>
 <form id="correction"><label for="field">Correction type</label><select id="field">
-<option value="analysis" disabled>Choose an AAW2 candidate</option><option value="lemma">Lemma</option><option value="root">Root</option><option value="pos">Part of speech</option><option value="tokenization">Tokenization</option><option value="text">Text</option><option value="structure">Structure</option><option value="other">Other</option></select>
+<option value="analysis" disabled>Choose an AAW2 candidate</option><option value="analysis_review" disabled>Scholarly corrected reading (lemma, root, POS)</option><option value="lemma">Lemma</option><option value="root">Root</option><option value="pos">Part of speech</option><option value="tokenization">Tokenization</option><option value="text">Text</option><option value="structure">Structure</option><option value="other">Other</option></select>
 <label for="suggestion">Suggested change</label><textarea id="suggestion" rows="2" maxlength="300" required></textarea>
 <label for="reason">Reason or supporting evidence</label><textarea id="reason" rows="3" maxlength="2000" required></textarea>
 <label for="reviewer">Name (optional)</label><input id="reviewer" maxlength="120">
@@ -192,6 +193,7 @@ async function jumpToDisagreement(entry){
 }
 function detail(token){
 window.aawCandidatePicker?.clear();
+window.aawScholarlyReading?.clear();
 const changedToken=selectedToken!==token;
 selectedToken=token;const panel=$("word");panel.replaceChildren();
 const analysis=panel.closest(".analysis");
@@ -218,10 +220,14 @@ if(token.analysis_published===false && window.aawPublicAnalysis && selectedWorkM
     window.aawPublicAnalysis.render(panel,data);
     window.aawEvidence?.render(panel,selectedWorkMeta,token,data);
     window.aawCandidatePicker?.render(panel,selectedWorkMeta,token);
+    window.aawScholarlyReading?.render(panel,selectedWorkMeta,token,data);
     for(const field of fields)field.disabled=false;
     $("correctionstatus").textContent="Token: "+token.id;
   }).catch(()=>{
-    if(selectedToken===token)pending.textContent="Analysis could not be loaded. Source correction is available.";
+    if(selectedToken===token){
+      pending.textContent="Analysis could not be loaded. You can still propose a corrected reading.";
+      window.aawScholarlyReading?.render(panel,selectedWorkMeta,token,{});
+    }
   });
   return;
 }
