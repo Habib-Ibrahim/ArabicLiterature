@@ -102,6 +102,11 @@
             source.context_state = review.contextState;
             source.contextual_suggestions = review.suggestions;
             source.heuristic_suggestion = review.heuristic;
+            if (review.phase1) {
+                source.analysis_version = review.phase1.version || "4.0-phase1";
+                source.phase1_context_state = review.phase1.state;
+                source.phase1_reading = review.phase1.reading || null;
+            }
         }
         if (token?.publicNativePair) {
             const pair = token.publicNativePair;
@@ -116,6 +121,19 @@
             source.selected_candidate = choice.reading;
             source.candidate_source = choice.source;
             source.candidate_bundle_sha256 = choice.sha256;
+        }
+        if (field === "analysis_review") {
+            const choice = token?.publicScholarlyReading;
+            if (!choice || choice.value !== proposed) throw Error("Choose or enter a corrected reading again.");
+            const reading = choice.reading;
+            if (!reading || !["lemma","root","pos"].every(k => typeof reading[k] === "string") ||
+                !reading.lemma || !reading.pos || JSON.stringify(reading) !== proposed)
+                throw Error("Corrected reading is incomplete.");
+            const review = token.publicAnalysis;
+            source.original = review?.phase1?.reading || review?.form || review?.preference || null;
+            source.corrected_reading = reading;
+            source.review_origin = choice.source;
+            source.review_kind = "scholarly-proposal-not-native-candidate-claim";
         }
         const draft = new URL("https://github.com/" + repo + "/issues/new");
         draft.searchParams.set("title", "Correction (" + field + "): " + (token?.surface || work.title));
