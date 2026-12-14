@@ -21,7 +21,7 @@
     };
     const lexical = (lemma, root, pos) => lemma || root || pos ? {lemma, root, pos} : null;
 
-    async function read(work, token) {
+    async function readLegacy(work, token) {
         const manifest = await load("./analysis-manifest.json");
         if (manifest.format !== "per-work-site-table-and-chunk-packs-v1") throw Error("Unsupported analysis format");
         const entry = manifest.works[work.id];
@@ -45,6 +45,19 @@
         const [, suggestions, heuristic] = extras.find(extra => extra[0] === offset) || [null, [], null];
         return {form: lexical(lemma, root, pos), preference: lexical(pl, pr, pp), status, scope, preferenceStatus,
                 contextState, suggestions, heuristic, predictionBundle: entry.predictions_sha256};
+    }
+
+    async function read(work, token) {
+        const [legacy, v4] = await Promise.allSettled([
+            readLegacy(work,token),
+            window.aawPhase1 ? window.aawPhase1.read(work,token) : Promise.reject(Error("AAW2 v4 client unavailable"))
+        ]);
+        const phase1 = v4.status === "fulfilled" ? v4.value : {state:"unavailable"};
+        if (legacy.status === "fulfilled") return {...legacy.value,phase1};
+        if (phase1.state === "selected" || phase1.state === "unresolved")
+            return {phase1,legacyUnavailable:true,form:null,preference:null,suggestions:[],heuristic:null,
+                    contextState:"pool_unavailable",predictionBundle:null};
+        throw legacy.reason;
     }
 
     function render(panel, data) {
@@ -85,11 +98,29 @@
             panel.append(box);
             return box;
         };
+        if (data.phase1) {
+            const states = {
+                selected: "",
+                unresolved: "No contextual reading selected in AAW2 v4.",
+                not_in_phase1: "This work is not yet included in AAW2 v4 Phase I. Earlier analysis is shown below.",
+                unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
+            };
+            const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
+            const box = section("AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
+            box.className = "phase1-analysis";
+            const note = document.createElement("small");
+            note.textContent = "Automatically selected contextual reading; not manually validated.";
+            if (data.phase1.state === "selected") box.append(note);
+        }
+        if (data.legacyUnavailable) {
+            section("Earlier analysis", [], "Earlier analysis could not be loaded.");
+            return;
+        }
         const form = data.form || data.preference;
-        section(data.form ? "Form-based analysis" : data.preference ? "Form-based preference (provisional)" : "Form-based analysis",
+        section(data.form ? "Earlier form-based analysis" : data.preference ? "Earlier form-based preference (provisional)" : "Earlier form-based analysis",
                 form ? [form] : [], "No form-based reading stored");
-        section("Contextual analysis", data.suggestions, states[data.contextState] || "Contextual analysis unavailable").className = "contextual-analysis-status";
-        if (data.heuristic) section("Heuristic suggestion (unreviewed)", [data.heuristic], "");
+        section("Earlier contextual analysis", data.suggestions, states[data.contextState] || "Contextual analysis unavailable").className = "contextual-analysis-status";
+        if (data.heuristic) section("Earlier heuristic suggestion (unreviewed)", [data.heuristic], "");
     }
 
     window.aawPublicAnalysis = {read, render};

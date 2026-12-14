@@ -74,10 +74,15 @@ summary{cursor:pointer;font-weight:650}
  .paper{padding:22px}
 }
 @media(max-width:700px){.reader-tools nav{margin-inline-start:0}.reading{font-size:var(--arabic-font-size,23px)}.paper{padding:16px;min-height:unset}h1{font-size:30px}}
-</style><script src="./pages-reader.js"></script><script defer src="./pages-pos-labels.js?v=layout-1"></script><script defer src="./pages-analysis-panel.js"></script><script defer src="./pages-candidate-picker.js?v=layout-1"></script><script defer src="./pages-evidence.js"></script></head><body>
+.phase1-analysis{border-left:4px solid var(--green);padding-left:12px;margin-bottom:14px}.phase1-analysis small{color:var(--muted)}
+</style><script src="./pages-reader.js"></script><script defer src="./pages-pos-labels.js?v=layout-1"></script><script defer src="./pages-phase1.js?v=4.0-phase1"></script><script defer src="./pages-analysis-panel.js?v=4.0-phase1"></script><script defer src="./pages-candidate-picker.js?v=layout-1"></script><script defer src="./pages-evidence.js"></script></head><body>
 <header><a href="index.html">ArabicLiterature · الأدب العربي</a><a href="dictionary.html">Dictionary · المعجم</a><a id="searchLink" href="search.html">Corpus search</a><a id="historyLink" href="analysis-versions.html">Analysis history</a></header>
 <main><h1>Scholarly library</h1>
 <p id="libraryIntro" class="intro muted">Read indexed Arabic works continuously, explore provisional AAW2 morphological analyses, and propose scholarly corrections.</p>
+<aside class="panel" id="aaw2-v4-phase1-release" aria-label="AAW2 v4 Phase I release">
+<strong>AAW2 v4 — Phase I</strong>
+<span> New contextual selections are available for 333 works (28,346,234 token positions; 98.25% selection coverage). The remaining 960 works retain their earlier analyses. Select a word to see its version-labelled reading.</span>
+</aside>
 <div class="reader-tools">
 <button type="button" id="browseToggle" aria-expanded="false" aria-controls="cataloguePanel">Browse works</button>
 <nav id="disagreements" hidden aria-label="Contextual disagreements">
