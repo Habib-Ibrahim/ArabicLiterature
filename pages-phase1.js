@@ -2,8 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.1";
-    const patchSHA = "636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc";
+    const version = "4.0-phase1+L02.2";
+    const patchSHA = "34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c";
+    const priorSHA = "636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc";
     let manifestPromise, patchPromise;
     const checked = async response => {
         if (!response.ok) throw Error("AAW2 v4 release file unavailable");
@@ -11,12 +12,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-1").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-2").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v1.json" ||
+                    m.selection_patch.file !== "l02-v2.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -34,7 +35,7 @@
             if (sum !== patchSHA) throw Error("AAW2 L02 checksum mismatch");
             const d = JSON.parse(new TextDecoder().decode(bytes));
             if (d.schema !== "arabicliterature-selected-delta-v1" || d.version !== version ||
-                d.base_archive_sha256 !== m.archive_sha256 || d.base_version !== m.version ||
+                d.parent_patch_sha256 !== priorSHA || d.base_archive_sha256 !== m.archive_sha256 || d.base_version !== m.version ||
                 d.engine_revision !== m.engine_revision || d.token_count !== m.token_count ||
                 d.totals.changed !== m.selection_patch.changed_tokens ||
                 Object.keys(d.works).length !== m.selection_patch.changed_works)
@@ -69,7 +70,16 @@
             const edits = new Map();
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
-                if (!rule || (rule.form === "dhu.gen"
+                if (!rule) throw Error("Missing selection change");
+                if (rule.layer === "L02.2") {
+                    const words = rule.after[0].split("@"), tags = rule.after[2].split("@");
+                    const isParticle = rule.form === "rubb.particle";
+                    const at = words.indexOf(isParticle ? "رُبَّ" : "رَبّ");
+                    if ((!isParticle && rule.form !== "rabb.noun") || at < 0 ||
+                        rule.after[1].split("@")[at] !== "ربب" ||
+                        tags[at] !== (isParticle ? "hrfgrr" : "ismtak"))
+                        throw Error("Invalid L02.2 selection");
+                } else if (rule.layer || (rule.form === "dhu.gen"
                     ? rule.surface !== "لذي" || rule.after[2] !== "hrfgrr@ismorm" || rule.before[2] !== "ismwsl"
                     : rule.after[2].split("@").at(-1) !== "ismwsl"))
                     throw Error("Invalid L02 reading");
@@ -103,7 +113,8 @@
                 throw Error("L02 token surface mismatch");
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
-                    patch:{id:"L02.1",origin,form,basis,sha256:patchSHA,original:lexical(before)}};
+                    patch:{id:change.layer || "L02.1",origin,form,basis,
+                           sha256:change.layer ? patchSHA : priorSHA,original:lexical(before)}};
         }
         const code = data.selected[ordinal-1];
         if (code === -1) return {state:"unresolved",version};

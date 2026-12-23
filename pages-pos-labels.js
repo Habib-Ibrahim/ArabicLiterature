@@ -5,8 +5,12 @@
     const clitics = new Set(["ART","DMT","FA","SIN","WAW","hrfcll","hrfgrr","lamamr","lamibt","lamz","nida","nountwk"]);
     function mainSegment(lemmas, roots, tags) {
         if (lemmas.length !== tags.length || lemmas.some(piece => !piece) ||
-            tags.some(code => !lexical.has(code) && !clitics.has(code))) return null;
-        const hosts = tags.map((tag, index) => lexical.has(tag) ? index : -1).filter(index => index >= 0);
+            tags.some((code, index) => !lexical.has(code) && !clitics.has(code) &&
+                !(index === 0 && code === "hrfstf" && lemmas[index] === "أَ" &&
+                  lemmas.includes("رَبّ")))) return null;
+        const hosts = tags.map((tag, index) =>
+            lexical.has(tag) || (tag === "hrfgrr" && lemmas[index] === "رُبَّ" && roots[index] === "ربب")
+                ? index : -1).filter(index => index >= 0);
         if (hosts.length !== 1) return null;
         const [index] = hosts;
         return {lemma: lemmas[index], root: roots.length === tags.length ? roots[index] || null : null, pos: tags[index]};

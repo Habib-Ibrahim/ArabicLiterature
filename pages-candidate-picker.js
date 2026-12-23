@@ -86,7 +86,7 @@
                 if (phase1.patch) {
                     const active = JSON.stringify(triple(phase1.reading));
                     const inPool = candidates.some(c => JSON.stringify(c) === active);
-                    if (phase1.patch.id !== "L02.1" ||
+                    if (!["L02.1","L02.2"].includes(phase1.patch.id) ||
                         phase1.patch.origin !== (inPool ? "native" : "supplement"))
                         throw Error("L02 selection provenance mismatch");
                 }
@@ -169,7 +169,7 @@
                     unpublished: "Candidate lists are not published for this work.",
                     unavailable: "The original candidate pool was not retained for this token.",
                     empty: token.publicAnalysis.phase1?.patch?.origin === "supplement"
-                        ? "The native pool is empty. L02.1 supplies the reading shown above."
+                        ? "The native pool is empty. " + token.publicAnalysis.phase1.patch.id + " supplies the reading shown above."
                         : "AAW2 returned no candidates for this token.",
                 }[data.state];
                 return;
@@ -179,7 +179,7 @@
                 : data.provenance + ". Choose a reading to open a correction draft.";
             if (data.isPhase1 && token.publicAnalysis.phase1.patch?.origin === "supplement") {
                 status.textContent = data.candidates.length +
-                    " native alternatives. L02.1 supplies the current reading separately.";
+                    " native alternatives. " + token.publicAnalysis.phase1.patch.id + " supplies the current reading separately.";
             }
             const baseline = data.isPhase1 ? token.publicAnalysis.phase1.reading :
                 (token.publicAnalysis.form || token.publicAnalysis.preference);

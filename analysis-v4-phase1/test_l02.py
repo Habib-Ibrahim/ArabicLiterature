@@ -46,11 +46,11 @@ class RelativeTests(TestCase):
     def test_published_delta(self):
         raw = (HERE / "l02-v1.json").read_bytes()
         manifest = json.loads((HERE / "manifest.json").read_bytes())
-        self.assertEqual(l02.digest(raw), manifest["selection_patch"]["sha256"])
+        self.assertEqual(l02.digest(raw), manifest["selection_patch"].get("parent_sha256", manifest["selection_patch"]["sha256"]))
         data = json.loads(raw)
         self.assertEqual(data["context_sha256"], l02.digest((HERE / "l02-context.json").read_bytes()))
         self.assertEqual(data["base_archive_sha256"], l02.BASE_ZIP)
-        self.assertEqual(data["version"], manifest["effective_version"])
+        self.assertEqual(data["version"], l02.VERSION)
         self.assertEqual(len(data["works"]), 288)
         stats = Counter()
         for wid, groups in data["works"].items():

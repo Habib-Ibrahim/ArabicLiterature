@@ -1,7 +1,7 @@
-"""L02.1 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 and cumulative L02.2 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v1.json ArabicLiterature-v4-phase1.zip revised.zip
+    python l02.py apply l02-v2.json ArabicLiterature-v4-phase1.zip revised.zip
 Reproduce it from the site files and the reviewed spelling exceptions:
     python l02.py build SITE_ROOT l02-context.json rebuilt.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -222,7 +222,15 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule["form"] == "dhu.gen":
+        if rule.get("layer") == "L02.2":
+            particle = rule["form"] == "rubb.particle"
+            word = "رُبَّ" if particle else "رَبّ"
+            parts = new[0].split("@")
+            require((particle or rule["form"] == "rabb.noun") and word in parts, "Wrong L02.2 form")
+            at = parts.index(word)
+            require(new[1].split("@")[at] == "ربب" and
+                    new[2].split("@")[at] == ("hrfgrr" if particle else "ismtak"), "Wrong L02.2 triple")
+        elif rule["form"] == "dhu.gen":
             require(new == GENITIVE and rule["surface"] == "لذي" and
                     rule["before"] == list(triple(("", "ms"))), "Not a genitive exclusion")
         else:
@@ -251,7 +259,12 @@ def apply_work(data, changes, groups):
 def apply(delta, base, dest):
     raw = delta.read_bytes()
     patch = json.loads(raw)
-    require(patch["schema"] == SCHEMA and patch["version"] == VERSION and
+    version = patch["version"]
+    current = version == "4.0-phase1+L02.2"
+    expected = "34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c" if current else "636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc"
+    require(digest(raw) == expected, "Use the published L02 patch without modifications")
+    filename = "l02-v2.json" if current else "l02-v1.json"
+    require(patch["schema"] == SCHEMA and (current or version == VERSION) and
             patch["base_archive_sha256"] == BASE_ZIP == digest(base.read_bytes()), "Wrong base release")
     require(not dest.exists(), "Use a new output file")
     count = changed = 0
@@ -277,27 +290,33 @@ def apply(delta, base, dest):
                 out.writestr(zipfile.ZipInfo(w["annotation_file"]), blob)
             require(count == m["annotated_tokens"] + patch["totals"]["filled"]
                     and changed == patch["totals"]["changed"], "Delta totals differ")
-            m.update(version=VERSION, annotated_tokens=count, unresolved_tokens=m["token_count"] - count,
+            m.update(version=version, annotated_tokens=count, unresolved_tokens=m["token_count"] - count,
                      coverage_pct=count * 100 / m["token_count"], base_archive_sha256=BASE_ZIP,
-                     patch_file="l02-v1.json", patch_sha256=digest(raw), patch_counts=patch["totals"])
+                     patch_file=filename, patch_sha256=digest(raw), patch_counts=patch["totals"])
             out.writestr(zipfile.ZipInfo("manifest.json"), encode(m))
-            out.writestr(zipfile.ZipInfo("l02-v1.json"), raw)
+            out.writestr(zipfile.ZipInfo(filename), raw)
             for name in ("README.md", "RELEASE-NOTES.md"):
                 out.writestr(zipfile.ZipInfo("BASE-" + name), src.read(name))
-            notes = (f"# ArabicLiterature · AAW2 {VERSION}\n\n"
+            notes = (f"# ArabicLiterature · AAW2 {version}\n\n"
                      f"This corrected Phase I selection covers {count:,} of {m['token_count']:,} positions. "
-                     f"L02.1 changed {changed:,} readings, including {patch['totals']['filled']:,} previously unresolved positions. "
+                     f"The cumulative patch changed {changed:,} readings, including {patch['totals']['filled']:,} previously unresolved positions. "
                      "The engine revision identifies the unmodified base. This is a separate rule-based revision. "
                      "The readings remain hypotheses.\n\n"
                      "Each selected array indexes its own file's lemma, root and POS table. A value of -1 marks an unresolved token. "
-                     "In l02-v1.json, each work lists pairs of a zero-based change index and one-based source ordinals. "
+                     f"In {filename}, each work lists pairs of a zero-based change index and one-based source ordinals. "
                      "Each change gives the surface, before and after triples, grammatical form, source and basis. "
-                     "Native means an exact match in the original candidate pool. Supplements are supplied separately by L02.1. "
+                     "Native means an exact match in the original candidate pool. The patch labels separately supplied readings as supplements. "
                      "The native candidate data retain the original rankings.\n\n"
                      "See BASE-README.md for the original schema, attribution and licensing. "
                      "The base counts there are historical. The revised counts are in manifest.json. "
                      "Credit ArabicLiterature and OpenITI, CC BY-NC-SA 4.0. "
                      "Base dataset https://doi.org/10.5281/zenodo.25202793\n")
+            if current:
+                stats = patch["rabb_totals"]
+                notes += (f"\nL02.2 contributes {stats['changed']:,} changes on top of L02.1. "
+                          "The changes carrying layer L02.2 concern رَبّ and رُبَّ. Other changes belong to L02.1. "
+                          "The rabb_held section lists unchanged spellings, reasons and ordinals by work ID. "
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.2.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")
@@ -305,7 +324,7 @@ def apply(delta, base, dest):
         with dest.open("xb") as out:
             while block := tmp.read(1024 * 1024):
                 out.write(block)
-    print(VERSION, changed, count, digest(dest.read_bytes()))
+    print(version, changed, count, digest(dest.read_bytes()))
 
 
 if __name__ == "__main__":
