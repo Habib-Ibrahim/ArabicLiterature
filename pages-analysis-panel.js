@@ -106,12 +106,12 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.17";
+            const revised = data.phase1.version === "4.0-phase1+L02.18";
             const edit = data.phase1.patch || data.phase1.classification;
             const la = edit?.id === "L02.9" ? edit.evidence : null;
-            const ranked = ["L02.11","L02.12","L02.13","L02.14","L02.15","L02.16","L02.17"].includes(edit?.id) ? edit.evidence : null;
+            const ranked = ["L02.11","L02.12","L02.13","L02.14","L02.15","L02.16","L02.17","L02.18"].includes(edit?.id) ? edit.evidence : null;
             const idh = edit?.id === "L02.10" ? edit.evidence : null;
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.17" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, ranked || idh || la);
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.18" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, ranked || idh || la);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
@@ -121,7 +121,7 @@
                 note.dir = "ltr";
                 note.textContent = "L02.16 · Open review · Q " + r.ref + " · " + r.reading + ". ";
                 const link = document.createElement("a");
-                link.href = "mushaf-review.html?token=" + r.ordinal;
+                link.href = "mushaf-18.html?token=" + r.ordinal;
                 link.textContent = "See the alternatives";
                 note.append(link);
                 if (!note.isConnected) box.append(note);

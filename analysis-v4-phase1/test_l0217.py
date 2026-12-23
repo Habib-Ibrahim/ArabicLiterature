@@ -15,7 +15,7 @@ class SecondPass(unittest.TestCase):
     def setUpClass(cls):
         cls.man=json.loads((HERE/'manifest.json').read_bytes())
         cls.cfg=cls.man['selection_patch']
-        cls.packed=(HERE/cls.cfg['file']).read_bytes()
+        cls.packed=(HERE/'l02-v17.json.gz').read_bytes()
         cls.raw=gzip.decompress(cls.packed)
         cls.patch=json.loads(cls.raw)
         cls.old=json.loads((HERE/'l02-v16.json').read_bytes())
@@ -23,9 +23,9 @@ class SecondPass(unittest.TestCase):
                    for n in ns if cls.patch['changes'][k].get('layer')=='L02.17'}
 
     def test_digest(self):
-        self.assertEqual(l02.digest(self.raw), self.cfg['sha256'])
-        self.assertEqual(l02.digest(self.packed),self.cfg['compressed_sha256'])
-        self.assertEqual(self.patch['version'],self.man['effective_version'])
+        self.assertEqual(l02.digest(self.raw), self.cfg['history']['l02-v17.json'])
+        self.assertEqual(l02.digest(self.packed),'2e076fdab5f461685beb5a3d6cb8b9a46a84d030cfa5555f97de5de0a9bce311')
+        self.assertEqual(self.patch['version'],'4.0-phase1+L02.17')
         self.assertEqual(self.patch['parent_patch_sha256'],self.cfg['history']['l02-v16.json'])
         self.assertEqual(self.patch['context_sha256'],self.old['context_sha256'])
         self.assertEqual(self.patch['engine_revision'],self.old['engine_revision'])
@@ -66,4 +66,4 @@ class SecondPass(unittest.TestCase):
         self.assertEqual(self.edits[13844]['after'][2],'WAW@f3l01')
         self.assertNotIn(1475,self.edits)
         self.assertNotIn(1479,self.edits)
-        self.assertEqual(self.cfg['effective_annotated_tokens'],27850396)
+        self.assertEqual(self.man['annotated_tokens']+self.patch['totals']['filled'],27850396)
