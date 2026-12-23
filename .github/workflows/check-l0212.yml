@@ -1,4 +1,4 @@
-name: Verify published L02.12 in Chrome
+name: Verify published L02.13 in Chrome
 on:
   push:
     branches:
@@ -15,134 +15,317 @@ jobs:
           import json, hashlib, subprocess, time, urllib.request, urllib.error, shutil, concurrent.futures
           base="https://habib-ibrahim.github.io/ArabicLiterature/"
           checks={
-            "analysis-v4-phase1/l02-v12.json": "6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41",
-            "analysis-v4-phase1/l0212-review.json": "1b87a223b87c93123ba30334fb42a2d287e4979db2ee57a7d4e5be88fb03bef4",
-            "analysis-v4-phase1/l0212.py": "fd847f8907e40812ac54f1976d7a6c9eea075e79717089405bbd6f613935b3e6",
-            "analysis-v4-phase1/manifest.json": "0f9532c659cbb8d8bfb1181c6e54935d738a36b177f24c3cf819f4d85ab00f0b",
-            "analysis-v4-phase1/l02.py": "99188d55b722a07731f2efd38c6a91fc10652020b94c46641965d3f44f77a1a8",
-            "analysis-v4-phase1/test_l0211.py": "bb7ba63106cc738671c5bcb97bedae5776b0f272765128edbbcddd9951a5fc94",
-            "pages-phase1.js": "ab55e5e1bdfe2ce3813c03e6fbd9b9f3818b69576ebabc4f828bfa4498b8976e",
-            "pages-analysis-panel.js": "172d555cf866597b8c92d4ef997920e8226e46d9d9037e84bcc5cb5147fedc27",
-            "pages-candidate-picker.js": "2d8b84a5a0354d528f821ed6b86bac68317968ac2fee5be172bd5141747a16b4",
-            "pages-pos-labels.js": "81752e9da9567261e6b73b6f09d730eb7533c84a27d18714d837c8c02c0a08ef",
-            "index.html": "109ce81ee00c8d24a98811460c7145f1e01de9c219b7b9cdcf471e753688855b",
-            "analysis-v4-phase1/test_l0212.py": "0105ffa24406e746c1f0dddd0e234b2d5651845b9476316f26da20c787664378",
-            "analysis-v4-phase1/L02.12.md": "b2988f23b5f73f910fabd3756787651fff0e78dcacdf17e0b1e3f14106bd6eb7"
+            "index.html": "8a59f327cd23ad231ba4944e10de0899fbdfe0ad239cc9b9fa03b54dbc3b336c",
+            "pages-analysis-panel.js": "8be657f48432a5bb429d0d6d8e69a7a2612e1ad0b610c3165ec551fbb0b0c4a3",
+            "pages-candidate-picker.js": "e20ad32295c513d473ff07e19f9be885134cae3df314d95a8366d0de7261db16",
+            "pages-phase1.js": "0a4eda3fa950d1d7c9e4e84cb2090978ee3468c81839df74a1dfeb95f92ddbca",
+            "pages-pos-labels.js": "27034e92068bb099a641ee90859536c674d33810afaf95ff3226dfd84599467f",
+            "analysis-v4-phase1/l02-v13.json": "cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728",
+            "analysis-v4-phase1/l02.py": "e2e1921df21d3f531a3c6027d9f6fb264ed6aa446e674b35d954aba18b346c8f",
+            "analysis-v4-phase1/l0213-review.json": "b0dc2f0924225ffbc81875137623a439db2d8aa6e62211157f0bd86a0b494bec",
+            "analysis-v4-phase1/l0213.py": "7a2f0fb485c304cb03c4f57ecedbaf6b26b8fd56588fa79d8696138fc3eeebb0",
+            "analysis-v4-phase1/manifest.json": "6d4be6414d1e9704469c096440a9959f7c99fae5f8f5d87d50293617579d3401",
+            "analysis-v4-phase1/test_l0212.py": "368888f6beb1aad7b33736c101d8e2565f9eeb1a42a4fee35bb93e12f878feac",
+            "analysis-v4-phase1/test_l0213.py": "271576d7da82dd7a8169b02201604de0173cc66fee6907372a6e429d17ab3830",
+            "analysis-v4-phase1/L02.13.md": "a117e9cb3c8224352ce1ba3ff3497d29d7d6ff7132294b786926f57bc1d64368"
           }
           cases=[
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=8&token=openiti_7aa5668ae4b76417864ba51f.w00000036",
+              [
+                "هُدًى مصدر هَدَى",
+                "QAC 2:2:6"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=14&token=openiti_7aa5668ae4b76417864ba51f.w00000093",
+              [
+                "آمَنَّا ماضٍ للمتكلمين من آمَنَ",
+                "QAC 2:8:5"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=17&token=openiti_7aa5668ae4b76417864ba51f.w00000123",
+              [
+                "قِيلَ ماضٍ مبنيّ للمجهول من قَالَ",
+                "QAC 2:11:2"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=107&token=openiti_7aa5668ae4b76417864ba51f.w00001716",
+              [
+                "أُوتُوا ماضٍ مبنيّ للمجهول من آتَى",
+                "QAC 2:101:14"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=108&token=openiti_7aa5668ae4b76417864ba51f.w00001783",
+              [
+                "لام الابتداء مع مَنْ الموصولة",
+                "QAC 2:102:59",
+                "اللام الموطئة للقسم مع مَنْ الشرطية"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=127&token=openiti_7aa5668ae4b76417864ba51f.w00002155",
+              [
+                "حَقَّ نائب عن المفعول المطلق",
+                "QAC 2:121:5"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=132&token=openiti_7aa5668ae4b76417864ba51f.w00002244",
+              [
+                "آمِنًا نعت منصوب",
+                "QAC 2:126:8"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=136&token=openiti_7aa5668ae4b76417864ba51f.w00002330",
+              [
+                "اللام المزحلقة مع مِنْ الجارّة",
+                "QAC 2:130:17"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=149&token=openiti_7aa5668ae4b76417864ba51f.w00002588",
+              [
+                "هَدَى فعل ماضٍ",
+                "QAC 2:143:34"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=160&token=openiti_7aa5668ae4b76417864ba51f.w00002790",
+              [
+                "لام الجرّ مع مَنْ الموصولة",
+                "QAC 2:154:3"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=204&token=openiti_7aa5668ae4b76417864ba51f.w00003771",
+              [
+                "اللام الفارقة مع مِنْ الجارّة",
+                "QAC 2:198:25"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=218&token=openiti_7aa5668ae4b76417864ba51f.w00003985",
+              [
+                "اتَّقَوْا فعل ماضٍ للجمع",
+                "QAC 2:212:11"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=284&token=openiti_7aa5668ae4b76417864ba51f.w00005849",
+              [
+                "اتَّقُوا فعل أمر للجمع",
+                "QAC 2:278:4"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=313&token=openiti_7aa5668ae4b76417864ba51f.w00006516",
+              [
+                "حَقّ اسم بمعنى الاستحقاق أو المسوّغ",
+                "QAC 3:21:9"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=378&token=openiti_7aa5668ae4b76417864ba51f.w00007667",
+              [
+                "حَقّ اسم بمعنى الثبوت والصدق",
+                "QAC 3:86:11"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=389&token=openiti_7aa5668ae4b76417864ba51f.w00007821",
+              [
+                "آمِنًا خبر كان",
+                "QAC 3:97:9"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=491&token=openiti_7aa5668ae4b76417864ba51f.w00009634",
+              [
+                "اللام المزحلقة مع مَنْ الموصولة",
+                "QAC 3:199:5"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=587&token=openiti_7aa5668ae4b76417864ba51f.w00011848",
+              [
+                "وَعَدَ ماضٍ مبنيّ للمعلوم",
+                "QAC 4:95:24"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=614&token=openiti_7aa5668ae4b76417864ba51f.w00012353",
+              [
+                "وَعْد مصدر وَعَدَ",
+                "QAC 4:122:14"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=794&token=openiti_7aa5668ae4b76417864ba51f.w00016335",
+              [
+                "يَرَوْا مضارع مجزوم بلم",
+                "QAC 6:6:2"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=800&token=openiti_7aa5668ae4b76417864ba51f.w00016427",
+              [
+                "لام الجرّ مع مَنْ الاستفهامية",
+                "QAC 6:12:2"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=813&token=openiti_7aa5668ae4b76417864ba51f.w00016638",
+              [
+                "يَرَوْا فعل الشرط مجزوم",
+                "QAC 6:25:15"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=971&token=openiti_7aa5668ae4b76417864ba51f.w00019502",
+              [
+                "اللام الموطئة للقسم مع مَنْ الشرطية",
+                "QAC 7:18:6",
+                "مَنْ الموصولة بعد لام التوكيد"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=983&token=openiti_7aa5668ae4b76417864ba51f.w00019707",
+              [
+                "حَقَّ فعل ماضٍ من حقق",
+                "QAC 7:30:4"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1451&token=openiti_7aa5668ae4b76417864ba51f.w00027921",
+              [
+                "يَرَوْا مضارع منصوب بعد حتّى",
+                "QAC 10:88:27"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1741&token=openiti_7aa5668ae4b76417864ba51f.w00032697",
+              [
+                "وُعِدَ ماضٍ مبنيّ للمجهول",
+                "QAC 13:35:4"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1784&token=openiti_7aa5668ae4b76417864ba51f.w00033453",
+              [
+                "آمِنًا مفعول به ثانٍ",
+                "QAC 14:35:8"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4257&token=openiti_7aa5668ae4b76417864ba51f.w00062238",
+              [
+                "آمِنًا حال",
+                "QAC 41:40:17"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4913&token=openiti_7aa5668ae4b76417864ba51f.w00068909",
+              [
+                "تُكَذِّبَانِ مضارع مرفوع للمخاطبَيْن",
+                "QAC 55:13:4"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4504&token=openiti_7aa5668ae4b76417864ba51f.w00064942",
+              [
+                "قِيلَ ماضٍ مبنيّ للمجهول من قَالَ",
+                "QAC 45:32:2"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4504&token=openiti_7aa5668ae4b76417864ba51f.w00064944",
+              [
+                "وَعْد مصدر وَعَدَ",
+                "QAC 45:32:4"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4504&token=openiti_7aa5668ae4b76417864ba51f.w00064946",
+              [
+                "حَقّ اسم بمعنى الثبوت والصدق",
+                "QAC 45:32:6"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4778&token=openiti_7aa5668ae4b76417864ba51f.w00068116",
+              [
+                "يَرَوْا فعل الشرط مجزوم",
+                "QAC 52:44:2"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4847&token=openiti_7aa5668ae4b76417864ba51f.w00068530",
+              [
+                "يَرَوْا فعل الشرط مجزوم",
+                "QAC 54:2:2"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4148&token=openiti_7aa5668ae4b76417864ba51f.w00060680",
+              [
+                "لام الجرّ مع مَنْ الاستفهامية",
+                "QAC 40:16:10"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=2756&token=openiti_7aa5668ae4b76417864ba51f.w00044848",
+              [
+                "لام الجرّ مع مَنْ الاستفهامية",
+                "QAC 23:84:2"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1748&token=openiti_7aa5668ae4b76417864ba51f.w00032830",
+              [
+                "لام الجرّ مع مَنْ الاستفهامية",
+                "QAC 13:42:16"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=2607&token=openiti_7aa5668ae4b76417864ba51f.w00043045",
+              [
+                "لام الابتداء مع مَنْ الموصولة",
+                "QAC 22:13:2"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_827008b53fb72dadac8a4fd4&passage=590&token=openiti_827008b53fb72dadac8a4fd4.w00042879",
+              [
+                "هُدًى مصدر هَدَى",
+                "QAC 2:5:3",
+                "QAC 31:5:3",
+                "The passage matches a complete verse."
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_827008b53fb72dadac8a4fd4&passage=10937&token=openiti_827008b53fb72dadac8a4fd4.w00674664",
+              [
+                "اللام المزحلقة مع مَنْ الموصولة",
+                "QAC 3:199:5",
+                "The passage matches a complete verse."
+              ]
+            ],
             [
               "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=10&token=openiti_7aa5668ae4b76417864ba51f.w00000049",
               [
                 "أُنْزِلَ ماضٍ مبنيّ للمجهول",
                 "QAC 2:4:4"
               ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=50&token=openiti_7aa5668ae4b76417864ba51f.w00000675",
-              [
-                "همزة الاستفهام والفاء ولا النافية",
-                "QAC 2:44:9"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=782&token=openiti_7aa5668ae4b76417864ba51f.w00016118",
-              [
-                "أَنْزِلْ فعل أمر للدعاء",
-                "QAC 5:114:7"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=628&token=openiti_7aa5668ae4b76417864ba51f.w00012648",
-              [
-                "أَنْزَلَ ماضٍ مبنيّ للمعلوم",
-                "QAC 4:136:14",
-                "أُنْزِلَ ماضٍ مبنيّ للمجهول"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1705&token=openiti_7aa5668ae4b76417864ba51f.w00031960",
-              [
-                "كُذِبُوا ماضٍ مبنيّ للمجهول من كَذَبَ",
-                "QAC 12:110:8",
-                "كُذِّبُوا ماضٍ مبنيّ للمجهول من كَذَّبَ"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=60&token=openiti_7aa5668ae4b76417864ba51f.w00000798",
-              [
-                "عِنْد للعلاقة أو الاعتبار",
-                "QAC 2:54:19"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_105f006cce9bd80f05bd5938&passage=44&token=openiti_105f006cce9bd80f05bd5938.w00002103",
-              [
-                "همزة الاستفهام والفاء ولا النافية",
-                "QAC 45:23:23",
-                "The passage matches a complete verse."
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=149&token=openiti_7aa5668ae4b76417864ba51f.w00002561",
-              [
-                "عَلَى حرف جرّ",
-                "QAC 2:143:7"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=54&token=openiti_7aa5668ae4b76417864ba51f.w00000705",
-              [
-                "وَاتَّقُوا فعل أمر للجمع",
-                "QAC 2:48:1"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=95&token=openiti_7aa5668ae4b76417864ba51f.w00001482",
-              [
-                "جَاءَ فعل ماضٍ وهم ضمير مفعول به",
-                "QAC 2:89:2"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=196&token=openiti_7aa5668ae4b76417864ba51f.w00003560",
-              [
-                "يُحِبُّ مضارع أَحَبَّ",
-                "QAC 2:190:12"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=202&token=openiti_7aa5668ae4b76417864ba51f.w00003689",
-              [
-                "لَمْ حرف نفي وجزم وقلب",
-                "QAC 2:196:46"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=357&token=openiti_7aa5668ae4b76417864ba51f.w00007269",
-              [
-                "لِمَ استفهام عن السبب",
-                "QAC 3:65:3"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4902&token=openiti_7aa5668ae4b76417864ba51f.w00068868",
-              [
-                "عَلَّمَ فعل ماضٍ مزيد بالتضعيف",
-                "QAC 55:2:1"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=982&token=openiti_7aa5668ae4b76417864ba51f.w00019694",
-              [
-                "عِنْد ظرف مكان",
-                "QAC 7:29:7",
-                "عِنْد للزمان، أي وقت الصلاة"
-              ]
             ]
           ]
           def check(item):
               path,want=item
-              uri=base+path+('' if path.endswith('l02-v12.json') else '?v=l02-12')
+              uri=base+path+('' if path.endswith('l02-v13.json') else '?v=l02-13')
               for num in range(5):
                   try:
                       with urllib.request.urlopen(uri,timeout=35) as res:
@@ -179,7 +362,7 @@ jobs:
                   limit=time.monotonic()+35
                   while True:
                       boxes=drv(prefix+'execute/sync',{'script':'return Array.from(document.querySelectorAll(".phase1-analysis"), v=>v.textContent);','args':[]})
-                      if any(all(term in box for term in ['L02.12',*terms]) for box in boxes):
+                      if any(all(term in box for term in ['L02.13',*terms]) for box in boxes):
                           print("Verified in Chrome",uri.split('token=')[-1],*terms)
                           break
                       if time.monotonic()>limit:
@@ -187,7 +370,7 @@ jobs:
                           print("URL",drv(prefix+'url'))
                           raise AssertionError(terms)
                       time.sleep(.35)
-              print("All",len(cases),"live reader checks passed for c098ceb33e665568bae9b3d516672dcafb64436a")
+              print("All",len(cases),"live reader checks passed for bbf7582b537aecfdaa22319e7c122cdb7f6024d8")
           finally:
               driver.terminate()
               driver.wait(timeout=10)
