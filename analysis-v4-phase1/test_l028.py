@@ -120,8 +120,7 @@ class Inna(unittest.TestCase):
     def test_cumulative(self):
         cfg = json.loads((HERE / "manifest.json").read_bytes())
         m,d = cfg["selection_patch"],self.patch
-        self.assertEqual(cfg["effective_version"],rule.VERSION)
-        self.assertEqual(m["sha256"],l02.digest(self.raw))
+        self.assertEqual(m["history"]["l02-v8.json"],l02.digest(self.raw))
         self.assertEqual(m["inna_review_sha256"],rule.LEDGER_SHA)
         self.assertEqual(m["inna_totals"],d["inna_totals"])
         self.assertEqual(d["version"],rule.VERSION)
@@ -140,7 +139,7 @@ class Inna(unittest.TestCase):
             self.assertEqual(len(ords),len(set(ords)),w)
         for k,added in {"changed":838,"checked":2765,"native":592,"supplement":246,"filled":0,"context":838}.items():
             self.assertEqual(d["totals"][k]-prev["totals"][k],added)
-        self.assertEqual(m["changed_tokens"],133936)
+        self.assertEqual(d["totals"]["changed"],133936)
         self.assertEqual(m["effective_annotated_tokens"],27850122)
 
 

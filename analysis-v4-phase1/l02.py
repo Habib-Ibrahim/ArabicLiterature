@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.8 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.9 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v8.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.8 with the L02.7 parent, l028.py and l028-review.json.
-    python l028.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v9.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.9 with the L02.8 parent, l029.py and l029-review.json.
+    python l029.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -265,6 +265,15 @@ INNA = {
 }
 
 
+# For each spelling and role, pin the origin, target and admissible prior triples.
+LA = {
+    "فلا|la.prohibitive": ["PRO","supplement",["ف@لَا","ف@لا","FA@hrfjzm"],[["ف@لَا","ف@لا","FA@hrfnaf"]]],
+    "لا|la.negative": ["NEG","native",["لَا","لا","hrfnaf"],[["لاَ","لا","hrfwsl"]]],
+    "لا|la.prohibitive": ["PRO","supplement",["لَا","لا","hrfjzm"],[["لَا","لا","hrfnaf"]]],
+    "ولا|la.prohibitive": ["PRO","supplement",["و@لَا","و@لا","WAW@hrfjzm"],[["و@لَا","و@لا","WAW@hrfnaf"]]],
+}
+
+
 def apply_work(data, changes, groups):
     st = data["analysis_table"]
     selected = data["selected"]
@@ -274,7 +283,14 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.8":
+        if rule.get("layer") == "L02.9":
+            item = LA.get(rule["surface"] + "|" + rule["form"])
+            require(item and rule["origin"] == item[1] and new == tuple(item[2])
+                    and rule["before"] in item[3], "Wrong L02.9 reading or prefix")
+            if rule["form"] == "la.negative":
+                require(data["work_id"] == "openiti_7aa5668ae4b76417864ba51f" and ordinals == [35263],
+                        "Unexpected L02.9 conjunction correction")
+        elif rule.get("layer") == "L02.8":
             item = INNA.get(rule["surface"] + "|" + rule["form"])
             require(item and rule["origin"] == item[1] and new == tuple(item[2])
                     and rule["before"] in item[3], "Wrong L02.8 reading or prefix")
@@ -378,6 +394,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.6": ("l02-v6.json","c6408d1ebe22a404b21525e19876d2c9ab0bea2b0db6ba4634ab70d8ec326d85"),
         "4.0-phase1+L02.7": ("l02-v7.json","043ee8000b488fb048f852815d50e8b4fe2b8a3dd1dae651a0c8e54386173d1b"),
         "4.0-phase1+L02.8": ("l02-v8.json","237a9dea200a550a43fcfb54f3d32f62cf9a15a77d984dacb1cbb38daca62c4c"),
+        "4.0-phase1+L02.9": ("l02-v9.json","1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -489,6 +506,19 @@ def apply(delta, base, dest):
                           "Comparison with Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
                           "(https://corpus.quran.com/).\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.8.md\n")
+            if "la_totals" in patch:
+                stats = patch["la_totals"]
+                notes += (f"\nL02.9 revises {stats['changed']:,} readings of لا، ولا، فلا. "
+                          f"This includes {stats['mushaf']} Muṣḥaf readings and {stats['verse_matches']} exact "
+                          "full-verse matches in other works. The jussive particle uses hrfjzm, including requests. "
+                          "Negative uses keep hrfnaf. One erroneous conjunction is replaced by a native negative. "
+                          "Consult la_review for the function of every source occurrence, including retained "
+                          "readings. JINS marks categorical negation, PRO negative directives and petitions, "
+                          "OATH the oath formula, and NEG other negative uses. Resolve explanations in la_reasons. "
+                          "la_verses maps every matched position in other works to its source ordinals. "
+                          "Comparison with Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
+                          "(https://corpus.quran.com/).\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.9.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

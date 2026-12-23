@@ -61,7 +61,7 @@
     }
 
     function render(panel, data) {
-        const section = (title, readings, empty) => {
+        const section = (title, readings, empty, la = null) => {
             const box = document.createElement("section");
             const heading = document.createElement("h3");
             heading.textContent = title;
@@ -69,7 +69,7 @@
             for (const reading of readings) {
                 const item = document.createElement("p");
                 if (window.aawPublicPos) {
-                    window.aawPublicPos.appendReading(item, reading);
+                    window.aawPublicPos.appendReading(item, reading, la);
                 } else {
                     item.textContent = [reading.lemma, reading.root, reading.pos || reading.category].filter(Boolean).join(" · ");
                 }
@@ -106,8 +106,10 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.8";
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.8" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
+            const revised = data.phase1.version === "4.0-phase1+L02.9";
+            const edit = data.phase1.patch || data.phase1.classification;
+            const la = edit?.id === "L02.9" ? edit.evidence : null;
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.9" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, la);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
@@ -115,12 +117,15 @@
             if (data.phase1.review) {
                 note.textContent = data.phase1.review.id + " left this reading unchanged for review (" + data.phase1.review.reason + ").";
             }
-            const edit = data.phase1.patch;
             if (edit) {
-                if (edit.id === "L02.8" || edit.id === "L02.7") {
+                if (la || edit.id === "L02.8" || edit.id === "L02.7") {
                     const e = edit.evidence;
                     const particle = edit.id === "L02.8";
-                    const labels = particle ? {
+                    const labels = la ? {
+                        PRO:e.reason === "prayer" ? "لَا الدعائية" : "لَا الناهية",
+                        NEG:"لَا النافية", JINS:"لَا النافية للجنس", OATH:"لَا مع القَسَم",
+                        REBUT:"لَا للردّ"
+                    } : particle ? {
                         ACC:"إِنَّ الناسخة", COND:"إِنْ الشرطية", NEG:"إِنْ النافية",
                         LIGHT:"إِنْ المخففة من الثقيلة", EXTRA:"إِنْ الزائدة"
                     } : {
@@ -128,11 +133,14 @@
                         INTG:"interrogative مَنْ (اسم استفهام)", V:"the perfect verb مَنَّ (منن)"
                     };
                     note.dir = "ltr";
-                    note.textContent = edit.id + (edit.origin === "supplement"
+                    note.textContent = data.phase1.classification
+                        ? "L02.9 retains the negative tag and identifies " + labels[e.role] + ". " + e.explanation
+                        : edit.id + (edit.origin === "supplement"
                         ? " supplies " + labels[e.role] + " because the original candidates lack this reading. "
                         : " selected " + labels[e.role] + " from the original candidates. ") + e.explanation;
                     if (e.alternative) note.append(" Another possible analysis is " + labels[e.alternative] + ".");
-                    if (e.comparison !== e.role) note.append(" The comparison corpus uses " + e.comparison + " here.");
+                    const comparable = la && ["JINS","OATH"].includes(e.role) ? "NEG" : e.role;
+                    if (e.comparison !== comparable) note.append(" The comparison corpus uses " + e.comparison + " here.");
                     if (e.matched) note.append(" The passage matches a complete verse.");
                     note.append(" Compare ");
                     e.references.forEach((ref,i) => {
@@ -205,16 +213,18 @@
                     ? "L02.1 selected this relative pronoun from the original AAW2 candidates."
                     : "L02.1 supplied this relative pronoun outside the native candidate list.";
                 }
-                const prior = document.createElement("details");
-                const summary = document.createElement("summary");
-                summary.textContent = "Original v4 selection";
-                prior.append(summary);
-                const row = document.createElement("p");
-                if (edit.original && window.aawPublicPos) window.aawPublicPos.appendReading(row, edit.original);
-                else row.textContent = edit.original ? Object.values(edit.original).filter(Boolean).join(" · ")
-                    : "No contextual reading was selected.";
-                prior.append(row);
-                box.append(prior);
+                if (data.phase1.patch) {
+                    const prior = document.createElement("details");
+                    const summary = document.createElement("summary");
+                    summary.textContent = "Original v4 selection";
+                    prior.append(summary);
+                    const row = document.createElement("p");
+                    if (edit.original && window.aawPublicPos) window.aawPublicPos.appendReading(row, edit.original);
+                    else row.textContent = edit.original ? Object.values(edit.original).filter(Boolean).join(" · ")
+                        : "No contextual reading was selected.";
+                    prior.append(row);
+                    box.append(prior);
+                }
             }
         }
         if (data.legacyUnavailable) {
