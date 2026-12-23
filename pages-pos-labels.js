@@ -10,6 +10,12 @@
                   lemmas[index+1] === "جَرَى" && tags[index+1] === "f3l01") &&
                 !(index === 0 && code === "hrfstf" && lemmas[index] === "أَ" &&
                   lemmas.includes("رَبّ")))) return null;
+        // In وَمِنْ and فَمِنْ, the preposition itself is the host.
+        if (tags.length === 2 && roots.length === 2 && tags[1] === "hrfgrr" &&
+            ["مِن","مِنْ"].includes(lemmas[1]) && roots[1] === "من" &&
+            roots[0] === lemmas[0] && ((tags[0] === "WAW" && lemmas[0] === "و") ||
+                                      (tags[0] === "FA" && lemmas[0] === "ف")))
+            return {lemma:lemmas[1], root:roots[1], pos:tags[1]};
         const hosts = tags.map((tag, index) =>
             lexical.has(tag) || (tag === "hrfgrr" && lemmas[index] === "رُبَّ" && roots[index] === "ربب")
                 ? index : -1).filter(index => index >= 0);

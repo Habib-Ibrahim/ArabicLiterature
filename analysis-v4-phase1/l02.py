@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.6 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.7 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v6.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.6 from a checkout containing L02.5 with l026.py.
-    python l025.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v7.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.7 with the L02.6 parent, l027.py and l027-review.json.
+    python l027.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -259,7 +259,18 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.6":
+        if rule.get("layer") == "L02.7":
+            lead = {"من": ("", "", ""), "ومن": ("و@", "و@", "WAW@"), "فمن": ("ف@", "ف@", "FA@")}.get(rule["surface"])
+            host = {"man.relative": ("مَنْ", "من", "ismwsl"), "man.conditional": ("مَنْ", "من", "ismshrt"),
+                    "man.interrogative": ("مَنْ", "من", "ismstfh"), "manna.verb": ("مَنَّ", "منن", "f3l01")}.get(rule["form"])
+            require(lead and host and rule["origin"] == "native" and
+                    new == tuple(p+h for p,h in zip(lead,host)), "Wrong L02.7 analysis or prefix")
+            prior = rule["before"]
+            is_prep = any(prior == [p+h for p,h in zip(lead,(lemma,"من","hrfgrr"))] for lemma in ("مِن", "مِنْ"))
+            require(is_prep or (data["work_id"] == "openiti_7aa5668ae4b76417864ba51f" and
+                    rule["surface"] == "من" and rule["form"] == "man.interrogative" and
+                    ordinals == [48638] and prior == ["مَنْ","من","ismwsl"]), "Unexpected L02.7 prior")
+        elif rule.get("layer") == "L02.6":
             key = rule["surface"] + "|" + rule["form"]
             supplied = rule["form"] in {"purpose","emphatic","emphatic.iv"}
             require(TAJRI.get(key) == new and rule["origin"] == ("supplement" if supplied else "native"),
@@ -346,6 +357,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.4": ("l02-v4.json","9ed27864aee0c9f35b53eaecf80c501be4f2ee4e1aa74c19843ebd30ad663b4a"),
         "4.0-phase1+L02.5": ("l02-v5.json","c1737411f2fa6b701269b4da27c0a6fca37bce2579042ef0c3f1887ca60ac6c7"),
         "4.0-phase1+L02.6": ("l02-v6.json","c6408d1ebe22a404b21525e19876d2c9ab0bea2b0db6ba4634ab70d8ec326d85"),
+        "4.0-phase1+L02.7": ("l02-v7.json","043ee8000b488fb048f852815d50e8b4fe2b8a3dd1dae651a0c8e54386173d1b"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -435,6 +447,17 @@ def apply(delta, base, dest):
                           f"{stats['supplement']} analyses supply combinations with purpose or emphatic lām. "
                           f"The tajri_held section records {stats['held']} unchanged positions for review.\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.6.md\n")
+            if "man_totals" in patch:
+                stats = patch["man_totals"]
+                notes += (f"\nL02.7 selects {stats['changed']:,} original candidates for من، ومن، فمن. "
+                          f"This includes {stats['mushaf']} Muṣḥaf readings and {stats['verse_matches']} exact "
+                          "full-verse matches in other works. Prepositions retain their original readings. "
+                          "In the patch, man_review maps source ordinals to spelling, QAC word reference, "
+                          "comparison tag, editorial tag, reason key and any recorded alternative. "
+                          "See man_reasons for the explanations and man_verses for matched source ordinals. "
+                          "Comparison with Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
+                          "(https://corpus.quran.com/).\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.7.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

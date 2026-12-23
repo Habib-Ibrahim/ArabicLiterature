@@ -2,9 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.6";
-    const patchSHA = "c6408d1ebe22a404b21525e19876d2c9ab0bea2b0db6ba4634ab70d8ec326d85";
-    const priorSHA = "c1737411f2fa6b701269b4da27c0a6fca37bce2579042ef0c3f1887ca60ac6c7";
+    const version = "4.0-phase1+L02.7";
+    const patchSHA = "043ee8000b488fb048f852815d50e8b4fe2b8a3dd1dae651a0c8e54386173d1b";
+    const priorSHA = "c6408d1ebe22a404b21525e19876d2c9ab0bea2b0db6ba4634ab70d8ec326d85";
     // Frozen forms for this edition. The full patch is also verified by digest.
     const tajri = {
         "تجرى|imperfect": ["جَرَى","جري","f3l01"],
@@ -38,6 +38,27 @@
         "وجرين|perfect": ["و@جَرَى","و@جري","WAW@f3l01"],
         "ولتجري|purpose": ["و@ل@جَرَى","و@ل@جري","WAW@hrfnsb@f3l01"],
     };
+    const mushaf = "openiti_7aa5668ae4b76417864ba51f";
+    const manHosts = {
+        "man.relative": ["REL","مَنْ","من","ismwsl"],
+        "man.conditional": ["COND","مَنْ","من","ismshrt"],
+        "man.interrogative": ["INTG","مَنْ","من","ismstfh"],
+        "manna.verb": ["V","مَنَّ","منن","f3l01"]
+    };
+    function manEvidence(delta, workId, n, rule) {
+        const ids = workId === mushaf ? [n] : delta.man_verses[workId]?.[n];
+        if (!ids?.length) throw Error("Missing L02.7 evidence");
+        const rows = ids.map(id => delta.man_review[id]);
+        const host = manHosts[rule.form];
+        for (const row of rows) {
+            if (!row || row[0] !== rule.surface || row[3] !== host[0] ||
+                !/^\d+:\d+:\d+$/.test(row[1]) || !delta.man_reasons[row[4]])
+                throw Error("Inconsistent L02.7 evidence");
+        }
+        const [, , comparison, role, reason, alternative] = rows[0];
+        return {references:rows.map(row => row[1]), comparison, role, alternative,
+                explanation:delta.man_reasons[reason], matched:workId !== mushaf};
+    }
     let manifestPromise, patchPromise;
     const checked = async response => {
         if (!response.ok) throw Error("AAW2 v4 release file unavailable");
@@ -45,12 +66,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-6").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-7").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v6.json" ||
+                    m.selection_patch.file !== "l02-v7.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -104,7 +125,19 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.6") {
+                if (rule.layer === "L02.7") {
+                    const lead = {"من":["","",""], "ومن":["و@","و@","WAW@"], "فمن":["ف@","ف@","FA@"]}[rule.surface];
+                    const host = manHosts[rule.form];
+                    if (!lead || !host || rule.origin !== "native" ||
+                        JSON.stringify(rule.after) !== JSON.stringify(lead.map((prefix,i) => prefix+host[i+1])))
+                        throw Error("Invalid L02.7 selection");
+                    const prep = ["مِن","مِنْ"].some(lemma => JSON.stringify(rule.before) ===
+                        JSON.stringify([lead[0]+lemma, lead[1]+"من", lead[2]+"hrfgrr"]));
+                    if (!prep && !(work.id === mushaf && rule.surface === "من" &&
+                        rule.form === "man.interrogative" && ordinals.length === 1 && ordinals[0] === 48638 &&
+                        JSON.stringify(rule.before) === JSON.stringify(["مَنْ","من","ismwsl"])))
+                        throw Error("Invalid L02.7 prior");
+                } else if (rule.layer === "L02.6") {
                     const expected = tajri[rule.surface + "|" + rule.form];
                     const added = ["purpose","emphatic","emphatic.iv"].includes(rule.form);
                     if (!expected || JSON.stringify(expected) !== JSON.stringify(rule.after) ||
@@ -173,7 +206,8 @@
                     if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || edits.has(n) ||
                         JSON.stringify(rule.before) !== JSON.stringify(before))
                         throw Error("L02 prior reading mismatch");
-                    edits.set(n, rule);
+                    edits.set(n, rule.layer === "L02.7"
+                        ? {...rule, evidence:manEvidence(delta,work.id,n,rule)} : rule);
                 }
             }
             const held = new Map();
@@ -208,12 +242,13 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.6" ? patchSHA :
-                               change.layer === "L02.5" ? priorSHA :
+                           sha256:change.layer === "L02.7" ? patchSHA :
+                               change.layer === "L02.6" ? priorSHA :
+                               change.layer === "L02.5" ? "c1737411f2fa6b701269b4da27c0a6fca37bce2579042ef0c3f1887ca60ac6c7" :
                                change.layer === "L02.4" ? "9ed27864aee0c9f35b53eaecf80c501be4f2ee4e1aa74c19843ebd30ad663b4a" :
                                change.layer === "L02.3" ? "e29bda4330c23861ee7b4796904c5c3e512b22d7280975ae124757ffb19c9cb3" :
                                change.layer === "L02.2" ? "34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c" : "636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc",
-                           original:lexical(before)}};
+                           original:lexical(before), ...(change.evidence ? {evidence:change.evidence} : {})}};
         }
         const code = data.selected[ordinal-1];
         if (code === -1) return {state:"unresolved",version};
