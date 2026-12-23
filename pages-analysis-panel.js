@@ -106,15 +106,19 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.3";
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.3" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
+            const revised = data.phase1.version === "4.0-phase1+L02.4";
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.4" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
             if (data.phase1.state === "selected") box.append(note);
             const edit = data.phase1.patch;
             if (edit) {
-                if (edit.id === "L02.3") {
+                if (edit.id === "L02.4") {
+                    note.textContent = edit.form === "lillah.emphatic"
+                        ? "L02.4 supplies the emphatic لَـ before الله in this passage. The original pool lacks this reading."
+                        : "L02.4 selected the preposition لِـ and the divine name الله from the native candidates.";
+                } else if (edit.id === "L02.3") {
                     const reason = {
                         "kull": "the quantifier كُلّ",
                         "kall.burden": "the noun كَلّ (a burden)",

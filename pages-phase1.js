@@ -2,9 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.3";
-    const patchSHA = "e29bda4330c23861ee7b4796904c5c3e512b22d7280975ae124757ffb19c9cb3";
-    const priorSHA = "34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c";
+    const version = "4.0-phase1+L02.4";
+    const patchSHA = "9ed27864aee0c9f35b53eaecf80c501be4f2ee4e1aa74c19843ebd30ad663b4a";
+    const priorSHA = "e29bda4330c23861ee7b4796904c5c3e512b22d7280975ae124757ffb19c9cb3";
     let manifestPromise, patchPromise;
     const checked = async response => {
         if (!response.ok) throw Error("AAW2 v4 release file unavailable");
@@ -12,12 +12,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-3").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-4").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v3.json" ||
+                    m.selection_patch.file !== "l02-v4.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -71,7 +71,16 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.3") {
+                if (rule.layer === "L02.4") {
+                    const lead = {"لله":["",""], "فلله":["ف@","FA@"], "ولله":["و@","WAW@"]}[rule.surface];
+                    const emphatic = rule.form === "lillah.emphatic";
+                    const lam = emphatic ? "lamibt" : "hrfgrr";
+                    if (!lead || (!emphatic && rule.form !== "lillah.prep") ||
+                        rule.origin !== (emphatic ? "supplement" : "native") ||
+                        JSON.stringify(rule.after) !== JSON.stringify([
+                            lead[0]+"ل@اللَّه", lead[0]+"ل@أله", lead[1]+lam+"@ismAll"
+                        ])) throw Error("Invalid L02.4 selection");
+                } else if (rule.layer === "L02.3") {
                     const words = rule.after[0].split("@"), roots = rule.after[1].split("@");
                     const tags = rule.after[2].split("@");
                     const expected = {
@@ -127,8 +136,9 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.3" ? patchSHA :
-                               change.layer === "L02.2" ? priorSHA : "636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc",
+                           sha256:change.layer === "L02.4" ? patchSHA :
+                               change.layer === "L02.3" ? priorSHA :
+                               change.layer === "L02.2" ? "34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c" : "636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc",
                            original:lexical(before)}};
         }
         const code = data.selected[ordinal-1];

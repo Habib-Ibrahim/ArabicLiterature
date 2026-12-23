@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.3 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.4 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v3.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.3 from a checkout containing L02.2 with l023.py.
-    python l023.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v4.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.4 from a checkout containing L02.3 with l024.py.
+    python l024.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -224,7 +224,15 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.3":
+        if rule.get("layer") == "L02.4":
+            lead = {"لله": ("",""), "فلله": ("ف@","FA@"), "ولله": ("و@","WAW@")}.get(rule["surface"])
+            emphatic = rule["form"] == "lillah.emphatic"
+            lam = "lamibt" if emphatic else "hrfgrr"
+            require(lead and (emphatic or rule["form"] == "lillah.prep") and
+                    rule["origin"] == ("supplement" if emphatic else "native") and
+                    new == (lead[0]+"ل@اللَّه", lead[0]+"ل@أله", lead[1]+lam+"@ismAll"),
+                    "Wrong L02.4 analysis or origin")
+        elif rule.get("layer") == "L02.3":
             host = {"kull": ("كُلّ","كلل","ismori"), "kall.burden": ("كَلّ","كلل","ismmas1"),
                     "kalla.particle": ("كَلاَّ","كلا","hrfrd3"), "akala.imperative": ("أَكَلَ","أكل","f3l01"),
                     "wakkala.verb": ("وَكَّلَ","وكل","f3l02"), "wukkila.verb": ("وُكِّلَ","وكل","f3l02pas")
@@ -277,6 +285,7 @@ def apply(delta, base, dest):
         VERSION: ("l02-v1.json","636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc"),
         "4.0-phase1+L02.2": ("l02-v2.json","34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c"),
         "4.0-phase1+L02.3": ("l02-v3.json","e29bda4330c23861ee7b4796904c5c3e512b22d7280975ae124757ffb19c9cb3"),
+        "4.0-phase1+L02.4": ("l02-v4.json","9ed27864aee0c9f35b53eaecf80c501be4f2ee4e1aa74c19843ebd30ad663b4a"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -341,6 +350,15 @@ def apply(delta, base, dest):
                           "The kull_held section records unchanged spellings, reasons and ordinals. "
                           "These may include correct readings. Review in context with the original text.\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.3.md\n")
+            if "lillah_totals" in patch:
+                stats = patch["lillah_totals"]
+                notes += (f"\nL02.4 changes {stats['changed']:,} readings of لله, فلله and ولله. "
+                          f"{stats['native']:,} restore the preposition لِـ from existing candidates. "
+                          f"{stats['supplement']} supply an emphatic لَـ in named passages. "
+                          "The tag lamibt records the emphatic use, including possible oath responses. "
+                          f"The lillah_held section identifies {stats['held']} unchanged tokens for review. "
+                          "The source spelling is preserved.\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.4.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")
