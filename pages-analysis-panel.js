@@ -106,15 +106,33 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.4";
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.4" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
+            const revised = data.phase1.version === "4.0-phase1+L02.5";
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.5" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
             if (data.phase1.state === "selected") box.append(note);
+            if (data.phase1.review) {
+                note.textContent = "L02.5 left this reading unchanged for review (" + data.phase1.review.reason + ").";
+            }
             const edit = data.phase1.patch;
             if (edit) {
-                if (edit.id === "L02.4") {
+                if (edit.id === "L02.5") {
+                    const reason = {
+                        "haqq.noun": "the noun حَقّ with the definite article",
+                        "haqq.adjective": edit.basis.includes("variant")
+                            ? "the adjective حَقّ in a reported variant reading"
+                            : "the adjective حَقّ with the definite article",
+                        "huqq": "the noun حُقّ meaning a small container",
+                        "lahiqa": edit.basis.includes("imperfect")
+                            ? "the first-person imperfect of لَحِقَ"
+                            : "a command from لَحِقَ meaning to join or catch up",
+                        "alhaqa": "the causative verb أَلْحَقَ"
+                    }[edit.form];
+                    note.textContent = edit.form === "haqq.emphatic"
+                        ? "L02.5 supplies the emphatic لَـ after إنّ in لَلْحَقُّ. The original pool lacks this reading."
+                        : "L02.5 selected " + reason + ". This reading was in the original candidate list.";
+                } else if (edit.id === "L02.4") {
                     note.textContent = edit.form === "lillah.emphatic"
                         ? "L02.4 supplies the emphatic لَـ before الله in this passage. The original pool lacks this reading."
                         : "L02.4 selected the preposition لِـ and the divine name الله from the native candidates.";

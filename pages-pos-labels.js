@@ -23,13 +23,13 @@
             arabic: Object.hasOwn(labels, code) ? labels[code] : null,
         }));
     }
-    function append(parent, value) {
+    function append(parent, value, gloss = null) {
         describe(value).forEach(({code, arabic}, index) => {
             if (index) parent.append(" + ");
             const meaning = document.createElement("bdi");
             meaning.lang = "ar";
             meaning.dir = "rtl";
-            meaning.textContent = arabic || "رمز غير مفسر";
+            meaning.textContent = gloss || arabic || "رمز غير مفسر";
             const raw = document.createElement("bdi");
             raw.dir = "ltr";
             raw.textContent = code;
@@ -39,6 +39,10 @@
     function appendReading(parent, {lemma, root, pos, category}) {
         const parts = value => typeof value === "string" && value ? value.split("@") : [];
         const lemmas = parts(lemma), roots = parts(root), tags = parts(pos);
+        // The native adjspl label is underspecified. Only gloss the exact
+        // definite adjective at issue here. Retain the original tag.
+        const adjective = lemma === "ال@حَقّ" && root === "ال@حقق" && pos === "ART@adjspl";
+        const gloss = tag => adjective && tag === "adjspl" ? "صفة" : null;
         function line(box, label, value, dir) {
             if (!value) return;
             const row = document.createElement("span");
@@ -65,7 +69,7 @@
                 const mainPos = document.createElement("span");
                 mainPos.className = "main-pos";
                 mainPos.append("Main POS ");
-                append(mainPos, stem.pos);
+                append(mainPos, stem.pos, gloss(stem.pos));
                 summary.append(mainPos);
             } else {
                 line(summary, "Main segment", "Not established", "ltr");
@@ -77,7 +81,7 @@
                 segment.style.paddingInlineStart = "0.6em";
                 line(segment, "Segment " + (i + 1), lemmas[i], "rtl");
                 if (roots.length === lemmas.length) line(segment, "AAW2 root field", roots[i], "rtl");
-                append(segment, tags[i]);
+                append(segment, tags[i], gloss(tags[i]));
             }
             if (roots.length && roots.length !== lemmas.length) {
                 line(block(), "AAW2 root field (unsegmented)", root, "rtl");

@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.4 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.5 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v4.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.4 from a checkout containing L02.3 with l024.py.
-    python l024.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v5.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.5 from a checkout containing L02.4 with l025.py.
+    python l025.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -224,7 +224,25 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.4":
+        if rule.get("layer") == "L02.5":
+            surface, form = rule["surface"], rule["form"]
+            lead = {"الحق": ("",""), "فالحق": ("ف@","FA@"), "والحق": ("و@","WAW@"),
+                    "بالحق": ("ب@","hrfgrr@"), "وبالحق": ("و@ب@","WAW@hrfgrr@"),
+                    "للحق": ("ل@","hrfgrr@"), "وللحق": ("و@ل@","WAW@hrfgrr@"),
+                    "كالحق": ("ك@","hrfgrr@")}.get(surface)
+            host = {"haqq.noun": ("ال@حَقّ","ال@حقق","ART@ismtak"),
+                    "haqq.adjective": ("ال@حَقّ","ال@حقق","ART@adjspl"),
+                    "haqq.emphatic": ("ال@حَقّ","ال@حقق","ART@ismtak"),
+                    "huqq": ("ال@حُقّ","ال@حقق","ART@ismori"),
+                    "lahiqa": ("لَحِقَ","لحق","f3l01"), "alhaqa": ("أَلْحَقَ","لحق","f3l04")}.get(form)
+            emphatic = form == "haqq.emphatic"
+            require(lead and host and (not emphatic or surface == "للحق")
+                    and (form != "haqq.adjective" or surface == "الحق")
+                    and (form not in {"lahiqa","alhaqa"} or "hrfgrr" not in lead[1])
+                    and rule["origin"] == ("supplement" if emphatic else "native")
+                    and new == (lead[0]+host[0], lead[0]+host[1],
+                                ("lamz@" if emphatic else lead[1])+host[2]), "Wrong L02.5 reading")
+        elif rule.get("layer") == "L02.4":
             lead = {"لله": ("",""), "فلله": ("ف@","FA@"), "ولله": ("و@","WAW@")}.get(rule["surface"])
             emphatic = rule["form"] == "lillah.emphatic"
             lam = "lamibt" if emphatic else "hrfgrr"
@@ -286,6 +304,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.2": ("l02-v2.json","34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c"),
         "4.0-phase1+L02.3": ("l02-v3.json","e29bda4330c23861ee7b4796904c5c3e512b22d7280975ae124757ffb19c9cb3"),
         "4.0-phase1+L02.4": ("l02-v4.json","9ed27864aee0c9f35b53eaecf80c501be4f2ee4e1aa74c19843ebd30ad663b4a"),
+        "4.0-phase1+L02.5": ("l02-v5.json","c1737411f2fa6b701269b4da27c0a6fca37bce2579042ef0c3f1887ca60ac6c7"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -359,6 +378,15 @@ def apply(delta, base, dest):
                           f"The lillah_held section identifies {stats['held']} unchanged tokens for review. "
                           "The source spelling is preserved.\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.4.md\n")
+            if "haqq_totals" in patch:
+                stats = patch["haqq_totals"]
+                notes += (f"\nL02.5 revises {stats['changed']:,} readings of الحق and prefixed forms. "
+                          "It distinguishes the noun and adjective حَقّ, the small container حُقّ, "
+                          "and forms of لَحِقَ and أَلْحَقَ. Existing compatible nominal subtypes are preserved. "
+                          f"{stats['supplement']} analyses supply an emphatic lām after إنّ. "
+                          f"The haqq_held section records {stats['held']} positions left unchanged for review. "
+                          "Source spellings and earlier corrections are preserved.\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.5.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

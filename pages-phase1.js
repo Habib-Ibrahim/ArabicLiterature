@@ -2,9 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.4";
-    const patchSHA = "9ed27864aee0c9f35b53eaecf80c501be4f2ee4e1aa74c19843ebd30ad663b4a";
-    const priorSHA = "e29bda4330c23861ee7b4796904c5c3e512b22d7280975ae124757ffb19c9cb3";
+    const version = "4.0-phase1+L02.5";
+    const patchSHA = "c1737411f2fa6b701269b4da27c0a6fca37bce2579042ef0c3f1887ca60ac6c7";
+    const priorSHA = "9ed27864aee0c9f35b53eaecf80c501be4f2ee4e1aa74c19843ebd30ad663b4a";
     let manifestPromise, patchPromise;
     const checked = async response => {
         if (!response.ok) throw Error("AAW2 v4 release file unavailable");
@@ -12,12 +12,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-4").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-5").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v4.json" ||
+                    m.selection_patch.file !== "l02-v5.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -71,7 +71,30 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.4") {
+                if (rule.layer === "L02.5") {
+                    const lead = {
+                        "الحق":["",""], "فالحق":["ف@","FA@"], "والحق":["و@","WAW@"],
+                        "بالحق":["ب@","hrfgrr@"], "وبالحق":["و@ب@","WAW@hrfgrr@"],
+                        "للحق":["ل@","hrfgrr@"], "وللحق":["و@ل@","WAW@hrfgrr@"],
+                        "كالحق":["ك@","hrfgrr@"]
+                    }[rule.surface];
+                    const host = {
+                        "haqq.noun":["ال@حَقّ","ال@حقق","ART@ismtak"],
+                        "haqq.adjective":["ال@حَقّ","ال@حقق","ART@adjspl"],
+                        "haqq.emphatic":["ال@حَقّ","ال@حقق","ART@ismtak"],
+                        "lahiqa":["لَحِقَ","لحق","f3l01"], "alhaqa":["أَلْحَقَ","لحق","f3l04"],
+                        "huqq":["ال@حُقّ","ال@حقق","ART@ismori"]
+                    }[rule.form];
+                    const emphatic = rule.form === "haqq.emphatic";
+                    const verb = rule.form === "lahiqa" || rule.form === "alhaqa";
+                    if (!lead || !host || (verb && lead[1].includes("hrfgrr")) ||
+                        (rule.form === "haqq.adjective" && rule.surface !== "الحق") ||
+                        (emphatic && rule.surface !== "للحق") ||
+                        rule.origin !== (emphatic ? "supplement" : "native") ||
+                        JSON.stringify(rule.after) !== JSON.stringify([
+                            lead[0]+host[0], lead[0]+host[1], (emphatic ? "lamz@" : lead[1])+host[2]
+                        ])) throw Error("Invalid L02.5 selection");
+                } else if (rule.layer === "L02.4") {
                     const lead = {"لله":["",""], "فلله":["ف@","FA@"], "ولله":["و@","WAW@"]}[rule.surface];
                     const emphatic = rule.form === "lillah.emphatic";
                     const lam = emphatic ? "lamibt" : "hrfgrr";
@@ -114,7 +137,15 @@
                     edits.set(n, rule);
                 }
             }
-            return {data, edits};
+            const held = new Map();
+            for (const [surface,reason,ordinals] of delta.haqq_held[work.id] || []) {
+                for (const n of ordinals) {
+                    if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count ||
+                        edits.has(n) || held.has(n)) throw Error("Invalid L02.5 review position");
+                    held.set(n,{surface,reason});
+                }
+            }
+            return {data, edits, held};
         })().catch(error => { cache.delete(work.id); throw error; });
         cache.set(work.id,pending);
         return pending;
@@ -128,7 +159,7 @@
         if (!token.id.startsWith(prefix) || !Number.isSafeInteger(ordinal) ||
             ordinal < 1 || ordinal > entry.token_count)
             throw Error("Invalid AAW2 v4 token ID");
-        const {data, edits} = await overlay(work,entry,m);
+        const {data, edits, held} = await overlay(work,entry,m);
         const change = edits.get(ordinal);
         if (change) {
             if (token.surface !== undefined && change.surface !== token.surface)
@@ -136,8 +167,9 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.4" ? patchSHA :
-                               change.layer === "L02.3" ? priorSHA :
+                           sha256:change.layer === "L02.5" ? patchSHA :
+                               change.layer === "L02.4" ? priorSHA :
+                               change.layer === "L02.3" ? "e29bda4330c23861ee7b4796904c5c3e512b22d7280975ae124757ffb19c9cb3" :
                                change.layer === "L02.2" ? "34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c" : "636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc",
                            original:lexical(before)}};
         }
@@ -150,7 +182,10 @@
             triple.some(x => x !== null && typeof x !== "string"))
             throw Error("Invalid AAW2 v4 reading");
         const [lemma,root,pos] = triple;
-        return {state:"selected",version,reading:{lemma,root,pos}};
+        const review = held.get(ordinal);
+        if (review && token.surface !== undefined && review.surface !== token.surface)
+            throw Error("L02 review surface mismatch");
+        return {state:"selected",version,reading:{lemma,root,pos},...(review ? {review} : {})};
     }
     window.aawPhase1 = {read};
 })();
