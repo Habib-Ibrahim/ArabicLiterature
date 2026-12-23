@@ -4,6 +4,15 @@
     const lexical = new Set(["adj10act","adj10pas","adj1act","adj1pas","adj2act","adj2pas","adj3act","adj3pas","adj4act","adj4pas","adj4rad1act","adj4rad1pas","adj4rad2act","adj4rad4act","adj5act","adj5pas","adj6act","adj6pas","adj7act","adj7pas","adj8act","adj8pas","adjaf3al","adjaf3alfa3la2","adjective","adjfa33al","adjfa3al","adjfa3el","adjfa3l","adjfa3lan","adjfa3ol","adjfa3oul","adjfaiil","adjfe33il","adjfo3l","adjmef3al","adjnis","adjspl","dmm","f3l01","f3l01pas","f3l02","f3l02pas","f3l03","f3l03pas","f3l04","f3l04pas","f3l05","f3l05pas","f3l06","f3l06pas","f3l07","f3l07pas","f3l08","f3l08pas","f3l09","f3l09pas","f3l10","f3l10pas","f3l11","f3l11pas","f3l12","f3l12pas","f3l13","f3l13pas","f3l4rad1","f3l4rad1pas","f3l4rad2","f3l4rad2pas","f3l4rad4","f3l4rad4pas","f3l4rad5","f3l4rad5pas","f3lirr","f3lirrpas","inmnsb","ism4mas","ism4mas1","ism4mas2","ism4mas4","ismAll","ismcit","ismdem","ismexc","ismf3l","ismfemplutak","ismfempluunk","ismfor","ismhayw","ismjm3","ismlqb","ismma5","ismmas1","ismmas10","ismmas2","ismmas3","ismmas4","ismmas5","ismmas6","ismmas7","ismmas8","ismmas9","ismmorm","ismmplf","ismmth","ismnbt","ismnsb","ismnty","ismorf","ismori","ismorm","ismprs","ismreg","ismshrt","ismstfh","ismtak","ismtrb","ismwsl","kamkhab","noun","prnprs","rmqcard","rqmcard","rqmord","talkhis","verb","zrfmak","zrfzam"]);
     const clitics = new Set(["ART","DMT","FA","SIN","WAW","hrfcll","hrfgrr","lamamr","lamibt","lamz","nida","nountwk"]);
     function mainSegment(lemmas, roots, tags) {
+        // Keep the particle as the host in the attested وَإِن and فَإِن readings.
+        if (tags.length === 2 && lemmas.length === 2 && roots.length === 2 &&
+            roots[0] === lemmas[0] && ((tags[0] === "WAW" && lemmas[0] === "و") ||
+                                      (tags[0] === "FA" && lemmas[0] === "ف")) &&
+            ((tags[1] === "hrfinna" && ((lemmas[1] === "إِنْ" && roots[1] === "إنّ") ||
+              (lemmas[1] === "إِنَّ" && ["ان","إن","إنّ"].includes(roots[1])))) ||
+             (["hrfnaf","hrfsrt"].includes(tags[1]) && lemmas[1] === "إِنْ" && roots[1] === "ان") ||
+             (tags[1] === "hrfsrt" && lemmas[1] === "إِن" && ["ان","إن"].includes(roots[1]))))
+            return {lemma:lemmas[1], root:roots[1], pos:tags[1]};
         if (lemmas.length !== tags.length || lemmas.some(piece => !piece) ||
             tags.some((code, index) => !lexical.has(code) && !clitics.has(code) &&
                 !(code === "hrfnsb" && lemmas[index] === "ل" &&
@@ -52,7 +61,9 @@
         const adjective = lemma === "ال@حَقّ" && root === "ال@حقق" && pos === "ART@adjspl";
         const purpose = (pos === "hrfnsb@f3l01" || pos === "WAW@hrfnsb@f3l01") &&
             lemma.endsWith("ل@جَرَى") && root?.endsWith("ل@جري");
-        const gloss = tag => adjective && tag === "adjspl" ? "صفة" :
+        const light = lemmas.at(-1) === "إِنْ" && roots.at(-1) === "إنّ" && tags.at(-1) === "hrfinna";
+        const gloss = tag => light && tag === "hrfinna" ? "إِنْ المخففة من الثقيلة" :
+            adjective && tag === "adjspl" ? "صفة" :
             purpose && tag === "hrfnsb" ? "لام التعليل" : null;
         function line(box, label, value, dir) {
             if (!value) return;
@@ -101,7 +112,7 @@
             const reading = block();
             line(reading, "Lemma", lemma, "rtl");
             line(reading, "Root", root, "rtl");
-            for (const tag of tags) append(block(), tag);
+            for (const tag of tags) append(block(), tag, gloss(tag));
             if (!tags.length && category) line(reading, "Category", category, "auto");
         }
     }

@@ -106,8 +106,8 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.7";
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.7" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
+            const revised = data.phase1.version === "4.0-phase1+L02.8";
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.8" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
@@ -117,20 +117,26 @@
             }
             const edit = data.phase1.patch;
             if (edit) {
-                if (edit.id === "L02.7") {
+                if (edit.id === "L02.8" || edit.id === "L02.7") {
                     const e = edit.evidence;
-                    const labels = {
+                    const particle = edit.id === "L02.8";
+                    const labels = particle ? {
+                        ACC:"إِنَّ الناسخة", COND:"إِنْ الشرطية", NEG:"إِنْ النافية",
+                        LIGHT:"إِنْ المخففة من الثقيلة", EXTRA:"إِنْ الزائدة"
+                    } : {
                         REL:"relative مَنْ (اسم موصول)", COND:"conditional مَنْ (اسم شرط)",
                         INTG:"interrogative مَنْ (اسم استفهام)", V:"the perfect verb مَنَّ (منن)"
                     };
                     note.dir = "ltr";
-                    note.textContent = "L02.7 selected " + labels[e.role] + " from the original candidates. " + e.explanation;
+                    note.textContent = edit.id + (edit.origin === "supplement"
+                        ? " supplies " + labels[e.role] + " because the original candidates lack this reading. "
+                        : " selected " + labels[e.role] + " from the original candidates. ") + e.explanation;
                     if (e.alternative) note.append(" Another possible analysis is " + labels[e.alternative] + ".");
                     if (e.comparison !== e.role) note.append(" The comparison corpus uses " + e.comparison + " here.");
                     if (e.matched) note.append(" The passage matches a complete verse.");
                     note.append(" Compare ");
                     e.references.forEach((ref,i) => {
-                        if (i) note.append(" and ");
+                        if (i) note.append(i === e.references.length - 1 ? " and " : ", ");
                         const link = document.createElement("a");
                         link.href = "https://corpus.quran.com/wordmorphology.jsp?location=(" + ref + ")";
                         link.target = "_blank";

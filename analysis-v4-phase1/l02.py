@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.7 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.8 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v7.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.7 with the L02.6 parent, l027.py and l027-review.json.
-    python l027.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v8.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.8 with the L02.7 parent, l028.py and l028-review.json.
+    python l028.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -250,6 +250,21 @@ TAJRI = {
 }
 
 
+# For each spelling and role, pin the origin, target and admissible prior triples.
+INNA = {
+    "إن|in.conditional": ["COND","native",["إِنْ","ان","hrfsrt"],[["إِنَّ","إنّ","hrfinna"],["إِنْ","ان","hrfjzm"]]],
+    "إن|in.lightened": ["LIGHT","supplement",["إِنْ","إنّ","hrfinna"],[["إِنْ","ان","hrfsrt"],["إِنَّ","إنّ","hrfinna"]]],
+    "إن|in.negative": ["NEG","supplement",["إِنْ","ان","hrfnaf"],[["إِنْ","ان","hrfsrt"],["إِنَّ","إنّ","hrfinna"]]],
+    "إن|inna.heavy": ["ACC","native",["إِنَّ","إنّ","hrfinna"],[["إِنْ","ان","hrfsrt"]]],
+    "فإن|in.conditional": ["COND","native",["ف@إِنْ","ف@ان","FA@hrfsrt"],[["ف@إِنَّ","ف@ان","FA@hrfinna"]]],
+    "فإن|inna.heavy": ["ACC","native",["ف@إِنَّ","ف@ان","FA@hrfinna"],[["ف@إِنْ","ف@ان","FA@hrfsrt"]]],
+    "وإن|in.conditional": ["COND","native",["و@إِنْ","و@ان","WAW@hrfsrt"],[["و@إِنَّ","و@إن","WAW@hrfinna"]]],
+    "وإن|in.lightened": ["LIGHT","supplement",["و@إِنْ","و@إنّ","WAW@hrfinna"],[["و@إِن","و@إن","WAW@hrfsrt"],["و@إِنْ","و@ان","WAW@hrfsrt"]]],
+    "وإن|in.negative": ["NEG","supplement",["و@إِنْ","و@ان","WAW@hrfnaf"],[["و@إِنَّ","و@إن","WAW@hrfinna"],["و@إِن","و@إن","WAW@hrfsrt"],["و@إِنْ","و@ان","WAW@hrfsrt"]]],
+    "وإن|inna.heavy": ["ACC","native",["و@إِنَّ","و@إن","WAW@hrfinna"],[["و@إِن","و@إن","WAW@hrfsrt"],["و@إِنْ","و@ان","WAW@hrfsrt"]]],
+}
+
+
 def apply_work(data, changes, groups):
     st = data["analysis_table"]
     selected = data["selected"]
@@ -259,7 +274,11 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.7":
+        if rule.get("layer") == "L02.8":
+            item = INNA.get(rule["surface"] + "|" + rule["form"])
+            require(item and rule["origin"] == item[1] and new == tuple(item[2])
+                    and rule["before"] in item[3], "Wrong L02.8 reading or prefix")
+        elif rule.get("layer") == "L02.7":
             lead = {"من": ("", "", ""), "ومن": ("و@", "و@", "WAW@"), "فمن": ("ف@", "ف@", "FA@")}.get(rule["surface"])
             host = {"man.relative": ("مَنْ", "من", "ismwsl"), "man.conditional": ("مَنْ", "من", "ismshrt"),
                     "man.interrogative": ("مَنْ", "من", "ismstfh"), "manna.verb": ("مَنَّ", "منن", "f3l01")}.get(rule["form"])
@@ -358,6 +377,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.5": ("l02-v5.json","c1737411f2fa6b701269b4da27c0a6fca37bce2579042ef0c3f1887ca60ac6c7"),
         "4.0-phase1+L02.6": ("l02-v6.json","c6408d1ebe22a404b21525e19876d2c9ab0bea2b0db6ba4634ab70d8ec326d85"),
         "4.0-phase1+L02.7": ("l02-v7.json","043ee8000b488fb048f852815d50e8b4fe2b8a3dd1dae651a0c8e54386173d1b"),
+        "4.0-phase1+L02.8": ("l02-v8.json","237a9dea200a550a43fcfb54f3d32f62cf9a15a77d984dacb1cbb38daca62c4c"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -458,6 +478,17 @@ def apply(delta, base, dest):
                           "Comparison with Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
                           "(https://corpus.quran.com/).\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.7.md\n")
+            if "inna_totals" in patch:
+                stats = patch["inna_totals"]
+                notes += (f"\nL02.8 revises {stats['changed']:,} readings of إن، وإن، فإن. "
+                          f"This includes {stats['mushaf']} Muṣḥaf readings and {stats['verse_matches']} exact "
+                          "full-verse matches in other works. The heavy and conditional readings use original "
+                          "candidates. The negative and lightened readings are explicit supplements. "
+                          "The inna_review, inna_reasons and inna_verses fields follow the L02.7 evidence format. "
+                          "LIGHT designates إِنْ المخففة من الثقيلة, with lemma إِنْ and tag hrfinna. "
+                          "Comparison with Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
+                          "(https://corpus.quran.com/).\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.8.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

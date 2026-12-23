@@ -85,10 +85,9 @@ class TestMan(TestCase):
     def test_parent_and_totals(self):
         m = json.loads((HERE / "manifest.json").read_bytes())
         cfg, d = m["selection_patch"], self.patch
-        self.assertEqual(cfg["sha256"],l02.digest(self.raw))
+        self.assertEqual(cfg["history"]["l02-v7.json"],l02.digest(self.raw))
         self.assertEqual(cfg["man_review_sha256"],rule.LEDGER_SHA)
         self.assertEqual(cfg["man_totals"],d["man_totals"])
-        self.assertEqual(m["effective_version"],rule.VERSION)
         old = (HERE / "l02-v6.json").read_bytes()
         self.assertEqual(l02.digest(old),rule.PRIOR)
         self.assertEqual(d["parent_patch_sha256"],rule.PRIOR)
