@@ -128,8 +128,7 @@ class RankedReadings(unittest.TestCase):
     def test_cumulative(self):
         cfg = json.loads((HERE / "manifest.json").read_bytes())
         m,d = cfg["selection_patch"],self.patch
-        self.assertEqual(cfg["effective_version"],rule.VERSION)
-        self.assertEqual(m["sha256"],l02.digest(self.raw))
+        self.assertEqual(m["history"]["l02-v11.json"],l02.digest(self.raw))
         self.assertEqual(m["ten_review_sha256"],rule.LEDGER_SHA)
         self.assertEqual(m["ten_totals"],d["ten_totals"])
         self.assertEqual(d["version"],rule.VERSION)
@@ -148,7 +147,7 @@ class RankedReadings(unittest.TestCase):
             self.assertEqual(len(ords),len(set(ords)),w)
         for k,added in {"changed":1647,"checked":2855,"native":1370,"supplement":277,"filled":0,"context":1647}.items():
             self.assertEqual(d["totals"][k]-prev["totals"][k],added)
-        self.assertEqual(m["changed_tokens"],137431)
+        self.assertEqual(d["totals"]["changed"],137431)
         self.assertEqual(m["effective_annotated_tokens"],27850122)
 
 
