@@ -53,7 +53,7 @@ class ContextTests(TestCase):
         manifest = json.loads((HERE / "manifest.json").read_bytes())
         patch = json.loads(raw)
         sha = l02.digest(raw)
-        self.assertEqual(sha, manifest["selection_patch"]["sha256"])
+        self.assertEqual(sha, manifest["selection_patch"]["history"]["l02-v2.json"])
         prior = (HERE / "l02-v1.json").read_bytes()
         self.assertEqual(l02.digest(prior), patch["parent_patch_sha256"])
         before = json.loads(prior)
@@ -93,7 +93,7 @@ class ContextTests(TestCase):
         for n in (17321,36517,47482,52742):
             self.assertNotIn(n, q)
         self.assertEqual(patch["totals"]["changed"], 58722)
-        self.assertEqual(manifest["effective_version"], rule.VERSION)
+        self.assertEqual(patch["version"], rule.VERSION)
 
 
 if __name__ == "__main__":

@@ -106,15 +106,28 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.2";
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.2" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
+            const revised = data.phase1.version === "4.0-phase1+L02.3";
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.3" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
             if (data.phase1.state === "selected") box.append(note);
             const edit = data.phase1.patch;
             if (edit) {
-                if (edit.id === "L02.2") {
+                if (edit.id === "L02.3") {
+                    const reason = {
+                        "kull": "the quantifier كُلّ",
+                        "kall.burden": "the noun كَلّ (a burden)",
+                        "kalla.particle": "the particle كَلَّا",
+                        "akala.imperative": "the dual command كُلَا from أَكَلَ",
+                        "wukkila.verb": "the passive verb وُكِّلَ",
+                        "wakkala.verb": "the verb وَكَّلَ"
+                    }[edit.form];
+                    const label = edit.basis === "Q 4:91, temporal كل ما" ? "the temporal use of كُلّ in كُلَّ مَا" : reason;
+                    note.textContent = edit.origin === "supplement"
+                        ? "L02.3 supplied " + label + " separately. The original pool lacks the exact analysis."
+                        : "L02.3 selected " + label + " from the native candidates.";
+                } else if (edit.id === "L02.2") {
                     note.textContent = edit.origin === "supplement"
                         ? "L02.2 supplied this reading separately. The original pool lacks the exact analysis."
                         : edit.form === "rubb.particle"

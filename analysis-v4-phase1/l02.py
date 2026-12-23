@@ -1,9 +1,11 @@
-"""L02.1 and cumulative L02.2 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.3 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v2.json ArabicLiterature-v4-phase1.zip revised.zip
-Reproduce it from the site files and the reviewed spelling exceptions:
-    python l02.py build SITE_ROOT l02-context.json rebuilt.json
+    python l02.py apply l02-v3.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.3 from a checkout containing L02.2 with l023.py.
+    python l023.py SITE_ROOT rebuilt.json
+The original build command produces only L02.1.
+    python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
 """
 import argparse
@@ -222,7 +224,18 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.2":
+        if rule.get("layer") == "L02.3":
+            host = {"kull": ("كُلّ","كلل","ismori"), "kall.burden": ("كَلّ","كلل","ismmas1"),
+                    "kalla.particle": ("كَلاَّ","كلا","hrfrd3"), "akala.imperative": ("أَكَلَ","أكل","f3l01"),
+                    "wakkala.verb": ("وَكَّلَ","وكل","f3l02"), "wukkila.verb": ("وُكِّلَ","وكل","f3l02pas")
+                    }.get(rule["form"])
+            parts = [s.split("@") for s in new]
+            require(len(parts) == 3 and len(set(map(len,parts))) == 1 and
+                    list(zip(*parts)).count(host) == 1, "Wrong L02.3 triple")
+            if parts[2][-1] == "DMT":
+                require(rule["surface"].endswith(parts[0][-1]) and parts[0][-1] == parts[1][-1],
+                        "Mismatched suffix in L02.3")
+        elif rule.get("layer") == "L02.2":
             particle = rule["form"] == "rubb.particle"
             word = "رُبَّ" if particle else "رَبّ"
             parts = new[0].split("@")
@@ -260,11 +273,15 @@ def apply(delta, base, dest):
     raw = delta.read_bytes()
     patch = json.loads(raw)
     version = patch["version"]
-    current = version == "4.0-phase1+L02.2"
-    expected = "34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c" if current else "636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc"
+    releases = {
+        VERSION: ("l02-v1.json","636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc"),
+        "4.0-phase1+L02.2": ("l02-v2.json","34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c"),
+        "4.0-phase1+L02.3": ("l02-v3.json","e29bda4330c23861ee7b4796904c5c3e512b22d7280975ae124757ffb19c9cb3"),
+    }
+    require(version in releases, "Unknown L02 version")
+    filename, expected = releases[version]
     require(digest(raw) == expected, "Use the published L02 patch without modifications")
-    filename = "l02-v2.json" if current else "l02-v1.json"
-    require(patch["schema"] == SCHEMA and (current or version == VERSION) and
+    require(patch["schema"] == SCHEMA and
             patch["base_archive_sha256"] == BASE_ZIP == digest(base.read_bytes()), "Wrong base release")
     require(not dest.exists(), "Use a new output file")
     count = changed = 0
@@ -311,12 +328,19 @@ def apply(delta, base, dest):
                      "The base counts there are historical. The revised counts are in manifest.json. "
                      "Credit ArabicLiterature and OpenITI, CC BY-NC-SA 4.0. "
                      "Base dataset https://doi.org/10.5281/zenodo.25202793\n")
-            if current:
+            if "rabb_totals" in patch:
                 stats = patch["rabb_totals"]
                 notes += (f"\nL02.2 contributes {stats['changed']:,} changes on top of L02.1. "
-                          "The changes carrying layer L02.2 concern رَبّ and رُبَّ. Other changes belong to L02.1. "
+                          "The changes carrying layer L02.2 concern رَبّ and رُبَّ. Entries without a layer belong to L02.1. "
                           "The rabb_held section lists unchanged spellings, reasons and ordinals by work ID. "
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.2.md\n")
+            if "kull_totals" in patch:
+                stats = patch["kull_totals"]
+                notes += (f"\nL02.3 contributes {stats['changed']:,} changes to كُلّ and its homographs. "
+                          f"{stats['supplement']} readings are supplied separately in the Muṣḥaf. "
+                          "The kull_held section records unchanged spellings, reasons and ordinals. "
+                          "These may include correct readings. Review in context with the original text.\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.3.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")
