@@ -61,7 +61,7 @@
     }
 
     function render(panel, data) {
-        const section = (title, readings, empty, la = null) => {
+        const section = (title, readings, empty, evidence = null) => {
             const box = document.createElement("section");
             const heading = document.createElement("h3");
             heading.textContent = title;
@@ -69,7 +69,7 @@
             for (const reading of readings) {
                 const item = document.createElement("p");
                 if (window.aawPublicPos) {
-                    window.aawPublicPos.appendReading(item, reading, la);
+                    window.aawPublicPos.appendReading(item, reading, evidence);
                 } else {
                     item.textContent = [reading.lemma, reading.root, reading.pos || reading.category].filter(Boolean).join(" · ");
                 }
@@ -106,10 +106,11 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.9";
+            const revised = data.phase1.version === "4.0-phase1+L02.10";
             const edit = data.phase1.patch || data.phase1.classification;
             const la = edit?.id === "L02.9" ? edit.evidence : null;
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.9" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, la);
+            const idh = edit?.id === "L02.10" ? edit.evidence : null;
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.10" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, idh || la);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
@@ -118,10 +119,13 @@
                 note.textContent = data.phase1.review.id + " left this reading unchanged for review (" + data.phase1.review.reason + ").";
             }
             if (edit) {
-                if (la || edit.id === "L02.8" || edit.id === "L02.7") {
+                if (idh || la || edit.id === "L02.8" || edit.id === "L02.7") {
                     const e = edit.evidence;
                     const particle = edit.id === "L02.8";
-                    const labels = la ? {
+                    const labels = idh ? {
+                        IDH:"إِذْ الزمانية", TIME:"إِذَا الزمنية المحضة", COND:"إِذَا الشرطية غير الجازمة",
+                        SUR:"إِذَا الفجائية", ANS:"إِذًا الجوابية", CAUSE:"إِذْ التعليلية"
+                    } : la ? {
                         PRO:e.reason === "prayer" ? "لَا الدعائية" : "لَا الناهية",
                         NEG:"لَا النافية", JINS:"لَا النافية للجنس", OATH:"لَا مع القَسَم",
                         REBUT:"لَا للردّ"
@@ -134,12 +138,14 @@
                     };
                     note.dir = "ltr";
                     note.textContent = data.phase1.classification
-                        ? "L02.9 retains the negative tag and identifies " + labels[e.role] + ". " + e.explanation
+                        ? (idh ? "L02.10 retains " : "L02.9 retains the negative tag and identifies ") +
+                          labels[e.role] + ". " + e.explanation
                         : edit.id + (edit.origin === "supplement"
                         ? " supplies " + labels[e.role] + " because the original candidates lack this reading. "
                         : " selected " + labels[e.role] + " from the original candidates. ") + e.explanation;
                     if (e.alternative) note.append(" Another possible analysis is " + labels[e.alternative] + ".");
-                    const comparable = la && ["JINS","OATH"].includes(e.role) ? "NEG" : e.role;
+                    const comparable = idh && ["IDH","TIME","COND"].includes(e.role) && e.comparison === "T"
+                        ? "T" : la && ["JINS","OATH"].includes(e.role) ? "NEG" : e.role;
                     if (e.comparison !== comparable) note.append(" The comparison corpus uses " + e.comparison + " here.");
                     if (e.matched) note.append(" The passage matches a complete verse.");
                     note.append(" Compare ");

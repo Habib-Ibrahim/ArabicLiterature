@@ -4,6 +4,13 @@
     const lexical = new Set(["adj10act","adj10pas","adj1act","adj1pas","adj2act","adj2pas","adj3act","adj3pas","adj4act","adj4pas","adj4rad1act","adj4rad1pas","adj4rad2act","adj4rad4act","adj5act","adj5pas","adj6act","adj6pas","adj7act","adj7pas","adj8act","adj8pas","adjaf3al","adjaf3alfa3la2","adjective","adjfa33al","adjfa3al","adjfa3el","adjfa3l","adjfa3lan","adjfa3ol","adjfa3oul","adjfaiil","adjfe33il","adjfo3l","adjmef3al","adjnis","adjspl","dmm","f3l01","f3l01pas","f3l02","f3l02pas","f3l03","f3l03pas","f3l04","f3l04pas","f3l05","f3l05pas","f3l06","f3l06pas","f3l07","f3l07pas","f3l08","f3l08pas","f3l09","f3l09pas","f3l10","f3l10pas","f3l11","f3l11pas","f3l12","f3l12pas","f3l13","f3l13pas","f3l4rad1","f3l4rad1pas","f3l4rad2","f3l4rad2pas","f3l4rad4","f3l4rad4pas","f3l4rad5","f3l4rad5pas","f3lirr","f3lirrpas","inmnsb","ism4mas","ism4mas1","ism4mas2","ism4mas4","ismAll","ismcit","ismdem","ismexc","ismf3l","ismfemplutak","ismfempluunk","ismfor","ismhayw","ismjm3","ismlqb","ismma5","ismmas1","ismmas10","ismmas2","ismmas3","ismmas4","ismmas5","ismmas6","ismmas7","ismmas8","ismmas9","ismmorm","ismmplf","ismmth","ismnbt","ismnsb","ismnty","ismorf","ismori","ismorm","ismprs","ismreg","ismshrt","ismstfh","ismtak","ismtrb","ismwsl","kamkhab","noun","prnprs","rmqcard","rqmcard","rqmord","talkhis","verb","zrfmak","zrfzam"]);
     const clitics = new Set(["ART","DMT","FA","SIN","WAW","hrfcll","hrfgrr","lamamr","lamibt","lamz","nida","nountwk"]);
     function mainSegment(lemmas, roots, tags) {
+        // The response and surprise particles can be hosts after waw or fa.
+        if (tags.length === 2 && lemmas.length === 2 && roots.length === 2 &&
+            roots[0] === lemmas[0] && ((tags[0] === "WAW" && lemmas[0] === "و") ||
+                                      (tags[0] === "FA" && lemmas[0] === "ف")) &&
+            roots[1] === "إذا" && ((lemmas[1] === "إِذَا" && tags[1] === "hrfmufj") ||
+                                  (lemmas[1] === "إِذًا" && tags[1] === "hrfjwb")))
+            return {lemma:lemmas[1], root:roots[1], pos:tags[1]};
         // Only a matching waw or fa can precede this independent particle.
         if (tags.length === 2 && lemmas.length === 2 && roots.length === 2 &&
             roots[0] === lemmas[0] && ((tags[0] === "WAW" && lemmas[0] === "و") ||
@@ -59,7 +66,7 @@
             parent.append(meaning, " (", raw, ")");
         });
     }
-    function appendReading(parent, {lemma, root, pos, category}, la = null) {
+    function appendReading(parent, {lemma, root, pos, category}, evidence = null) {
         const parts = value => typeof value === "string" && value ? value.split("@") : [];
         const lemmas = parts(lemma), roots = parts(root), tags = parts(pos);
         // The native adjspl label is underspecified. Only gloss the exact
@@ -69,10 +76,19 @@
             lemma.endsWith("ل@جَرَى") && root?.endsWith("ل@جري");
         const light = lemmas.at(-1) === "إِنْ" && roots.at(-1) === "إنّ" && tags.at(-1) === "hrfinna";
         const isLa = lemmas.at(-1) === "لَا" && roots.at(-1) === "لا";
-        const gloss = tag => isLa && tag === "hrfjzm" ?
-            (la?.reason === "prayer" ? "لَا الدعائية الجازمة" : "لَا الناهية الجازمة") :
-            isLa && tag === "hrfnaf" && la?.role === "JINS" ? "لَا النافية للجنس" :
-            isLa && tag === "hrfnaf" && la?.role === "OATH" ? "لَا مع القَسَم" :
+        const idh = lemmas.at(-1) === "إِذْ" && roots.at(-1) === "إذ";
+        const idha = lemmas.at(-1) === "إِذَا" && roots.at(-1) === "إذا";
+        const idhan = lemmas.at(-1) === "إِذًا" && roots.at(-1) === "إذا";
+        const gloss = tag =>
+            idh && tag === "zrfzam" ? "إِذْ الزمانية" :
+            idha && tag === "zrfzam" ? "إِذَا الزمنية المحضة" :
+            idha && tag === "ismshrt" && evidence?.role === "COND" ? "إِذَا الشرطية غير الجازمة" :
+            idha && tag === "hrfmufj" ? "إِذَا الفجائية" :
+            idhan && tag === "hrfjwb" ? "إِذًا الجوابية" :
+            isLa && tag === "hrfjzm" ?
+            (evidence?.reason === "prayer" ? "لَا الدعائية الجازمة" : "لَا الناهية الجازمة") :
+            isLa && tag === "hrfnaf" && evidence?.role === "JINS" ? "لَا النافية للجنس" :
+            isLa && tag === "hrfnaf" && evidence?.role === "OATH" ? "لَا مع القَسَم" :
             light && tag === "hrfinna" ? "إِنْ المخففة من الثقيلة" :
             adjective && tag === "adjspl" ? "صفة" :
             purpose && tag === "hrfnsb" ? "لام التعليل" : null;

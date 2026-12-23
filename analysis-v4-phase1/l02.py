@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.9 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.10 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v9.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.9 with the L02.8 parent, l029.py and l029-review.json.
-    python l029.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v10.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.10 with the L02.9 parent, l0210.py and l0210-review.json.
+    python l0210.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -274,6 +274,21 @@ LA = {
 }
 
 
+# Accepted transitions for the five spellings in L02.10.
+IDH = {
+    "إذ|idh.time": ["IDH","supplement",["إِذْ","إذ","zrfzam"],[["إِذْ","إذ","hrftfsr"]]],
+    "إذا|idha.sudden": ["SUR","native",["إِذَا","إذا","hrfmufj"],[["إِذَا","إذا","ismshrt"]]],
+    "إذا|idha.time": ["TIME","supplement",["إِذَا","إذا","zrfzam"],[["إِذَا","إذا","ismshrt"]]],
+    "إذا|idhan.response": ["ANS","native",["إِذًا","إذا","hrfjwb"],[["إِذَا","إذا","ismshrt"]]],
+    "فإذا|idha.condition": ["COND","native",["ف@إِذَا","ف@إذا","FA@ismshrt"],[["ف@إِذًا","ف@إذا","FA@hrfjwb"]]],
+    "فإذا|idha.sudden": ["SUR","native",["ف@إِذَا","ف@إذا","FA@hrfmufj"],[["ف@إِذًا","ف@إذا","FA@hrfjwb"],["ف@إِذَا","ف@إذا","FA@ismshrt"]]],
+    "وإذ|idh.time": ["IDH","supplement",["و@إِذْ","و@إذ","WAW@zrfzam"],[["و@إِذْ","و@إذ","WAW@hrftfsr"]]],
+    "وإذا|idha.condition": ["COND","native",["و@إِذَا","و@إذا","WAW@ismshrt"],[["و@إِذَا","و@إذا","WAW@hrfmufj"]]],
+    "وإذا|idha.time": ["TIME","supplement",["و@إِذَا","و@إذا","WAW@zrfzam"],[["و@إِذَا","و@إذا","WAW@ismshrt"],["و@إِذَا","و@إذا","WAW@hrfmufj"]]],
+    "وإذا|idhan.response": ["ANS","supplement",["و@إِذًا","و@إذا","WAW@hrfjwb"],[["و@إِذَا","و@إذا","WAW@hrfmufj"],["و@إِذَا","و@إذا","WAW@ismshrt"]]],
+}
+
+
 def apply_work(data, changes, groups):
     st = data["analysis_table"]
     selected = data["selected"]
@@ -283,7 +298,11 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.9":
+        if rule.get("layer") == "L02.10":
+            item = IDH.get(rule["surface"] + "|" + rule["form"])
+            require(item and rule["origin"] == item[1] and new == tuple(item[2])
+                    and rule["before"] in item[3], "Wrong L02.10 reading or prefix")
+        elif rule.get("layer") == "L02.9":
             item = LA.get(rule["surface"] + "|" + rule["form"])
             require(item and rule["origin"] == item[1] and new == tuple(item[2])
                     and rule["before"] in item[3], "Wrong L02.9 reading or prefix")
@@ -395,6 +414,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.7": ("l02-v7.json","043ee8000b488fb048f852815d50e8b4fe2b8a3dd1dae651a0c8e54386173d1b"),
         "4.0-phase1+L02.8": ("l02-v8.json","237a9dea200a550a43fcfb54f3d32f62cf9a15a77d984dacb1cbb38daca62c4c"),
         "4.0-phase1+L02.9": ("l02-v9.json","1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622"),
+        "4.0-phase1+L02.10": ("l02-v10.json","2aecf311601fc3e32a62911b49d2e7f4a0d526927776f22bf01dbcb9a266c28b"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -519,6 +539,17 @@ def apply(delta, base, dest):
                           "Comparison with Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
                           "(https://corpus.quran.com/).\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.9.md\n")
+            if "idh_totals" in patch:
+                stats = patch["idh_totals"]
+                notes += (f"\nL02.10 revises {stats['changed']:,} readings of إذ، وإذ، إذا، وإذا، فإذا. "
+                          f"This includes {stats['mushaf']} Muṣḥaf readings and {stats['verse_matches']} exact "
+                          "full-verse matches in other works. In idh_review, IDH marks temporal إِذْ. "
+                          "TIME marks purely temporal إِذَا and COND marks إِذَا with conditional force. "
+                          "SUR identifies an abrupt event and ANS the response إِذًا. CAUSE is an alternative. "
+                          "Look up the explanation in idh_reasons and external matches in idh_verses. "
+                          "The comparison uses Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
+                          "(https://corpus.quran.com/).\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.10.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

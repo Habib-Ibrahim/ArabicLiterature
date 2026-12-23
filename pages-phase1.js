@@ -2,9 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.9";
-    const patchSHA = "1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622";
-    const priorSHA = "237a9dea200a550a43fcfb54f3d32f62cf9a15a77d984dacb1cbb38daca62c4c";
+    const version = "4.0-phase1+L02.10";
+    const patchSHA = "2aecf311601fc3e32a62911b49d2e7f4a0d526927776f22bf01dbcb9a266c28b";
+    const priorSHA = "1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622";
     // Frozen forms for this edition. The full patch is also verified by digest.
     const tajri = {
         "تجرى|imperfect": ["جَرَى","جري","f3l01"],
@@ -106,6 +106,33 @@
         return {references:rows.map(row => row[1]), comparison, role, reason, alternative,
                 explanation:delta.la_reasons[reason], matched:workId !== mushaf};
     }
+    const idhRules = {
+        "إذ|idh.time": ["IDH","supplement",["إِذْ","إذ","zrfzam"],[["إِذْ","إذ","hrftfsr"]]],
+        "إذا|idha.sudden": ["SUR","native",["إِذَا","إذا","hrfmufj"],[["إِذَا","إذا","ismshrt"]]],
+        "إذا|idha.time": ["TIME","supplement",["إِذَا","إذا","zrfzam"],[["إِذَا","إذا","ismshrt"]]],
+        "إذا|idhan.response": ["ANS","native",["إِذًا","إذا","hrfjwb"],[["إِذَا","إذا","ismshrt"]]],
+        "فإذا|idha.condition": ["COND","native",["ف@إِذَا","ف@إذا","FA@ismshrt"],[["ف@إِذًا","ف@إذا","FA@hrfjwb"]]],
+        "فإذا|idha.sudden": ["SUR","native",["ف@إِذَا","ف@إذا","FA@hrfmufj"],[["ف@إِذًا","ف@إذا","FA@hrfjwb"],["ف@إِذَا","ف@إذا","FA@ismshrt"]]],
+        "وإذ|idh.time": ["IDH","supplement",["و@إِذْ","و@إذ","WAW@zrfzam"],[["و@إِذْ","و@إذ","WAW@hrftfsr"]]],
+        "وإذا|idha.condition": ["COND","native",["و@إِذَا","و@إذا","WAW@ismshrt"],[["و@إِذَا","و@إذا","WAW@hrfmufj"]]],
+        "وإذا|idha.time": ["TIME","supplement",["و@إِذَا","و@إذا","WAW@zrfzam"],[["و@إِذَا","و@إذا","WAW@ismshrt"],["و@إِذَا","و@إذا","WAW@hrfmufj"]]],
+        "وإذا|idhan.response": ["ANS","supplement",["و@إِذًا","و@إذا","WAW@hrfjwb"],[["و@إِذَا","و@إذا","WAW@hrfmufj"],["و@إِذَا","و@إذا","WAW@ismshrt"]]],
+    };
+    function idhEvidence(delta, workId, n, surface, roleExpected) {
+        const ids = workId === mushaf ? [n] : delta.idh_verses[workId]?.[n];
+        if (!ids?.length) throw Error("Missing L02.10 evidence");
+        const rows = ids.map(id => delta.idh_review[id]);
+        for (const row of rows) {
+            if (!row || row[0] !== surface || (roleExpected && row[3] !== roleExpected) ||
+                !["IDH","TIME","COND","SUR","ANS"].includes(row[3]) ||
+                !/^\d+:\d+:\d+$/.test(row[1]) || !delta.idh_reasons[row[4]] ||
+                JSON.stringify(row.slice(2)) !== JSON.stringify(rows[0].slice(2)))
+                throw Error("Inconsistent L02.10 evidence");
+        }
+        const [, , comparison, role, reason, alternative] = rows[0];
+        return {references:rows.map(row => row[1]), comparison, role, reason, alternative,
+                explanation:delta.idh_reasons[reason], matched:workId !== mushaf};
+    }
     let manifestPromise, patchPromise;
     const checked = async response => {
         if (!response.ok) throw Error("AAW2 v4 release file unavailable");
@@ -113,12 +140,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-9").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-10").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v9.json" ||
+                    m.selection_patch.file !== "l02-v10.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -172,7 +199,12 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.9") {
+                if (rule.layer === "L02.10") {
+                    const item = idhRules[rule.surface+"|"+rule.form];
+                    if (!item || rule.origin !== item[1] || JSON.stringify(rule.after) !== JSON.stringify(item[2]) ||
+                        !item[3].some(before => JSON.stringify(rule.before) === JSON.stringify(before)))
+                        throw Error("Invalid L02.10 selection");
+                } else if (rule.layer === "L02.9") {
                     const item = laRules[rule.surface+"|"+rule.form];
                     if (rule.form === "la.negative" &&
                         (work.id !== mushaf || ordinals.length !== 1 || ordinals[0] !== 35263))
@@ -266,7 +298,9 @@
                     if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || edits.has(n) ||
                         JSON.stringify(rule.before) !== JSON.stringify(before))
                         throw Error("L02 prior reading mismatch");
-                    const evidence = rule.layer === "L02.9"
+                    const evidence = rule.layer === "L02.10"
+                        ? idhEvidence(delta,work.id,n,rule.surface,idhRules[rule.surface+"|"+rule.form][0]) :
+                        rule.layer === "L02.9"
                         ? laEvidence(delta,work.id,n,rule.surface,laRules[rule.surface+"|"+rule.form][0]) :
                         rule.layer === "L02.8" ? innaEvidence(delta,work.id,n,rule) :
                         rule.layer === "L02.7" ? manEvidence(delta,work.id,n,rule) : null;
@@ -302,7 +336,26 @@
                 if (!expected || evidence.role === "PRO" ||
                     JSON.stringify(data.analysis_table[data.selected[n-1]]) !== JSON.stringify(expected))
                     throw Error("Unexpected retained L02.9 reading");
-                contexts.set(n,{id:"L02.9",surface,evidence,sha256:patchSHA});
+                contexts.set(n,{id:"L02.9",surface,evidence,sha256:priorSHA});
+            }
+            const occasions = source ? delta.idh_review : delta.idh_verses[work.id];
+            for (const [k, match] of Object.entries(occasions || {})) {
+                const n = Number(k);
+                if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || held.has(n) || contexts.has(n))
+                    throw Error("Invalid L02.10 position");
+                if (edits.has(n)) {
+                    if (edits.get(n).layer !== "L02.10") throw Error("Overlapping L02.10 position");
+                    continue;
+                }
+                const surface = (source ? match : delta.idh_review[match[0]])[0];
+                const evidence = idhEvidence(delta,work.id,n,surface);
+                const expected = evidence.role === "COND" ?
+                    {"إذا":["إِذَا","إذا","ismshrt"],"وإذا":["و@إِذَا","و@إذا","WAW@ismshrt"],
+                     "فإذا":["ف@إِذَا","ف@إذا","FA@ismshrt"]}[surface] :
+                    evidence.role === "ANS" && surface === "فإذا" ? ["ف@إِذًا","ف@إذا","FA@hrfjwb"] : null;
+                if (!expected || JSON.stringify(data.analysis_table[data.selected[n-1]]) !== JSON.stringify(expected))
+                    throw Error("Unexpected retained L02.10 reading");
+                contexts.set(n,{id:"L02.10",surface,evidence,sha256:patchSHA});
             }
             return {data, edits, held, contexts};
         })().catch(error => { cache.delete(work.id); throw error; });
@@ -326,8 +379,9 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.9" ? patchSHA :
-                               change.layer === "L02.8" ? priorSHA :
+                           sha256:change.layer === "L02.10" ? patchSHA :
+                               change.layer === "L02.9" ? priorSHA :
+                               change.layer === "L02.8" ? "237a9dea200a550a43fcfb54f3d32f62cf9a15a77d984dacb1cbb38daca62c4c" :
                                change.layer === "L02.7" ? "043ee8000b488fb048f852815d50e8b4fe2b8a3dd1dae651a0c8e54386173d1b" :
                                change.layer === "L02.6" ? "c6408d1ebe22a404b21525e19876d2c9ab0bea2b0db6ba4634ab70d8ec326d85" :
                                change.layer === "L02.5" ? "c1737411f2fa6b701269b4da27c0a6fca37bce2579042ef0c3f1887ca60ac6c7" :
