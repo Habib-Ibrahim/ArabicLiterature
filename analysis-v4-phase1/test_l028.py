@@ -140,7 +140,7 @@ class Inna(unittest.TestCase):
         for k,added in {"changed":838,"checked":2765,"native":592,"supplement":246,"filled":0,"context":838}.items():
             self.assertEqual(d["totals"][k]-prev["totals"][k],added)
         self.assertEqual(d["totals"]["changed"],133936)
-        self.assertEqual(m["effective_annotated_tokens"],27850122)
+        self.assertEqual(cfg["annotated_tokens"]+d["totals"]["filled"],27850122)
 
 
 if __name__ == "__main__":

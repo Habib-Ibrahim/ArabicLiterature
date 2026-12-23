@@ -155,7 +155,7 @@ class Ranks23To32(unittest.TestCase):
         for k,added in {"changed":1010,"checked":2747,"native":943,"supplement":67,"filled":0,"context":1010}.items():
             self.assertEqual(d["totals"][k]-prev["totals"][k],added)
         self.assertEqual(d["totals"]["changed"],138441)
-        self.assertEqual(m["effective_annotated_tokens"],27850122)
+        self.assertEqual(cfg["annotated_tokens"]+d["totals"]["filled"],27850122)
 
 
 if __name__ == "__main__":

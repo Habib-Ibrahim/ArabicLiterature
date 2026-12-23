@@ -162,7 +162,7 @@ class La(unittest.TestCase):
         for k,added in {"changed":898,"checked":3361,"native":1,"supplement":897,"filled":0,"context":898}.items():
             self.assertEqual(d["totals"][k]-prev["totals"][k],added)
         self.assertEqual(d["totals"]["changed"],134834)
-        self.assertEqual(m["effective_annotated_tokens"],27850122)
+        self.assertEqual(cfg["annotated_tokens"]+d["totals"]["filled"],27850122)
 
 
 if __name__ == "__main__":

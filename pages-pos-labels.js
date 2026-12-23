@@ -7,6 +7,10 @@
         // Treat a particle as the host only for the exact combinations below.
         if (tags.length === lemmas.length && tags.length === roots.length) {
             const triple = [lemmas.join("@"), roots.join("@"), tags.join("@")].join("|");
+            const came = lemmas.indexOf("جَاءَ");
+            if (came > 0 && ["جيأ","جيء"].includes(roots[came]) && tags[came] === "f3l01" &&
+                tags.slice(0,came).every(t => ["hrfstf","particle","WAW","FA"].includes(t)))
+                return {lemma:lemmas[came], root:roots[came], pos:tags[came]};
             if (["ل@مِن|ل@من|lamz@hrfgrr", "ل@مِنْ|ل@من|lamibt@hrfgrr",
                  "لَ@مَنْ|ل@من|particle@ismshrt"].includes(triple))
                 return {lemma:lemmas[1], root:roots[1], pos:tags[1]};
@@ -96,6 +100,11 @@
         const idha = lemmas.at(-1) === "إِذَا" && roots.at(-1) === "إذا";
         const idhan = lemmas.at(-1) === "إِذًا" && roots.at(-1) === "إذا";
         const gloss = tag =>
+            evidence?.family === "jaa" && tag === "DMT" ? "ضمير متصل في محل نصب مفعول به" :
+            evidence?.family === "jaa" && tag === "hrfstf" ? "همزة الاستفهام" :
+            evidence?.family === "jaa" && tag === "particle" ? "لام جواب لولا" :
+            evidence?.family === "jaa" && tag === "f3l01" ? "فعل ماضٍ من جَاءَ" :
+            evidence?.family === "jaa" && tag === "f3l01pas" ? "جِيءَ، فعل ماضٍ مبني للمجهول" :
             evidence?.role === "OATH_C" && tag === "particle" ? "اللام الموطئة للقسم" :
             evidence?.role === "LF_MIN" && tag === "lamibt" ? "اللام الفارقة بعد إِنْ المخففة" :
             evidence?.role === "GIVEN" && tag === "f3l04pas" ? "أُوتِيَ، ماضٍ مبنيّ للمجهول من آتَى" :

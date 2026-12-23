@@ -2,9 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.13";
-    const patchSHA = "cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728";
-    const priorSHA = "6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41";
+    const version = "4.0-phase1+L02.14";
+    const patchSHA = "a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d";
+    const priorSHA = "cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728";
     // Frozen forms for this edition. The full patch is also verified by digest.
     const tajri = {
         "تجرى|imperfect": ["جَرَى","جري","f3l01"],
@@ -234,6 +234,35 @@
         "يروا|batch.SEE_NEG": ["SEE_NEG","native",["رَأَى","رأي","f3l01"],[["رَأَى","رأي","f3l04"]]],
         "يروا|batch.SEE_SUB": ["SEE_SUB","native",["رَأَى","رأي","f3l01"],[["رَأَى","رأي","f3l04"]]],
     };
+    const jaaRules = {
+        "jaa.ASKNA.24": ["أجئتنا",null,["أَ@جَاءَ@نا","أ@جيأ@نا","hrfstf@f3l01@DMT"],"supplement"],
+        "jaa.BOTH.23": ["جئناهم",["جَوِيَ@نا@هم","جوي@نا@هم","f3l01@DMT@DMT"],["جَاءَ@هم","جيأ@هم","f3l01@DMT"],"supplement"],
+        "jaa.BOTH.37": ["جئناك",null,["جَاءَ@ك","جيأ@ك","f3l01@DMT"],"supplement"],
+        "jaa.BOTH.51": ["جئناكم",null,["جَاءَ@كم","جيأ@كم","f3l01@DMT"],"supplement"],
+        "jaa.FEM.43": ["فجاءته",["فُجَاءَة@ه","فجأ@ه","ismmas1@DMT"],["ف@جَاءَ@ه","ف@جيأ@ه","FA@f3l01@DMT"],"native"],
+        "jaa.LAMQ.44": ["لجاءهم",["ل@جَاءٍ@هم","ل@جيأ@هم","hrfgrr@adj1act@DMT"],["لَ@جَاءَ@هم","ل@جيأ@هم","particle@f3l01@DMT"],"supplement"],
+        "jaa.OBJ.1": ["جاءكم",["جَاءٍ@كم","جيأ@كم","adj1act@DMT"],["جَاءَ@كم","جيأ@كم","f3l01@DMT"],"native"],
+        "jaa.OBJ.11": ["وجاءهم",["و@جَاءٍ@هم","و@جيأ@هم","WAW@adj1act@DMT"],["و@جَاءَ@هم","و@جيأ@هم","WAW@f3l01@DMT"],"native"],
+        "jaa.OBJ.22": ["فجاءها",["ف@جَاءٍ@ها","ف@جيأ@ها","FA@adj1act@DMT"],["ف@جَاءَ@ها","ف@جيأ@ها","FA@f3l01@DMT"],"native"],
+        "jaa.OBJ.34": ["وجاءه",["و@جَاءٍ@ه","و@جيأ@ه","WAW@adj1act@DMT"],["و@جَاءَ@ه","و@جيأ@ه","WAW@f3l01@DMT"],"native"],
+        "jaa.OBJ.35": ["وجاءك",["و@جَاءٍ@ك","و@جيأ@ك","WAW@adj1act@DMT"],["و@جَاءَ@ك","و@جيأ@ك","WAW@f3l01@DMT"],"native"],
+        "jaa.OBJ.39": ["جاءني",["جَاءٍ@ني","جيأ@ني","adj1act@DMT"],["جَاءَ@ني","جيأ@ني","f3l01@DMT"],"native"],
+        "jaa.OBJ.4": ["جاءك",["جَاءٍ@ك","جيأ@ك","adj1act@DMT"],["جَاءَ@ك","جيأ@ك","f3l01@DMT"],"native"],
+        "jaa.OBJ.41": ["جاءها",["جَاءٍ@ها","جيأ@ها","adj1act@DMT"],["جَاءَ@ها","جيأ@ها","f3l01@DMT"],"native"],
+        "jaa.OBJ.45": ["وجاءكم",["و@جَاءٍ@كم","و@جيأ@كم","WAW@adj1act@DMT"],["و@جَاءَ@كم","و@جيأ@كم","WAW@f3l01@DMT"],"native"],
+        "jaa.ONA.18": ["جاءنا",["جَاءَ","جيأ","f3l01"],["جَاءَ@نا","جيأ@نا","f3l01@DMT"],"native"],
+        "jaa.PASS.47": ["وجيء",["و@جَاءَ","و@جيء","WAW@f3l01"],["و@جِيءَ","و@جيأ","WAW@f3l01pas"],"native"],
+        "jaa.READ.50": ["جاءنا",["جَاءٍ@نا","جيأ@نا","adj1act@DMT"],["جَاءَ@نا","جيأ@نا","f3l01@DMT"],"native"],
+        "jaa.SUB.13": ["جئنا",["جَوِيَ@نا","جوي@نا","f3l01@DMT"],["جَاءَ","جيأ","f3l01"],"supplement"],
+        "jaa.SUB.14": ["وجئنا",["و@جَوِيَ@نا","و@جوي@نا","WAW@f3l01@DMT"],["و@جَاءَ","و@جيأ","WAW@f3l01"],"supplement"],
+        "jaa.T.32": ["جئتم",null,["جَاءَ","جيأ","f3l01"],"supplement"],
+        "jaa.TMNA.20": ["جئتمونا",null,["جَاءَ@نا","جيأ@نا","f3l01@DMT"],"supplement"],
+    };
+    function jaaEvidence(delta, workId, n, surface, role) {
+        const evidence = reviewedEvidence(delta,"jaa","L02.14",workId,n,surface,role);
+        if (evidence.comparison !== "V") throw Error("Unexpected L02.14 evidence");
+        return {...evidence,family:"jaa"};
+    }
     function reviewedEvidence(delta, group, layer, workId, n, surface, roleExpected) {
         const ids = workId === mushaf ? [n] : delta[group + "_verses"][workId]?.[n];
         if (!ids?.length) throw Error("Missing " + layer + " evidence");
@@ -257,12 +286,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-13").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-14").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v13.json" ||
+                    m.selection_patch.file !== "l02-v14.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -316,7 +345,12 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.13") {
+                if (rule.layer === "L02.14") {
+                    const expected = jaaRules[rule.form];
+                    if (!expected || JSON.stringify(expected) !== JSON.stringify(
+                        [rule.surface,rule.before,rule.after,rule.origin]))
+                        throw Error("Invalid L02.14 selection");
+                } else if (rule.layer === "L02.13") {
                     const item = batchRules[rule.surface+"|"+rule.form];
                     if (!item || rule.origin !== item[1] || JSON.stringify(rule.after) !== JSON.stringify(item[2]) ||
                         !item[3].some(before => JSON.stringify(rule.before) === JSON.stringify(before)))
@@ -430,7 +464,9 @@
                     if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || edits.has(n) ||
                         JSON.stringify(rule.before) !== JSON.stringify(before))
                         throw Error("L02 prior reading mismatch");
-                    const evidence = rule.layer === "L02.13"
+                    const evidence = rule.layer === "L02.14"
+                        ? jaaEvidence(delta,work.id,n,rule.surface,rule.form.split(".")[1]) :
+                        rule.layer === "L02.13"
                         ? reviewedEvidence(delta,"batch","L02.13",work.id,n,rule.surface,batchRules[rule.surface+"|"+rule.form][0]) :
                         rule.layer === "L02.12"
                         ? reviewedEvidence(delta,"ranks","L02.12",work.id,n,rule.surface,rankRules[rule.surface+"|"+rule.form][0]) :
@@ -512,7 +548,7 @@
                     throw Error("Unexpected retained L02.11 reading");
                 contexts.set(n,{id:"L02.11",surface,evidence,sha256:"5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153"});
             }
-            for (const [group, layer, sha256] of [["ranks","L02.12",priorSHA],["batch","L02.13",patchSHA]]) {
+            for (const [group, layer, sha256] of [["ranks","L02.12","6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41"],["batch","L02.13",priorSHA]]) {
                 const review = delta[group + "_review"];
                 const positions = source ? review : delta[group + "_verses"][work.id];
                 for (const [k, match] of Object.entries(positions || {})) {
@@ -530,6 +566,28 @@
                     if (!expected?.some(t => JSON.stringify(t) === JSON.stringify(selected)))
                         throw Error("Unexpected retained " + layer + " reading");
                     contexts.set(n,{id:layer,surface,evidence,sha256});
+                }
+            }
+            {
+                const prior = new Set(delta.jaa_protected);
+                const positions = source ? delta.jaa_review : delta.jaa_verses[work.id];
+                for (const [k, hit] of Object.entries(positions || {})) {
+                    const n = Number(k);
+                    const ref = source ? n : hit[0];
+                    const [surface,,,role] = delta.jaa_review[ref];
+                    if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count)
+                        throw Error("Invalid L02.14 position");
+                    if (edits.has(n)) {
+                        if (edits.get(n).layer !== (prior.has(ref) ? "L02.12" : "L02.14") ||
+                            edits.get(n).surface !== surface) throw Error("Unexpected prior جاء reading");
+                        continue;
+                    }
+                    const expected = delta.jaa_retained[ref];
+                    if (!expected || held.has(n) || contexts.has(n) || prior.has(ref) ||
+                        JSON.stringify(data.analysis_table[data.selected[n-1]]) !== JSON.stringify(expected))
+                        throw Error("Unexpected retained L02.14 reading");
+                    const evidence = jaaEvidence(delta,work.id,n,surface,role);
+                    contexts.set(n,{id:"L02.14",surface,evidence,sha256:patchSHA});
                 }
             }
             return {data, edits, held, contexts};
@@ -554,8 +612,9 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.13" ? patchSHA :
-                               change.layer === "L02.12" ? priorSHA :
+                           sha256:change.layer === "L02.14" ? patchSHA :
+                               change.layer === "L02.13" ? priorSHA :
+                               change.layer === "L02.12" ? "6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41" :
                                change.layer === "L02.11" ? "5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153" :
                                change.layer === "L02.10" ? "2aecf311601fc3e32a62911b49d2e7f4a0d526927776f22bf01dbcb9a266c28b" :
                                change.layer === "L02.9" ? "1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622" :

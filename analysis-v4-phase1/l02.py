@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.13 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.14 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v13.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.13 with the L02.12 parent, l0213.py and l0213-review.json.
-    python l0213.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v14.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.14 with the L02.13 parent, l0214.py and l0214-review.json.
+    python l0214.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -383,6 +383,33 @@ BATCH = {
 }
 
 
+# Closed, versioned transitions from the L02.14 review ledger.
+JAA = {
+    "jaa.ASKNA.24": ["أجئتنا",None,["أَ@جَاءَ@نا","أ@جيأ@نا","hrfstf@f3l01@DMT"],"supplement"],
+    "jaa.BOTH.23": ["جئناهم",["جَوِيَ@نا@هم","جوي@نا@هم","f3l01@DMT@DMT"],["جَاءَ@هم","جيأ@هم","f3l01@DMT"],"supplement"],
+    "jaa.BOTH.37": ["جئناك",None,["جَاءَ@ك","جيأ@ك","f3l01@DMT"],"supplement"],
+    "jaa.BOTH.51": ["جئناكم",None,["جَاءَ@كم","جيأ@كم","f3l01@DMT"],"supplement"],
+    "jaa.FEM.43": ["فجاءته",["فُجَاءَة@ه","فجأ@ه","ismmas1@DMT"],["ف@جَاءَ@ه","ف@جيأ@ه","FA@f3l01@DMT"],"native"],
+    "jaa.LAMQ.44": ["لجاءهم",["ل@جَاءٍ@هم","ل@جيأ@هم","hrfgrr@adj1act@DMT"],["لَ@جَاءَ@هم","ل@جيأ@هم","particle@f3l01@DMT"],"supplement"],
+    "jaa.OBJ.1": ["جاءكم",["جَاءٍ@كم","جيأ@كم","adj1act@DMT"],["جَاءَ@كم","جيأ@كم","f3l01@DMT"],"native"],
+    "jaa.OBJ.11": ["وجاءهم",["و@جَاءٍ@هم","و@جيأ@هم","WAW@adj1act@DMT"],["و@جَاءَ@هم","و@جيأ@هم","WAW@f3l01@DMT"],"native"],
+    "jaa.OBJ.22": ["فجاءها",["ف@جَاءٍ@ها","ف@جيأ@ها","FA@adj1act@DMT"],["ف@جَاءَ@ها","ف@جيأ@ها","FA@f3l01@DMT"],"native"],
+    "jaa.OBJ.34": ["وجاءه",["و@جَاءٍ@ه","و@جيأ@ه","WAW@adj1act@DMT"],["و@جَاءَ@ه","و@جيأ@ه","WAW@f3l01@DMT"],"native"],
+    "jaa.OBJ.35": ["وجاءك",["و@جَاءٍ@ك","و@جيأ@ك","WAW@adj1act@DMT"],["و@جَاءَ@ك","و@جيأ@ك","WAW@f3l01@DMT"],"native"],
+    "jaa.OBJ.39": ["جاءني",["جَاءٍ@ني","جيأ@ني","adj1act@DMT"],["جَاءَ@ني","جيأ@ني","f3l01@DMT"],"native"],
+    "jaa.OBJ.4": ["جاءك",["جَاءٍ@ك","جيأ@ك","adj1act@DMT"],["جَاءَ@ك","جيأ@ك","f3l01@DMT"],"native"],
+    "jaa.OBJ.41": ["جاءها",["جَاءٍ@ها","جيأ@ها","adj1act@DMT"],["جَاءَ@ها","جيأ@ها","f3l01@DMT"],"native"],
+    "jaa.OBJ.45": ["وجاءكم",["و@جَاءٍ@كم","و@جيأ@كم","WAW@adj1act@DMT"],["و@جَاءَ@كم","و@جيأ@كم","WAW@f3l01@DMT"],"native"],
+    "jaa.ONA.18": ["جاءنا",["جَاءَ","جيأ","f3l01"],["جَاءَ@نا","جيأ@نا","f3l01@DMT"],"native"],
+    "jaa.PASS.47": ["وجيء",["و@جَاءَ","و@جيء","WAW@f3l01"],["و@جِيءَ","و@جيأ","WAW@f3l01pas"],"native"],
+    "jaa.READ.50": ["جاءنا",["جَاءٍ@نا","جيأ@نا","adj1act@DMT"],["جَاءَ@نا","جيأ@نا","f3l01@DMT"],"native"],
+    "jaa.SUB.13": ["جئنا",["جَوِيَ@نا","جوي@نا","f3l01@DMT"],["جَاءَ","جيأ","f3l01"],"supplement"],
+    "jaa.SUB.14": ["وجئنا",["و@جَوِيَ@نا","و@جوي@نا","WAW@f3l01@DMT"],["و@جَاءَ","و@جيأ","WAW@f3l01"],"supplement"],
+    "jaa.T.32": ["جئتم",None,["جَاءَ","جيأ","f3l01"],"supplement"],
+    "jaa.TMNA.20": ["جئتمونا",None,["جَاءَ@نا","جيأ@نا","f3l01@DMT"],"supplement"],
+}
+
+
 def apply_work(data, changes, groups):
     st = data["analysis_table"]
     selected = data["selected"]
@@ -392,7 +419,10 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.13":
+        if rule.get("layer") == "L02.14":
+            require(JAA.get(rule["form"]) == [rule[k] for k in ("surface","before","after","origin")],
+                    "Wrong L02.14 reading or prefix")
+        elif rule.get("layer") == "L02.13":
             item = BATCH.get(rule["surface"] + "|" + rule["form"])
             require(item and rule["origin"] == item[1] and new == tuple(item[2])
                     and rule["before"] in item[3], "Wrong L02.13 reading or prefix")
@@ -524,6 +554,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.11": ("l02-v11.json","5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153"),
         "4.0-phase1+L02.12": ("l02-v12.json","6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41"),
         "4.0-phase1+L02.13": ("l02-v13.json","cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728"),
+        "4.0-phase1+L02.14": ("l02-v14.json","a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -688,6 +719,15 @@ def apply(delta, base, dest):
                           "The comparison uses Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
                           "(https://corpus.quran.com/).\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.13.md\n")
+            if "jaa_totals" in patch:
+                stats = patch["jaa_totals"]
+                notes += (f"\nL02.14 revises {stats['changed']:,} readings of جاء and its inflected forms. "
+                          f"This includes {stats['mushaf']} in the Muṣḥaf and {stats['verse_matches']} in exact "
+                          f"full-verse quotations. It fills {stats['filled']} blank positions. "
+                          "See jaa_review for all 278 source positions, jaa_verses for matched passages and "
+                          "jaa_labels and jaa_reasons for the grammatical explanations. Comparison data from "
+                          "Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes (https://corpus.quran.com/).\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.14.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

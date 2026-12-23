@@ -148,7 +148,7 @@ class RankedReadings(unittest.TestCase):
         for k,added in {"changed":1647,"checked":2855,"native":1370,"supplement":277,"filled":0,"context":1647}.items():
             self.assertEqual(d["totals"][k]-prev["totals"][k],added)
         self.assertEqual(d["totals"]["changed"],137431)
-        self.assertEqual(m["effective_annotated_tokens"],27850122)
+        self.assertEqual(cfg["annotated_tokens"]+d["totals"]["filled"],27850122)
 
 
 if __name__ == "__main__":

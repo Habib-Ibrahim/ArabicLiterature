@@ -162,7 +162,7 @@ class TemporalParticles(unittest.TestCase):
         for k,added in {"changed":950,"checked":1268,"native":421,"supplement":529,"filled":0,"context":950}.items():
             self.assertEqual(d["totals"][k]-prev["totals"][k],added)
         self.assertEqual(d["totals"]["changed"],135784)
-        self.assertEqual(m["effective_annotated_tokens"],27850122)
+        self.assertEqual(cfg["annotated_tokens"]+d["totals"]["filled"],27850122)
 
 
 if __name__ == "__main__":
