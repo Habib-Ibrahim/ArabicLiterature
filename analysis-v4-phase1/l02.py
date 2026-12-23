@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.15 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.16 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v15.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.15 with the L02.14 parent, l0215.py and l0215-review.json.
-    python l0215.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v16.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.16 with the L02.15 parent, l0216.py and l0216-review.json.
+    python l0216.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -417,6 +417,52 @@ KUM = {
 }
 
 
+MUSHAF_16 = {
+    "mu.0": ["اهدنا",["هَدَنَ","هدن","f3l01"],["هَدَى@نا","هدي@نا","f3l01@DMT"],"native"],
+    "mu.1": ["المغضوب",["ال@مَغْضُوب","ال@غضب","ART@ismori"],["ال@مَغْضُوب","ال@غضب","ART@adj1pas"],"native"],
+    "mu.10": ["وإنا",["و@إِنَّ","و@إنّ","WAW@hrfinna"],["و@إِنَّ@نا","و@إنّ@نا","WAW@hrfinna@DMT"],"supplement"],
+    "mu.11": ["لعنهم",["ل@عَنْ@هم","ل@رضي@هم","hrfgrr@zrfusl@DMT"],["لَعَنَ@هم","لعن@هم","f3l01@DMT"],"native"],
+    "mu.12": ["فلعنة",["ف@لُعْنَة","ف@لعن","FA@adjspl"],["ف@لَعْنَة","ف@لعن","FA@ismorf"],"native"],
+    "mu.13": ["لفي",["أُلْفِيَ","لفو","f3l04pas"],["ل@فِي","ل@في","lamz@hrfgrr"],"supplement"],
+    "mu.14": ["أولم",["أَوْلَمَ","ولم","f3l04"],["أَ@و@لَم","أ@و@لم","hrfstf@WAW@hrfjzm"],"supplement"],
+    "mu.15": ["ذلكم",["أَذَالَ@كم","ذيل@كم","f3l04@DMT"],["ذَلِكَ","ذلك","ismdem"],"supplement"],
+    "mu.16": ["اللهم",["ال@لَهِم","ال@لهم","ART@adjspl"],["اللَّه","أله","ismAll"],"supplement"],
+    "mu.17": ["وإلى",["و@إِلًى","و@إلى","WAW@ismtak"],["و@إِلَى","و@إلى","WAW@hrfgrr"],"native"],
+    "mu.18": ["لعنت",["ل@عَنَت","ل@عنت","hrfgrr@ismmas1"],["لَعْنَة","لعن","ismorf"],"supplement"],
+    "mu.19": ["أفمن",None,["أَ@ف@مَنْ","أ@ف@من","hrfstf@FA@ismwsl"],"supplement"],
+    "mu.2": ["ريب",["رِيبَ","روب","f3l01pas"],["رَيْب","ريب","ismmas1"],"native"],
+    "mu.20": ["لفي",["أُلْفِيَ","لفو","f3l04pas"],["لَ@فِي","ل@في","particle@hrfgrr"],"supplement"],
+    "mu.21": ["لعنا",["لَعْن","لعن","ismmas1"],["لَعَنَ","لعن","f3l01"],"native"],
+    "mu.22": ["أمر",["أَمَرَ","أمر","f3l01"],["أَمْر","أمر","ismmas1"],"native"],
+    "mu.23": ["ولعنه",["و@ل@عَنْ@ه","و@ل@رضي@ه","WAW@hrfgrr@zrfusl@DMT"],["و@لَعَنَ@ه","و@لعن@ه","WAW@f3l01@DMT"],"native"],
+    "mu.24": ["أمر",["أَمْر","أمر","ismmas1"],["أَمَرَ","أمر","f3l01"],"native"],
+    "mu.25": ["فإنا",["ف@إِنَّ","ف@إنّ","FA@hrfinna"],["ف@إِنَّ@نا","ف@إنّ@نا","FA@hrfinna@DMT"],"supplement"],
+    "mu.26": ["لعنه",["لَعْن@ه","لعن@ه","ismmas1@DMT"],["لَعَنَ@ه","لعن@ه","f3l01@DMT"],"native"],
+    "mu.27": ["ولعنوا",["و@لَعَنَ","و@لعن","WAW@f3l01"],["و@لُعِنَ","و@لعن","WAW@f3l01pas"],"native"],
+    "mu.28": ["لعن",["لَعَنَ","لعن","f3l01"],["لُعِنَ","لعن","f3l01pas"],"native"],
+    "mu.29": ["ينجيكم",["نَجّى@كم","نجو","f3l02@DMT"],["نَجَّى@كم","نجو@كم","f3l02@DMT"],"native"],
+    "mu.3": ["ينفقون",["نَفَقَ","نفق","f3l01"],["أَنْفَقَ","نفق","f3l04"],"native"],
+    "mu.30": ["لعنت",["لُعْنَة","لعن","adjspl"],["لَعَنَ","لعن","f3l01"],"native"],
+    "mu.31": ["ولعنهم",["و@ل@عَنْ@هم","و@ل@رضي@هم","WAW@hrfgrr@zrfusl@DMT"],["و@لَعَنَ@هم","و@لعن@هم","WAW@f3l01@DMT"],"native"],
+    "mu.32": ["أبت",["أَبَتَ","أبت","f3l01"],["أَب","أبو","ismtak"],"supplement"],
+    "mu.33": ["لعنت",["لَعَنَ","لعن","f3l01"],["لَعْنَة","لعن","ismorf"],"supplement"],
+    "mu.34": ["لعنوا",["لَعَنَ","لعن","f3l01"],["لُعِنَ","لعن","f3l01pas"],"native"],
+    "mu.35": ["والعنهم",["و@ال@عَنْ@هم","و@ال@رضي@هم","WAW@ART@zrfusl@DMT"],["و@لَعَنَ@هم","و@لعن@هم","WAW@f3l01@DMT"],"native"],
+    "mu.36": ["لعنا",["لاَعَ","لوع","f3l01"],["لَعْن","لعن","ismmas1"],"native"],
+    "mu.37": ["لعنتي",["ل@عَنَت@ي","ل@عنت@ي","hrfgrr@ismmas1@DMT"],["لَعْنَة@ي","لعن@ي","ismorf@DMT"],"native"],
+    "mu.38": ["وذلكم",["و@ذَلَّلَ@كم","و@ذلل@كم","WAW@f3l02@DMT"],["و@ذَلِكَ","و@ذلك","WAW@ismdem"],"supplement"],
+    "mu.39": ["ولعنهم",["و@ل@عَنْ@هم","و@ل@رضي@هم","WAW@hrfgrr@zrfusl@DMT"],["و@لَعَنَ@هم","و@لعن@هم","WAW@f3l01@DMT"],"native"],
+    "mu.4": ["يوقنون",["يُقِنَ","يقن","f3l01pas"],["أَيْقَنَ","يقن","f3l04"],"native"],
+    "mu.40": ["كذلكم",["ك@ذَلّ@كم","ك@ذلل@كم","hrfgrr@ismmas1@DMT"],["ك@ذَلِكَ","ك@ذلك","hrfgrr@ismdem"],"supplement"],
+    "mu.41": ["أفمن",None,["أَ@ف@مِنْ","أ@ف@من","hrfstf@FA@hrfgrr"],"supplement"],
+    "mu.5": ["إلى",["إِلًى","إلى","ismtak"],["إِلَى","إلى","hrfgrr"],"native"],
+    "mu.6": ["إنا",["إِنَّ","إنّ","hrfinna"],["إِنَّ@نا","إنّ@نا","hrfinna@DMT"],"supplement"],
+    "mu.7": ["فهم",["فَهِمَ","فهم","f3l01"],["ف@هُوَ","ف@هو","FA@prnprs"],"native"],
+    "mu.8": ["أيها",["أَيْ@ها","أي@ها","hrfcll@DMT"],["أَيُّهَا","أيّ","nida"],"native"],
+    "mu.9": ["ذلكم",["ذَلَّلَ@كم","ذلل@كم","f3l02@DMT"],["ذَلِكَ","ذلك","ismdem"],"supplement"],
+}
+
+
 def apply_work(data, changes, groups):
     st = data["analysis_table"]
     selected = data["selected"]
@@ -426,7 +472,10 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.15":
+        if rule.get("layer") == "L02.16":
+            require(MUSHAF_16.get(rule["form"]) == [rule[k] for k in ("surface","before","after","origin")],
+                    "Wrong L02.16 reading or prefix")
+        elif rule.get("layer") == "L02.15":
             require(KUM.get(rule["form"]) == [rule[k] for k in ("surface","before","after","origin")],
                     "Wrong L02.15 reading or prefix")
         elif rule.get("layer") == "L02.14":
@@ -566,6 +615,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.13": ("l02-v13.json","cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728"),
         "4.0-phase1+L02.14": ("l02-v14.json","a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d"),
         "4.0-phase1+L02.15": ("l02-v15.json","519c47fe960033fee3dad53b0ca061422cfe79418bb7c7e809a680939d820f9c"),
+        "4.0-phase1+L02.16": ("l02-v16.json","40561897dba605fe141d75bbf0750e61a11c2f9e250e258b4862b77d4e6d49a0"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -744,6 +794,11 @@ def apply(delta, base, dest):
                           "and فجاءكم outside the Muṣḥaf. It preserves all earlier selections. "
                           "The evidence for 186 positions includes a shorter run of words from a verse.\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.15.md\n")
+            if "mu_totals" in patch:
+                notes += ("\nL02.16 revises 624 positions in the Muṣḥaf. Of these, 284 select an original "
+                          "candidate and 340 supply an analysis, including 16 previously empty positions. "
+                          "The 166 positions in mu_open are recorded for review without changing the selection.\n"
+                          "https://habib-ibrahim.github.io/ArabicLiterature/mushaf-audit.html\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

@@ -100,6 +100,14 @@
         const idha = lemmas.at(-1) === "إِذَا" && roots.at(-1) === "إذا";
         const idhan = lemmas.at(-1) === "إِذًا" && roots.at(-1) === "إذا";
         const gloss = tag =>
+            evidence?.family === "mushaf" && tag === "DMT" && tags.includes("hrfinna") ? "نا في محل نصب اسم إنّ" :
+            evidence?.family === "mushaf" && tag === "DMT" ? "ضمير متصل في محل نصب مفعول به" :
+            evidence?.family === "mushaf" && tag === "particle" ? "اللام الفارقة" :
+            evidence?.family === "mushaf" && tag === "f3l01" && lemmas.includes("هَدَى") ? "فعل أمر من هَدَى" :
+            evidence?.family === "mushaf" && tag === "f3l01" && roots.includes("لعن") ?
+                (evidence.label.includes("فعل أمر") ? "فعل أمر من لَعَنَ" : "فعل ماضٍ من لَعَنَ") :
+            evidence?.family === "mushaf" && tag === "f3l01pas" ? "فعل ماضٍ مبني للمجهول" :
+            evidence?.family === "mushaf" && tag === "adj1pas" ? "اسم مفعول" :
             evidence?.family === "jaa" && tag === "DMT" ? "ضمير متصل في محل نصب مفعول به" :
             evidence?.family === "jaa" && tag === "hrfstf" ? "همزة الاستفهام" :
             evidence?.family === "jaa" && tag === "particle" ? "لام جواب لولا" :

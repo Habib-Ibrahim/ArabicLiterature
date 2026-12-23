@@ -27,11 +27,10 @@ class KumReview(unittest.TestCase):
         cfg = m["selection_patch"]
         self.assertEqual(cfg["history"]["l02-v14.json"],r.PRIOR)
         self.assertEqual(cfg["kum_review_sha256"],r.LEDGER_SHA)
-        self.assertEqual(cfg["sha256"],l02.digest(self.raw))
+        self.assertEqual(cfg["history"]["l02-v15.json"],l02.digest(self.raw))
         self.assertEqual(cfg["kum_totals"],self.patch["kum_totals"])
-        self.assertEqual(m["effective_version"],r.VERSION)
-        self.assertEqual(cfg["changed_tokens"],139777)
-        self.assertEqual(cfg["effective_annotated_tokens"],27850140)
+        self.assertEqual(self.patch["totals"]["changed"],139777)
+        self.assertEqual(m["annotated_tokens"]+self.patch["totals"]["filled"],27850140)
 
     def test_no_prior_positions_changed(self):
         old = json.loads(self.previous)

@@ -2,9 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.15";
-    const patchSHA = "519c47fe960033fee3dad53b0ca061422cfe79418bb7c7e809a680939d820f9c";
-    const priorSHA = "a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d";
+    const version = "4.0-phase1+L02.16";
+    const patchSHA = "40561897dba605fe141d75bbf0750e61a11c2f9e250e258b4862b77d4e6d49a0";
+    const priorSHA = "519c47fe960033fee3dad53b0ca061422cfe79418bb7c7e809a680939d820f9c";
     // Frozen forms for this edition. The full patch is also verified by digest.
     const tajri = {
         "تجرى|imperfect": ["جَرَى","جري","f3l01"],
@@ -263,6 +263,58 @@
         "kum.1": ["وجاءكم",["و@جَاءٍ@كم","و@جيأ@كم","WAW@adj1act@DMT"],["و@جَاءَ@كم","و@جيأ@كم","WAW@f3l01@DMT"],"native"],
         "kum.2": ["فجاءكم",["ف@جَاءٍ@كم","ف@جيأ@كم","FA@adj1act@DMT"],["ف@جَاءَ@كم","ف@جيأ@كم","FA@f3l01@DMT"],"native"],
     };
+    const mushafRules = {
+        "mu.0": ["اهدنا",["هَدَنَ","هدن","f3l01"],["هَدَى@نا","هدي@نا","f3l01@DMT"],"native"],
+        "mu.1": ["المغضوب",["ال@مَغْضُوب","ال@غضب","ART@ismori"],["ال@مَغْضُوب","ال@غضب","ART@adj1pas"],"native"],
+        "mu.10": ["وإنا",["و@إِنَّ","و@إنّ","WAW@hrfinna"],["و@إِنَّ@نا","و@إنّ@نا","WAW@hrfinna@DMT"],"supplement"],
+        "mu.11": ["لعنهم",["ل@عَنْ@هم","ل@رضي@هم","hrfgrr@zrfusl@DMT"],["لَعَنَ@هم","لعن@هم","f3l01@DMT"],"native"],
+        "mu.12": ["فلعنة",["ف@لُعْنَة","ف@لعن","FA@adjspl"],["ف@لَعْنَة","ف@لعن","FA@ismorf"],"native"],
+        "mu.13": ["لفي",["أُلْفِيَ","لفو","f3l04pas"],["ل@فِي","ل@في","lamz@hrfgrr"],"supplement"],
+        "mu.14": ["أولم",["أَوْلَمَ","ولم","f3l04"],["أَ@و@لَم","أ@و@لم","hrfstf@WAW@hrfjzm"],"supplement"],
+        "mu.15": ["ذلكم",["أَذَالَ@كم","ذيل@كم","f3l04@DMT"],["ذَلِكَ","ذلك","ismdem"],"supplement"],
+        "mu.16": ["اللهم",["ال@لَهِم","ال@لهم","ART@adjspl"],["اللَّه","أله","ismAll"],"supplement"],
+        "mu.17": ["وإلى",["و@إِلًى","و@إلى","WAW@ismtak"],["و@إِلَى","و@إلى","WAW@hrfgrr"],"native"],
+        "mu.18": ["لعنت",["ل@عَنَت","ل@عنت","hrfgrr@ismmas1"],["لَعْنَة","لعن","ismorf"],"supplement"],
+        "mu.19": ["أفمن",null,["أَ@ف@مَنْ","أ@ف@من","hrfstf@FA@ismwsl"],"supplement"],
+        "mu.2": ["ريب",["رِيبَ","روب","f3l01pas"],["رَيْب","ريب","ismmas1"],"native"],
+        "mu.20": ["لفي",["أُلْفِيَ","لفو","f3l04pas"],["لَ@فِي","ل@في","particle@hrfgrr"],"supplement"],
+        "mu.21": ["لعنا",["لَعْن","لعن","ismmas1"],["لَعَنَ","لعن","f3l01"],"native"],
+        "mu.22": ["أمر",["أَمَرَ","أمر","f3l01"],["أَمْر","أمر","ismmas1"],"native"],
+        "mu.23": ["ولعنه",["و@ل@عَنْ@ه","و@ل@رضي@ه","WAW@hrfgrr@zrfusl@DMT"],["و@لَعَنَ@ه","و@لعن@ه","WAW@f3l01@DMT"],"native"],
+        "mu.24": ["أمر",["أَمْر","أمر","ismmas1"],["أَمَرَ","أمر","f3l01"],"native"],
+        "mu.25": ["فإنا",["ف@إِنَّ","ف@إنّ","FA@hrfinna"],["ف@إِنَّ@نا","ف@إنّ@نا","FA@hrfinna@DMT"],"supplement"],
+        "mu.26": ["لعنه",["لَعْن@ه","لعن@ه","ismmas1@DMT"],["لَعَنَ@ه","لعن@ه","f3l01@DMT"],"native"],
+        "mu.27": ["ولعنوا",["و@لَعَنَ","و@لعن","WAW@f3l01"],["و@لُعِنَ","و@لعن","WAW@f3l01pas"],"native"],
+        "mu.28": ["لعن",["لَعَنَ","لعن","f3l01"],["لُعِنَ","لعن","f3l01pas"],"native"],
+        "mu.29": ["ينجيكم",["نَجّى@كم","نجو","f3l02@DMT"],["نَجَّى@كم","نجو@كم","f3l02@DMT"],"native"],
+        "mu.3": ["ينفقون",["نَفَقَ","نفق","f3l01"],["أَنْفَقَ","نفق","f3l04"],"native"],
+        "mu.30": ["لعنت",["لُعْنَة","لعن","adjspl"],["لَعَنَ","لعن","f3l01"],"native"],
+        "mu.31": ["ولعنهم",["و@ل@عَنْ@هم","و@ل@رضي@هم","WAW@hrfgrr@zrfusl@DMT"],["و@لَعَنَ@هم","و@لعن@هم","WAW@f3l01@DMT"],"native"],
+        "mu.32": ["أبت",["أَبَتَ","أبت","f3l01"],["أَب","أبو","ismtak"],"supplement"],
+        "mu.33": ["لعنت",["لَعَنَ","لعن","f3l01"],["لَعْنَة","لعن","ismorf"],"supplement"],
+        "mu.34": ["لعنوا",["لَعَنَ","لعن","f3l01"],["لُعِنَ","لعن","f3l01pas"],"native"],
+        "mu.35": ["والعنهم",["و@ال@عَنْ@هم","و@ال@رضي@هم","WAW@ART@zrfusl@DMT"],["و@لَعَنَ@هم","و@لعن@هم","WAW@f3l01@DMT"],"native"],
+        "mu.36": ["لعنا",["لاَعَ","لوع","f3l01"],["لَعْن","لعن","ismmas1"],"native"],
+        "mu.37": ["لعنتي",["ل@عَنَت@ي","ل@عنت@ي","hrfgrr@ismmas1@DMT"],["لَعْنَة@ي","لعن@ي","ismorf@DMT"],"native"],
+        "mu.38": ["وذلكم",["و@ذَلَّلَ@كم","و@ذلل@كم","WAW@f3l02@DMT"],["و@ذَلِكَ","و@ذلك","WAW@ismdem"],"supplement"],
+        "mu.39": ["ولعنهم",["و@ل@عَنْ@هم","و@ل@رضي@هم","WAW@hrfgrr@zrfusl@DMT"],["و@لَعَنَ@هم","و@لعن@هم","WAW@f3l01@DMT"],"native"],
+        "mu.4": ["يوقنون",["يُقِنَ","يقن","f3l01pas"],["أَيْقَنَ","يقن","f3l04"],"native"],
+        "mu.40": ["كذلكم",["ك@ذَلّ@كم","ك@ذلل@كم","hrfgrr@ismmas1@DMT"],["ك@ذَلِكَ","ك@ذلك","hrfgrr@ismdem"],"supplement"],
+        "mu.41": ["أفمن",null,["أَ@ف@مِنْ","أ@ف@من","hrfstf@FA@hrfgrr"],"supplement"],
+        "mu.5": ["إلى",["إِلًى","إلى","ismtak"],["إِلَى","إلى","hrfgrr"],"native"],
+        "mu.6": ["إنا",["إِنَّ","إنّ","hrfinna"],["إِنَّ@نا","إنّ@نا","hrfinna@DMT"],"supplement"],
+        "mu.7": ["فهم",["فَهِمَ","فهم","f3l01"],["ف@هُوَ","ف@هو","FA@prnprs"],"native"],
+        "mu.8": ["أيها",["أَيْ@ها","أي@ها","hrfcll@DMT"],["أَيُّهَا","أيّ","nida"],"native"],
+        "mu.9": ["ذلكم",["ذَلَّلَ@كم","ذلل@كم","f3l02@DMT"],["ذَلِكَ","ذلك","ismdem"],"supplement"],
+    };
+    function muEvidence(delta, workId, n, role) {
+        const row = delta.mu_refs[n];
+        if (workId !== mushaf || !row || !delta.mu_labels[role] ||
+            !delta.mu_reasons[role] || !/^\d+:\d+:\d+$/.test(row[0]))
+            throw Error("Unexpected L02.16 evidence");
+        return {family:"mushaf",role,label:delta.mu_labels[role],comparison:row[1],
+                explanation:delta.mu_reasons[role], matched:false, references:[row[0]]};
+    }
     function kumEvidence(delta, workId, n, surface) {
         const row = delta.kum_evidence[workId]?.[n];
         const excerpt = Array.isArray(row);
@@ -304,12 +356,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-15").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-16").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v15.json" ||
+                    m.selection_patch.file !== "l02-v16.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -363,7 +415,12 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.15") {
+                if (rule.layer === "L02.16") {
+                    const expected = mushafRules[rule.form];
+                    if (work.id !== mushaf || !expected || JSON.stringify(expected) !== JSON.stringify(
+                        [rule.surface,rule.before,rule.after,rule.origin]))
+                        throw Error("Invalid L02.16 selection");
+                } else if (rule.layer === "L02.15") {
                     const expected = kumRules[rule.form];
                     if (!expected || JSON.stringify(expected) !== JSON.stringify(
                         [rule.surface,rule.before,rule.after,rule.origin]))
@@ -487,7 +544,9 @@
                     if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || edits.has(n) ||
                         JSON.stringify(rule.before) !== JSON.stringify(before))
                         throw Error("L02 prior reading mismatch");
-                    const evidence = rule.layer === "L02.15"
+                    const evidence = rule.layer === "L02.16"
+                        ? muEvidence(delta,work.id,n,rule.form) :
+                        rule.layer === "L02.15"
                         ? kumEvidence(delta,work.id,n,rule.surface) :
                         rule.layer === "L02.14"
                         ? jaaEvidence(delta,work.id,n,rule.surface,rule.form.split(".")[1]) :
@@ -612,8 +671,14 @@
                         JSON.stringify(data.analysis_table[data.selected[n-1]]) !== JSON.stringify(expected))
                         throw Error("Unexpected retained L02.14 reading");
                     const evidence = jaaEvidence(delta,work.id,n,surface,role);
-                    contexts.set(n,{id:"L02.14",surface,evidence,sha256:priorSHA});
+                    contexts.set(n,{id:"L02.14",surface,evidence,sha256:"a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d"});
                 }
+            }
+            if (source) for (const [k, [surface,ref,category,reading]] of Object.entries(delta.mu_open)) {
+                const n = Number(k);
+                if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count ||
+                    held.has(n) || edits.has(n) || contexts.has(n)) throw Error("L02.16 overlap");
+                held.set(n,{id:"L02.16",surface,reason:category,reading,ref,ordinal:n});
             }
             return {data, edits, held, contexts};
         })().catch(error => { cache.delete(work.id); throw error; });
@@ -637,8 +702,9 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.15" ? patchSHA :
-                               change.layer === "L02.14" ? priorSHA :
+                           sha256:change.layer === "L02.16" ? patchSHA :
+                               change.layer === "L02.15" ? priorSHA :
+                               change.layer === "L02.14" ? "a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d" :
                                change.layer === "L02.13" ? "cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728" :
                                change.layer === "L02.12" ? "6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41" :
                                change.layer === "L02.11" ? "5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153" :
@@ -654,7 +720,12 @@
                            original:lexical(before), ...(change.evidence ? {evidence:change.evidence} : {})}};
         }
         const code = data.selected[ordinal-1];
-        if (code === -1) return {state:"unresolved",version};
+        if (code === -1) {
+            const review = held.get(ordinal);
+            if (review && token.surface !== undefined && review.surface !== token.surface)
+                throw Error("L02 review surface mismatch");
+            return {state:"unresolved",version,...(review ? {review} : {})};
+        }
         if (!Number.isSafeInteger(code) || code < 0 || code >= data.analysis_table.length)
             throw Error("Invalid AAW2 v4 reading code");
         const triple = data.analysis_table[code];
