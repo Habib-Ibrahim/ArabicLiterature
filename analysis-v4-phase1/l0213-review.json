@@ -1,0 +1,958 @@
+{
+  "work": "openiti_7aa5668ae4b76417864ba51f",
+  "source": "0001Quran.Mushaf.QuranAnalysis001-ara1.mARkdown",
+  "reference": "Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes · https://corpus.quran.com/",
+  "scope": "All 394 Muṣḥaf occurrences of the ten spellings at ranks 33–34, 37–40 and 42–45 in the L02.6 review list. The comparison column holds the QAC stem tag. The editorial role also records inflection, segmentation or function where relevant.",
+  "columns": [
+    "ordinal",
+    "surface",
+    "reference",
+    "comparison",
+    "selection",
+    "basis",
+    "possible alternative"
+  ],
+  "labels": {
+    "OATH_R": "مَنْ الموصولة بعد لام التوكيد",
+    "GUIDANCE": "هُدًى مصدر هَدَى",
+    "BELIEVE": "آمَنَّا ماضٍ للمتكلمين من آمَنَ",
+    "SAID": "قِيلَ ماضٍ مبنيّ للمجهول من قَالَ",
+    "GIVEN": "أُوتُوا ماضٍ مبنيّ للمجهول من آتَى",
+    "LI_REL": "لام الابتداء مع مَنْ الموصولة",
+    "FULL": "حَقَّ نائب عن المفعول المطلق",
+    "SAFE_A": "آمِنًا نعت منصوب",
+    "LZ_MIN": "اللام المزحلقة مع مِنْ الجارّة",
+    "GUIDED": "هَدَى فعل ماضٍ",
+    "FOR_REL": "لام الجرّ مع مَنْ الموصولة",
+    "LF_MIN": "اللام الفارقة مع مِنْ الجارّة",
+    "GUARD_P": "اتَّقَوْا فعل ماضٍ للجمع",
+    "GUARD_I": "اتَّقُوا فعل أمر للجمع",
+    "RIGHT": "حَقّ اسم بمعنى الاستحقاق أو المسوّغ",
+    "TRUE": "حَقّ اسم بمعنى الثبوت والصدق",
+    "SAFE_K": "آمِنًا خبر كان",
+    "LZ_REL": "اللام المزحلقة مع مَنْ الموصولة",
+    "PROMISED_A": "وَعَدَ ماضٍ مبنيّ للمعلوم",
+    "PROMISE": "وَعْد مصدر وَعَدَ",
+    "SEE_NEG": "يَرَوْا مضارع مجزوم بلم",
+    "ASK": "لام الجرّ مع مَنْ الاستفهامية",
+    "SEE_COND": "يَرَوْا فعل الشرط مجزوم",
+    "OATH_C": "اللام الموطئة للقسم مع مَنْ الشرطية",
+    "DUE": "حَقَّ فعل ماضٍ من حقق",
+    "SEE_SUB": "يَرَوْا مضارع منصوب بعد حتّى",
+    "PROMISED_P": "وُعِدَ ماضٍ مبنيّ للمجهول",
+    "SAFE_O": "آمِنًا مفعول به ثانٍ",
+    "SAFE_H": "آمِنًا حال",
+    "DENY2": "تُكَذِّبَانِ مضارع مرفوع للمخاطبَيْن"
+  },
+  "reasons": {
+    "book": "هُدًى describes the Book as guidance. لِلْمُتَّقِينَ identifies those for whom it is guidance.",
+    "GUIDANCE": "The noun denotes guidance. The lexical root is هدي, shared with the verb هَدَى.",
+    "BELIEVE": "The speakers profess belief. The final نَا marks the first-person plural subject, with the two nūns assimilated.",
+    "address": "The lām marks the addressee. The passive introduces what was said without naming a speaker.",
+    "reported": "A relative expression refers back to the content of an earlier utterance. The speaker is unexpressed.",
+    "GIVEN": "The recipients are expressed by the plural wāw. The following accusative names what they received. The native entry أُؤْتِيَ represents the form IV passive أُوتِيَ.",
+    "purchase": "The initial lām suspends the government of عَلِمُوا. The relative subject has مَا لَهُ ... as predicate. A conditional analysis with an implied oath is also attested.",
+    "guidanceOfGod": "The construct هُدَى اللَّهِ attributes guidance to God. The dictionary form has tanwīn, which the construct drops.",
+    "FULL": "The following verbal noun is genitive. The construct expresses the full measure of the action of the preceding verb.",
+    "SAFE_A": "The participle qualifies the preceding indefinite بَلَدًا or حَرَمًا. Its final alif belongs to the accusative ending.",
+    "LZ_MIN": "After إِنَّ, lām gives emphasis. مِنْ introduces a genitive group or class in the predicate.",
+    "guideGod": "The relative clause has a finite verb. اللَّهُ is its subject and the antecedent is understood as the object.",
+    "FOR_REL": "The lām governs a relative pronoun. The following clause specifies its referent. The native lemma omits the final sukūn.",
+    "LF_MIN": "After lightened إِنْ, the emphatic lām distinguishes affirmation from negation. The preposition مِنْ governs the next noun.",
+    "GUARD_P": "The relative clause after الَّذِينَ describes those who acted with piety. The verb is the third-person plural perfect of اِتَّقَى.",
+    "wills": "The preposition governs the relative pronoun. يَشَاءُ forms its relative clause, with a resumptive object understood.",
+    "GUARD_I": "The speaker directs a group to be mindful. The citation form is اِتَّقَى from وقي, the same lemma used after وَ.",
+    "RIGHT": "The noun denotes an entitlement or a just ground. This is the same noun with root حقق as in the earlier review of الحق.",
+    "TRUE": "حَقٌّ is the predicate of إِنَّ or أَنَّ. It affirms the truth of the promise or of the Messenger.",
+    "SAFE_K": "كَانَ takes the accusative participle as its predicate. The person entering is safe.",
+    "LZ_REL": "The prepositional predicate of إِنَّ comes first. The postponed subject is relative مَنْ with emphatic lām. The verb that follows opens its relative clause.",
+    "PROMISED_A": "The following divine name or رَبُّكُمْ is the nominative subject of the active perfect. The initial wāw is part of the root.",
+    "confirmation": "The accusative verbal noun confirms the promise implied by the preceding statement. It is the first term of a construct.",
+    "three": "The three perfects occur in a sequence beginning with إِذَا مَا. The following coordinated perfects confirm the reading.",
+    "SEE_NEG": "Interrogative hamza precedes negation with لَمْ. The form I verb رَأَى has a jussive plural here, marked by loss of the nūn.",
+    "ASK": "The instruction قُلْ introduces a question of ownership. Its answer names God. The preposition governs interrogative مَنْ.",
+    "SEE_COND": "Conditional إِنْ governs the jussive. Both the condition and its response have a plural subject. The final nūn drops.",
+    "gift": "The relative مَا refers to what was given. The plural wāw stands for the recipients. The native form IV entry keeps the two underlying hamzas.",
+    "OATH_C": "The first lām anticipates an oath. تَبِعَكَ is the condition and لَأَمْلَأَنَّ supplies the oath response. The relative interpretation is also recorded.",
+    "group": "فَرِيقًا precedes its verb as its object. The second فَرِيقًا begins the contrasting clause.",
+    "DUE": "The perfect means that a sentence, punishment or error became binding or took effect. Its grammatical subject is expressed in the clause.",
+    "place": "The locative or prepositional expression after مَنْ specifies the people in question. The initial lām is a preposition.",
+    "PROMISE": "The noun denotes the promise itself. In وَعْدُ اللَّهِ and its other case forms the divine name is genitive.",
+    "SEE_SUB": "After حَتَّى expressing a future limit, an implicit أَنْ governs the subjunctive. The plural form drops its final nūn.",
+    "SAID": "The words that follow give the content of speech. The verb is the passive perfect of قَالَ, with root قول.",
+    "PROMISED_P": "In the relative clause الَّتِي وُعِدَ الْمُتَّقُونَ, the recipients are the grammatical subject of the passive. The promised object is understood.",
+    "indirect": "The clause after سَيَعْلَمُ asks who has the final outcome. The interrogative suspends the usual government of the verb of knowing.",
+    "cognate": "The cognate accusative وَعْدَ الْحَقِّ follows the verb وَعَدَكُمْ.",
+    "SAFE_O": "The first object of اجْعَلْ is هَذَا الْبَلَدَ. The participle states the condition sought for it.",
+    "GUIDED": "The preceding verb supplies the same implicit subject. The clause describes an act of guiding or denies it.",
+    "LI_REL": "On the analysis taking يَدْعُو as a verb of assertion, lām introduces the relative subject. ضَرُّهُ أَقْرَبُ مِنْ نَفْعِهِ is its relative clause.",
+    "kingdom": "The response لِلَّهِ الْوَاحِدِ الْقَهَّارِ answers the question of who holds dominion.",
+    "SAFE_H": "The participle describes the state of the person coming on the day of judgement.",
+    "DENY2": "The repeated question addresses two. The dual ending agrees with كُمَا in رَبِّكُمَا and the doubled dhāl marks form II.",
+    "certainty": "حَقُّ الْيَقِينِ forms a construct in the predicate. The genitive second noun specifies the first."
+  },
+  "targets": {
+    "هدى|GUIDANCE": [
+      "هُدًى",
+      "هدي",
+      "ismmas1"
+    ],
+    "آمنا|BELIEVE": [
+      "آمَنَ",
+      "أمن",
+      "f3l04"
+    ],
+    "قيل|SAID": [
+      "قِيلَ",
+      "قول",
+      "f3l01pas"
+    ],
+    "أوتوا|GIVEN": [
+      "أُؤْتِيَ",
+      "أتي",
+      "f3l04pas"
+    ],
+    "لمن|LI_REL": [
+      "ل@مَنْ",
+      "ل@من",
+      "lamibt@ismwsl"
+    ],
+    "حق|FULL": [
+      "حَقّ",
+      "حقق",
+      "ismtak"
+    ],
+    "آمنا|SAFE_A": [
+      "آمِن",
+      "أمن",
+      "adj1act"
+    ],
+    "لمن|LZ_MIN": [
+      "ل@مِن",
+      "ل@من",
+      "lamz@hrfgrr"
+    ],
+    "هدى|GUIDED": [
+      "هَدَى",
+      "هدي",
+      "f3l01"
+    ],
+    "لمن|FOR_REL": [
+      "ل@مَن",
+      "ل@من",
+      "hrfgrr@ismwsl"
+    ],
+    "لمن|LF_MIN": [
+      "ل@مِنْ",
+      "ل@من",
+      "lamibt@hrfgrr"
+    ],
+    "اتقوا|GUARD_P": [
+      "اِتَّقَى",
+      "وقي",
+      "f3l08"
+    ],
+    "اتقوا|GUARD_I": [
+      "اِتَّقَى",
+      "وقي",
+      "f3l08"
+    ],
+    "حق|RIGHT": [
+      "حَقّ",
+      "حقق",
+      "ismtak"
+    ],
+    "حق|TRUE": [
+      "حَقّ",
+      "حقق",
+      "ismtak"
+    ],
+    "آمنا|SAFE_K": [
+      "آمِن",
+      "أمن",
+      "adj1act"
+    ],
+    "لمن|LZ_REL": [
+      "ل@مَنْ",
+      "ل@من",
+      "lamz@ismwsl"
+    ],
+    "وعد|PROMISED_A": [
+      "وَعَدَ",
+      "وعد",
+      "f3l01"
+    ],
+    "وعد|PROMISE": [
+      "وَعْد",
+      "وعد",
+      "ismmas1"
+    ],
+    "يروا|SEE_NEG": [
+      "رَأَى",
+      "رأي",
+      "f3l01"
+    ],
+    "لمن|ASK": [
+      "ل@مَنْ",
+      "ل@من",
+      "hrfgrr@ismstfh"
+    ],
+    "يروا|SEE_COND": [
+      "رَأَى",
+      "رأي",
+      "f3l01"
+    ],
+    "لمن|OATH_C": [
+      "لَ@مَنْ",
+      "ل@من",
+      "particle@ismshrt"
+    ],
+    "حق|DUE": [
+      "حَقَّ",
+      "حقق",
+      "f3l01"
+    ],
+    "يروا|SEE_SUB": [
+      "رَأَى",
+      "رأي",
+      "f3l01"
+    ],
+    "وعد|PROMISED_P": [
+      "وُعِدَ",
+      "وعد",
+      "f3l01pas"
+    ],
+    "آمنا|SAFE_O": [
+      "آمِن",
+      "أمن",
+      "adj1act"
+    ],
+    "آمنا|SAFE_H": [
+      "آمِن",
+      "أمن",
+      "adj1act"
+    ],
+    "تكذبان|DENY2": [
+      "كَذَّبَ",
+      "كذب",
+      "f3l02"
+    ]
+  },
+  "origins": {
+    "آمنا|BELIEVE": "native",
+    "لمن|FOR_REL": "native",
+    "اتقوا|GUARD_I": "native",
+    "حق|FULL": "native",
+    "هدى|GUIDANCE": "native",
+    "لمن|LZ_MIN": "native",
+    "يروا|SEE_NEG": "native",
+    "وعد|PROMISED_A": "native",
+    "أوتوا|GIVEN": "native",
+    "قيل|SAID": "native",
+    "حق|RIGHT": "native",
+    "حق|TRUE": "native",
+    "وعد|PROMISE": "native",
+    "اتقوا|GUARD_P": "native",
+    "يروا|SEE_COND": "native",
+    "آمنا|SAFE_A": "native",
+    "آمنا|SAFE_K": "native",
+    "حق|DUE": "native",
+    "لمن|ASK": "native",
+    "لمن|LZ_REL": "supplement",
+    "لمن|LF_MIN": "supplement",
+    "يروا|SEE_SUB": "native",
+    "آمنا|SAFE_O": "native",
+    "هدى|GUIDED": "native",
+    "آمنا|SAFE_H": "native",
+    "تكذبان|DENY2": "native",
+    "لمن|LI_REL": "supplement",
+    "لمن|OATH_C": "supplement",
+    "وعد|PROMISED_P": "native"
+  },
+  "originals": {
+    "آمنا|BELIEVE": [
+      [
+        "آمِن",
+        "أمن",
+        "adj1act"
+      ]
+    ],
+    "لمن|FOR_REL": [
+      [
+        "ل@مَن",
+        "ل@من",
+        "hrfgrr@ismwsl"
+      ]
+    ],
+    "اتقوا|GUARD_I": [
+      [
+        "تَاقَ",
+        "توق",
+        "f3l01"
+      ]
+    ],
+    "حق|FULL": [
+      [
+        "حَاقَ",
+        "حوق",
+        "f3l01"
+      ]
+    ],
+    "هدى|GUIDANCE": [
+      [
+        "هَدَى",
+        "هدي",
+        "f3l01"
+      ],
+      [
+        "هُدًى",
+        "هدي",
+        "ismmas1"
+      ]
+    ],
+    "لمن|LZ_MIN": [
+      [
+        "ل@مَن",
+        "ل@من",
+        "hrfgrr@ismwsl"
+      ]
+    ],
+    "يروا|SEE_NEG": [
+      [
+        "رَأَى",
+        "رأي",
+        "f3l04"
+      ]
+    ],
+    "وعد|PROMISED_A": [
+      [
+        "وَعَدَ",
+        "وعد",
+        "f3l01"
+      ],
+      [
+        "وَعْد",
+        "وعد",
+        "ismmas1"
+      ]
+    ],
+    "أوتوا|GIVEN": [
+      [
+        "أُتِيَ",
+        "أتي",
+        "f3l01pas"
+      ]
+    ],
+    "قيل|SAID": [
+      [
+        "قَالَ",
+        "قول",
+        "f3l01"
+      ]
+    ],
+    "حق|RIGHT": [
+      [
+        "حَاقَ",
+        "حوق",
+        "f3l01"
+      ]
+    ],
+    "حق|TRUE": [
+      [
+        "حَاقَ",
+        "حوق",
+        "f3l01"
+      ]
+    ],
+    "وعد|PROMISE": [
+      [
+        "وَعَدَ",
+        "وعد",
+        "f3l01"
+      ],
+      [
+        "وَعْد",
+        "وعد",
+        "ismmas1"
+      ]
+    ],
+    "اتقوا|GUARD_P": [
+      [
+        "تَاقَ",
+        "توق",
+        "f3l01"
+      ]
+    ],
+    "يروا|SEE_COND": [
+      [
+        "رَأَى",
+        "رأي",
+        "f3l04"
+      ]
+    ],
+    "آمنا|SAFE_A": [
+      [
+        "آمِن",
+        "أمن",
+        "adj1act"
+      ]
+    ],
+    "آمنا|SAFE_K": [
+      [
+        "آمِن",
+        "أمن",
+        "adj1act"
+      ]
+    ],
+    "حق|DUE": [
+      [
+        "حَاقَ",
+        "حوق",
+        "f3l01"
+      ]
+    ],
+    "لمن|ASK": [
+      [
+        "ل@مَن",
+        "ل@من",
+        "hrfgrr@ismwsl"
+      ]
+    ],
+    "لمن|LZ_REL": [
+      [
+        "ل@مَن",
+        "ل@من",
+        "hrfgrr@ismwsl"
+      ]
+    ],
+    "لمن|LF_MIN": [
+      [
+        "ل@مَن",
+        "ل@من",
+        "hrfgrr@ismwsl"
+      ]
+    ],
+    "يروا|SEE_SUB": [
+      [
+        "رَأَى",
+        "رأي",
+        "f3l04"
+      ]
+    ],
+    "آمنا|SAFE_O": [
+      [
+        "آمِن",
+        "أمن",
+        "adj1act"
+      ]
+    ],
+    "هدى|GUIDED": [
+      [
+        "هَدَى",
+        "هدي",
+        "f3l01"
+      ],
+      [
+        "هُدًى",
+        "هدي",
+        "ismmas1"
+      ]
+    ],
+    "آمنا|SAFE_H": [
+      [
+        "آمِن",
+        "أمن",
+        "adj1act"
+      ]
+    ],
+    "تكذبان|DENY2": [
+      [
+        "كَذَبَ",
+        "كذب",
+        "f3l01"
+      ]
+    ],
+    "لمن|LI_REL": [
+      [
+        "ل@مَن",
+        "ل@من",
+        "hrfgrr@ismwsl"
+      ]
+    ],
+    "لمن|OATH_C": [
+      [
+        "ل@مَن",
+        "ل@من",
+        "hrfgrr@ismwsl"
+      ]
+    ],
+    "وعد|PROMISED_P": [
+      [
+        "وَعَدَ",
+        "وعد",
+        "f3l01"
+      ]
+    ]
+  },
+  "retained": {
+    "لمن|FOR_REL": [
+      [
+        "ل@مَن",
+        "ل@من",
+        "hrfgrr@ismwsl"
+      ]
+    ],
+    "وعد|PROMISED_A": [
+      [
+        "وَعَدَ",
+        "وعد",
+        "f3l01"
+      ]
+    ],
+    "آمنا|SAFE_A": [
+      [
+        "آمِن",
+        "أمن",
+        "adj1act"
+      ]
+    ],
+    "آمنا|SAFE_K": [
+      [
+        "آمِن",
+        "أمن",
+        "adj1act"
+      ]
+    ],
+    "هدى|GUIDANCE": [
+      [
+        "هُدًى",
+        "هدي",
+        "ismmas1"
+      ]
+    ],
+    "آمنا|SAFE_O": [
+      [
+        "آمِن",
+        "أمن",
+        "adj1act"
+      ]
+    ],
+    "هدى|GUIDED": [
+      [
+        "هَدَى",
+        "هدي",
+        "f3l01"
+      ]
+    ],
+    "آمنا|SAFE_H": [
+      [
+        "آمِن",
+        "أمن",
+        "adj1act"
+      ]
+    ],
+    "وعد|PROMISE": [
+      [
+        "وَعْد",
+        "وعد",
+        "ismmas1"
+      ]
+    ]
+  },
+  "readings": [
+    [36,"هدى","2:2:6","N","GUIDANCE","book",""],
+    [60,"هدى","2:5:3","N","GUIDANCE","GUIDANCE",""],
+    [93,"آمنا","2:8:5","V","BELIEVE","BELIEVE",""],
+    [123,"قيل","2:11:2","V","SAID","address",""],
+    [141,"قيل","2:13:2","V","SAID","address",""],
+    [164,"آمنا","2:14:6","V","BELIEVE","BELIEVE",""],
+    [600,"هدى","2:38:8","N","GUIDANCE","GUIDANCE",""],
+    [872,"قيل","2:59:7","V","SAID","reported",""],
+    [1229,"آمنا","2:76:6","V","BELIEVE","BELIEVE",""],
+    [1535,"قيل","2:91:2","V","SAID","address",""],
+    [1716,"أوتوا","2:101:14","V","GIVEN","GIVEN",""],
+    [1783,"لمن","2:102:59","COND","LI_REL","purchase","OATH_C"],
+    [2131,"هدى","2:120:12","N","GUIDANCE","guidanceOfGod",""],
+    [2155,"حق","2:121:5","N","FULL","FULL",""],
+    [2244,"آمنا","2:126:8","ADJ","SAFE_A","SAFE_A",""],
+    [2330,"لمن","2:130:17","P","LZ_MIN","LZ_MIN",""],
+    [2416,"آمنا","2:136:2","V","BELIEVE","BELIEVE",""],
+    [2588,"هدى","2:143:34","V","GUIDED","guideGod",""],
+    [2622,"أوتوا","2:144:23","V","GIVEN","GIVEN",""],
+    [2637,"أوتوا","2:145:4","V","GIVEN","GIVEN",""],
+    [2664,"لمن","2:145:31","P","LZ_MIN","LZ_MIN",""],
+    [2790,"لمن","2:154:3","REL","FOR_REL","FOR_REL",""],
+    [3056,"قيل","2:170:2","V","SAID","address",""],
+    [3385,"هدى","2:185:7","N","GUIDANCE","GUIDANCE",""],
+    [3703,"لمن","2:196:60","REL","FOR_REL","FOR_REL",""],
+    [3771,"لمن","2:198:25","P","LF_MIN","LF_MIN",""],
+    [3848,"لمن","2:203:18","REL","FOR_REL","FOR_REL",""],
+    [3888,"قيل","2:206:2","V","SAID","address",""],
+    [3985,"اتقوا","2:212:11","V","GUARD_P","GUARD_P",""],
+    [4575,"لمن","2:233:6","REL","FOR_REL","FOR_REL",""],
+    [5118,"لمن","2:252:8","P","LZ_MIN","LZ_MIN",""],
+    [5460,"لمن","2:261:20","REL","FOR_REL","wills",""],
+    [5849,"اتقوا","2:278:4","V","GUARD_I","GUARD_I",""],
+    [6084,"لمن","2:284:19","REL","FOR_REL","wills",""],
+    [6191,"هدى","3:4:3","N","GUIDANCE","GUIDANCE",""],
+    [6266,"آمنا","3:7:36","V","BELIEVE","BELIEVE",""],
+    [6403,"اتقوا","3:15:7","V","GUARD_P","GUARD_P",""],
+    [6425,"آمنا","3:16:5","V","BELIEVE","BELIEVE",""],
+    [6464,"أوتوا","3:19:9","V","GIVEN","GIVEN",""],
+    [6492,"أوتوا","3:20:11","V","GIVEN","GIVEN",""],
+    [6516,"حق","3:21:9","N","RIGHT","RIGHT",""],
+    [6541,"أوتوا","3:23:5","V","GIVEN","GIVEN",""],
+    [7084,"آمنا","3:52:16","V","BELIEVE","BELIEVE",""],
+    [7090,"آمنا","3:53:2","V","BELIEVE","BELIEVE",""],
+    [7382,"لمن","3:73:4","REL","FOR_REL","FOR_REL",""],
+    [7388,"هدى","3:73:10","N","GUIDANCE","guidanceOfGod",""],
+    [7616,"آمنا","3:84:2","V","BELIEVE","BELIEVE",""],
+    [7667,"حق","3:86:11","N","TRUE","TRUE",""],
+    [7821,"آمنا","3:97:9","N","SAFE_K","SAFE_K",""],
+    [7880,"أوتوا","3:100:9","V","GIVEN","GIVEN",""],
+    [7907,"اتقوا","3:102:4","V","GUARD_I","GUARD_I",""],
+    [7909,"حق","3:102:6","N","FULL","FULL",""],
+    [8090,"حق","3:112:30","N","RIGHT","RIGHT",""],
+    [8218,"آمنا","3:119:12","V","BELIEVE","BELIEVE",""],
+    [8362,"لمن","3:129:9","REL","FOR_REL","wills",""],
+    [9324,"حق","3:181:18","N","RIGHT","RIGHT",""],
+    [9408,"أوتوا","3:186:8","V","GIVEN","GIVEN",""],
+    [9430,"أوتوا","3:187:6","V","GIVEN","GIVEN",""],
+    [9611,"اتقوا","3:198:3","V","GUARD_P","GUARD_P",""],
+    [9634,"لمن","3:199:5","REL","LZ_REL","LZ_REL",""],
+    [9674,"اتقوا","4:1:3","V","GUARD_I","GUARD_I",""],
+    [10364,"لمن","4:25:48","REL","FOR_REL","FOR_REL",""],
+    [10741,"أوتوا","4:44:5","V","GIVEN","GIVEN",""],
+    [10801,"أوتوا","4:47:3","V","GIVEN","GIVEN",""],
+    [10838,"لمن","4:48:12","REL","FOR_REL","wills",""],
+    [10875,"أوتوا","4:51:5","V","GIVEN","GIVEN",""],
+    [11066,"قيل","4:61:2","V","SAID","address",""],
+    [11228,"لمن","4:72:3","REL","LZ_REL","LZ_REL",""],
+    [11338,"قيل","4:77:5","V","SAID","address",""],
+    [11377,"لمن","4:77:44","REL","FOR_REL","FOR_REL",""],
+    [11797,"لمن","4:94:12","REL","FOR_REL","FOR_REL",""],
+    [11848,"وعد","4:95:24","V","PROMISED_A","PROMISED_A",""],
+    [12277,"لمن","4:116:12","REL","FOR_REL","wills",""],
+    [12353,"وعد","4:122:14","N","PROMISE","confirmation",""],
+    [12538,"أوتوا","4:131:11","V","GIVEN","GIVEN",""],
+    [12544,"اتقوا","4:131:17","V","GUARD_I","GUARD_I",""],
+    [13005,"حق","4:155:10","N","RIGHT","RIGHT",""],
+    [13609,"أوتوا","5:5:7","V","GIVEN","GIVEN",""],
+    [13622,"أوتوا","5:5:20","V","GIVEN","GIVEN",""],
+    [13754,"وعد","5:9:1","V","PROMISED_A","PROMISED_A",""],
+    [13998,"لمن","5:18:18","REL","FOR_REL","wills",""],
+    [14340,"اتقوا","5:35:4","V","GUARD_I","GUARD_I",""],
+    [14425,"لمن","5:40:13","REL","FOR_REL","wills",""],
+    [14444,"آمنا","5:41:12","V","BELIEVE","BELIEVE",""],
+    [14545,"هدى","5:44:5","N","GUIDANCE","GUIDANCE",""],
+    [14628,"هدى","5:46:16","N","GUIDANCE","GUIDANCE",""],
+    [14890,"أوتوا","5:57:13","V","GIVEN","GIVEN",""],
+    [14922,"آمنا","5:59:9","V","BELIEVE","BELIEVE",""],
+    [14964,"آمنا","5:61:4","V","BELIEVE","BELIEVE",""],
+    [15436,"آمنا","5:83:18","V","BELIEVE","BELIEVE",""],
+    [15612,"اتقوا","5:93:12","V","GUARD_P","three",""],
+    [15617,"اتقوا","5:93:17","V","GUARD_P","three",""],
+    [15620,"اتقوا","5:93:20","V","GUARD_P","three",""],
+    [15840,"قيل","5:104:2","V","SAID","address",""],
+    [15933,"لمن","5:106:50","P","LZ_MIN","LZ_MIN",""],
+    [15959,"لمن","5:107:25","P","LZ_MIN","LZ_MIN",""],
+    [16071,"آمنا","5:111:10","V","BELIEVE","BELIEVE",""],
+    [16092,"اتقوا","5:112:17","V","GUARD_I","GUARD_I",""],
+    [16335,"يروا","6:6:2","V","SEE_NEG","SEE_NEG",""],
+    [16427,"لمن","6:12:2","INTG","ASK","ASK",""],
+    [16638,"يروا","6:25:15","V","SEE_COND","SEE_COND",""],
+    [16966,"أوتوا","6:44:15","V","GIVEN","gift",""],
+    [17477,"هدى","6:71:32","N","GUIDANCE","guidanceOfGod",""],
+    [17721,"هدى","6:88:2","N","GUIDANCE","guidanceOfGod",""],
+    [17755,"هدى","6:90:3","V","GUIDED","guideGod",""],
+    [17772,"حق","6:91:4","N","FULL","FULL",""],
+    [19502,"لمن","7:18:6","COND","OATH_C","OATH_C","OATH_R"],
+    [19554,"لمن","7:21:4","P","LZ_MIN","LZ_MIN",""],
+    [19705,"هدى","7:30:2","V","GUIDED","group",""],
+    [19707,"حق","7:30:4","V","DUE","DUE",""],
+    [20022,"وعد","7:44:16","V","PROMISED_A","PROMISED_A",""],
+    [20150,"هدى","7:52:7","N","GUIDANCE","GUIDANCE",""],
+    [20570,"لمن","7:75:9","REL","FOR_REL","FOR_REL",""],
+    [21109,"لمن","7:114:4","P","LZ_MIN","LZ_MIN",""],
+    [21158,"آمنا","7:121:2","V","BELIEVE","BELIEVE",""],
+    [21201,"آمنا","7:126:6","V","BELIEVE","BELIEVE",""],
+    [21572,"يروا","7:146:11","V","SEE_COND","SEE_COND",""],
+    [21579,"يروا","7:146:18","V","SEE_COND","SEE_COND",""],
+    [21586,"يروا","7:146:25","V","SEE_COND","SEE_COND",""],
+    [21623,"يروا","7:148:13","V","SEE_NEG","SEE_NEG",""],
+    [21739,"هدى","7:154:10","N","GUIDANCE","GUIDANCE",""],
+    [21943,"قيل","7:161:2","V","SAID","address",""],
+    [21969,"قيل","7:162:8","V","SAID","reported",""],
+    [22593,"اتقوا","7:201:3","V","GUARD_P","GUARD_P",""],
+    [23778,"لمن","8:70:4","REL","FOR_REL","place",""],
+    [24443,"أوتوا","9:29:21","V","GIVEN","GIVEN",""],
+    [24649,"قيل","9:38:7","V","SAID","address",""],
+    [25172,"وعد","9:68:1","V","PROMISED_A","PROMISED_A",""],
+    [25270,"وعد","9:72:1","V","PROMISED_A","PROMISED_A",""],
+    [25933,"لمن","9:107:10","REL","FOR_REL","FOR_REL",""],
+    [26205,"اتقوا","9:119:4","V","GUARD_I","GUARD_I",""],
+    [26478,"وعد","10:4:4","N","PROMISE","confirmation",""],
+    [27352,"قيل","10:52:2","V","SAID","address",""],
+    [27405,"وعد","10:55:10","N","PROMISE","PROMISE",""],
+    [27407,"حق","10:55:12","N","TRUE","TRUE",""],
+    [27849,"لمن","10:83:21","P","LZ_MIN","LZ_MIN",""],
+    [27921,"يروا","10:88:27","V","SEE_SUB","SEE_SUB",""],
+    [27973,"لمن","10:92:5","REL","FOR_REL","place",""],
+    [28052,"يروا","10:97:6","V","SEE_SUB","SEE_SUB",""],
+    [28788,"لمن","11:31:30","P","LZ_MIN","LZ_MIN",""],
+    [29058,"قيل","11:48:1","V","SAID","SAID",""],
+    [29366,"وعد","11:65:9","N","PROMISE","PROMISE",""],
+    [29555,"حق","11:79:9","N","RIGHT","RIGHT",""],
+    [29929,"لمن","11:103:5","REL","FOR_REL","FOR_REL",""],
+    [30225,"لمن","12:3:15","P","LF_MIN","LF_MIN",""],
+    [31041,"لمن","12:51:28","P","LZ_MIN","LZ_MIN",""],
+    [31950,"اتقوا","12:109:27","V","GUARD_P","GUARD_P",""],
+    [32498,"لمن","13:26:4","REL","FOR_REL","wills",""],
+    [32621,"وعد","13:31:45","N","PROMISE","PROMISE",""],
+    [32697,"وعد","13:35:4","V","PROMISED_P","PROMISED_P",""],
+    [32709,"اتقوا","13:35:16","V","GUARD_P","GUARD_P",""],
+    [32800,"يروا","13:41:2","V","SEE_NEG","SEE_NEG",""],
+    [32830,"لمن","13:42:16","REL","ASK","indirect",""],
+    [33121,"لمن","14:14:6","REL","FOR_REL","FOR_REL",""],
+    [33237,"وعد","14:22:9","N","PROMISE","cognate",""],
+    [33453,"آمنا","14:35:8","N","SAFE_O","SAFE_O",""],
+    [34106,"لمن","15:60:5","P","LZ_MIN","LZ_MIN",""],
+    [34583,"قيل","16:24:2","V","SAID","address",""],
+    [34640,"أوتوا","16:27:14","V","GIVEN","GIVEN",""],
+    [34677,"اتقوا","16:30:3","V","GUARD_P","GUARD_P",""],
+    [34799,"هدى","16:36:14","V","GUIDED","guideGod",""],
+    [34949,"يروا","16:48:2","V","SEE_NEG","SEE_NEG",""],
+    [35431,"يروا","16:79:2","V","SEE_NEG","SEE_NEG",""],
+    [36092,"لمن","16:122:8","P","LZ_MIN","LZ_MIN",""],
+    [36175,"اتقوا","16:128:5","V","GUARD_P","GUARD_P",""],
+    [36204,"هدى","17:2:5","N","GUIDANCE","GUIDANCE",""],
+    [36236,"وعد","17:5:3","N","PROMISE","PROMISE",""],
+    [36271,"وعد","17:7:10","N","PROMISE","PROMISE",""],
+    [36429,"لمن","17:18:10","REL","FOR_REL","FOR_REL",""],
+    [36579,"لمن","17:30:5","REL","FOR_REL","wills",""],
+    [37030,"لمن","17:61:11","REL","FOR_REL","FOR_REL",""],
+    [37551,"يروا","17:99:2","V","SEE_NEG","SEE_NEG",""],
+    [37640,"وعد","17:104:10","N","PROMISE","PROMISE",""],
+    [37671,"أوتوا","17:107:9","V","GIVEN","GIVEN",""],
+    [37686,"وعد","17:108:6","N","PROMISE","PROMISE",""],
+    [37868,"هدى","18:13:11","N","GUIDANCE","GUIDANCE",""],
+    [38037,"وعد","18:21:6","N","PROMISE","PROMISE",""],
+    [38039,"حق","18:21:8","N","TRUE","TRUE",""],
+    [39174,"وعد","18:98:8","N","PROMISE","PROMISE",""],
+    [39179,"وعد","18:98:13","N","PROMISE","PROMISE",""],
+    [39951,"وعد","19:61:4","V","PROMISED_A","PROMISED_A",""],
+    [40065,"اتقوا","19:72:4","V","GUARD_P","GUARD_P",""],
+    [40124,"هدى","19:76:5","N","GUIDANCE","GUIDANCE",""],
+    [40299,"لمن","20:3:3","REL","FOR_REL","FOR_REL",""],
+    [40359,"هدى","20:10:18","N","GUIDANCE","GUIDANCE",""],
+    [40658,"هدى","20:50:9","V","GUIDED","GUIDED",""],
+    [40851,"آمنا","20:70:5","V","BELIEVE","BELIEVE",""],
+    [40901,"آمنا","20:73:2","V","BELIEVE","BELIEVE",""],
+    [40979,"هدى","20:79:5","V","GUIDED","GUIDED",""],
+    [41014,"لمن","20:82:3","REL","FOR_REL","FOR_REL",""],
+    [41477,"هدى","20:123:11","N","GUIDANCE","GUIDANCE",""],
+    [41924,"لمن","21:28:10","REL","FOR_REL","FOR_REL",""],
+    [42269,"لمن","21:59:7","P","LZ_MIN","LZ_MIN",""],
+    [42821,"اتقوا","22:1:3","V","GUARD_I","GUARD_I",""],
+    [42977,"هدى","22:8:10","N","GUIDANCE","GUIDANCE",""],
+    [43045,"لمن","22:13:2","REL","LI_REL","LI_REL",""],
+    [43146,"حق","22:18:23","V","DUE","DUE",""],
+    [43489,"حق","22:40:6","N","RIGHT","RIGHT",""],
+    [43692,"أوتوا","22:54:3","V","GIVEN","GIVEN",""],
+    [43899,"هدى","22:67:16","N","GUIDANCE","GUIDANCE",""],
+    [44014,"حق","22:74:4","N","FULL","FULL",""],
+    [44056,"حق","22:78:4","N","FULL","FULL",""],
+    [44848,"لمن","23:84:2","REL","ASK","ASK",""],
+    [45058,"آمنا","23:109:8","V","BELIEVE","BELIEVE",""],
+    [45247,"لمن","24:6:16","P","LZ_MIN","LZ_MIN",""],
+    [45267,"لمن","24:8:10","P","LZ_MIN","LZ_MIN",""],
+    [45571,"قيل","24:28:12","V","SAID","address",""],
+    [46039,"آمنا","24:47:2","V","BELIEVE","BELIEVE",""],
+    [46155,"وعد","24:55:1","V","PROMISED_A","PROMISED_A",""],
+    [46409,"لمن","24:62:30","REL","FOR_REL","FOR_REL",""],
+    [46618,"لمن","25:11:5","REL","FOR_REL","FOR_REL",""],
+    [46655,"وعد","25:15:8","V","PROMISED_P","PROMISED_P",""],
+    [47172,"قيل","25:60:2","V","SAID","address",""],
+    [47201,"لمن","25:62:7","REL","FOR_REL","FOR_REL",""],
+    [47406,"يروا","26:7:2","V","SEE_NEG","SEE_NEG",""],
+    [47537,"لمن","26:25:2","REL","FOR_REL","place",""],
+    [47653,"لمن","26:42:5","P","LZ_MIN","LZ_MIN",""],
+    [47683,"آمنا","26:47:2","V","BELIEVE","BELIEVE",""],
+    [48454,"لمن","26:186:8","P","LF_MIN","LF_MIN",""],
+    [48542,"يروا","26:201:5","V","SEE_SUB","SEE_SUB",""],
+    [48609,"لمن","26:215:3","REL","FOR_REL","FOR_REL",""],
+    [48690,"هدى","27:2:1","N","GUIDANCE","GUIDANCE",""],
+    [49201,"قيل","27:42:3","V","SAID","SAID",""],
+    [49225,"قيل","27:44:1","V","SAID","address",""],
+    [49726,"يروا","27:86:2","V","SEE_NEG","SEE_NEG",""],
+    [50006,"وعد","28:13:11","N","PROMISE","PROMISE",""],
+    [50008,"حق","28:13:13","N","TRUE","TRUE",""],
+    [50668,"هدى","28:50:15","N","GUIDANCE","GUIDANCE",""],
+    [50695,"آمنا","28:53:5","V","BELIEVE","BELIEVE",""],
+    [50758,"آمنا","28:57:13","ADJ","SAFE_A","SAFE_A",""],
+    [50850,"حق","28:63:3","V","DUE","DUE",""],
+    [51123,"أوتوا","28:80:3","V","GIVEN","GIVEN",""],
+    [51129,"لمن","28:80:9","REL","FOR_REL","FOR_REL",""],
+    [51164,"لمن","28:82:11","REL","FOR_REL","wills",""],
+    [51288,"آمنا","29:2:7","V","BELIEVE","BELIEVE",""],
+    [51379,"آمنا","29:10:5","V","BELIEVE","BELIEVE",""],
+    [51517,"يروا","29:19:2","V","SEE_NEG","SEE_NEG",""],
+    [51661,"لمن","29:27:17","P","LZ_MIN","LZ_MIN",""],
+    [51943,"آمنا","29:46:14","V","BELIEVE","BELIEVE",""],
+    [51994,"أوتوا","29:49:8","V","GIVEN","GIVEN",""],
+    [52148,"لمن","29:62:4","REL","FOR_REL","wills",""],
+    [52219,"يروا","29:67:2","V","SEE_NEG","SEE_NEG",""],
+    [52223,"آمنا","29:67:6","N","SAFE_A","SAFE_A",""],
+    [52290,"وعد","30:6:1","N","PROMISE","confirmation",""],
+    [52709,"يروا","30:37:2","V","SEE_NEG","SEE_NEG",""],
+    [52714,"لمن","30:37:7","REL","FOR_REL","wills",""],
+    [53012,"أوتوا","30:56:3","V","GIVEN","GIVEN",""],
+    [53068,"وعد","30:60:3","N","PROMISE","PROMISE",""],
+    [53070,"حق","30:60:5","N","TRUE","TRUE",""],
+    [53081,"هدى","31:3:1","N","GUIDANCE","GUIDANCE",""],
+    [53095,"هدى","31:5:3","N","GUIDANCE","GUIDANCE",""],
+    [53145,"وعد","31:9:3","N","PROMISE","confirmation",""],
+    [53367,"هدى","31:20:27","N","GUIDANCE","GUIDANCE",""],
+    [53372,"قيل","31:21:2","V","SAID","address",""],
+    [53571,"اتقوا","31:33:3","V","GUARD_I","GUARD_I",""],
+    [53588,"وعد","31:33:20","N","PROMISE","PROMISE",""],
+    [53590,"حق","31:33:22","N","TRUE","TRUE",""],
+    [53780,"حق","32:13:8","V","DUE","DUE",""],
+    [53916,"هدى","32:23:12","N","GUIDANCE","GUIDANCE",""],
+    [53959,"يروا","32:27:2","V","SEE_NEG","SEE_NEG",""],
+    [54369,"لمن","33:21:9","REL","FOR_REL","FOR_REL",""],
+    [55249,"اتقوا","33:70:4","V","GUARD_I","GUARD_I",""],
+    [55391,"أوتوا","34:6:3","V","GIVEN","GIVEN",""],
+    [55438,"يروا","34:9:2","V","SEE_NEG","SEE_NEG",""],
+    [55706,"لمن","34:23:6","REL","FOR_REL","FOR_REL",""],
+    [55735,"هدى","34:24:13","N","GUIDANCE","GUIDANCE",""],
+    [55909,"لمن","34:36:6","REL","FOR_REL","wills",""],
+    [55954,"لمن","34:39:6","REL","FOR_REL","wills",""],
+    [56152,"آمنا","34:52:2","V","BELIEVE","BELIEVE",""],
+    [56265,"وعد","35:5:4","N","PROMISE","PROMISE",""],
+    [56267,"حق","35:5:6","N","TRUE","TRUE",""],
+    [56967,"لمن","36:3:2","P","LZ_MIN","LZ_MIN",""],
+    [56983,"حق","36:7:2","V","DUE","DUE",""],
+    [57162,"قيل","36:26:1","V","SAID","SAID",""],
+    [57211,"يروا","36:31:2","V","SEE_NEG","SEE_NEG",""],
+    [57337,"قيل","36:45:2","V","SAID","address",""],
+    [57339,"اتقوا","36:45:4","V","GUARD_I","GUARD_I",""],
+    [57359,"قيل","36:47:2","V","SAID","address",""],
+    [57423,"وعد","36:52:9","V","PROMISED_A","PROMISED_A",""],
+    [57572,"يروا","36:71:2","V","SEE_NEG","SEE_NEG",""],
+    [57875,"قيل","37:35:4","V","SAID","address",""],
+    [57956,"لمن","37:52:3","P","LZ_MIN","LZ_MIN",""],
+    [58304,"لمن","37:123:3","P","LZ_MIN","LZ_MIN",""],
+    [58346,"لمن","37:133:3","P","LZ_MIN","LZ_MIN",""],
+    [58368,"لمن","37:139:3","P","LZ_MIN","LZ_MIN",""],
+    [59019,"لمن","38:47:3","P","LZ_MIN","LZ_MIN",""],
+    [59511,"اتقوا","39:10:5","V","GUARD_I","GUARD_I",""],
+    [59619,"حق","39:19:2","V","DUE","DUE",""],
+    [59630,"اتقوا","39:20:3","V","GUARD_P","GUARD_P",""],
+    [59642,"وعد","39:20:15","N","PROMISE","confirmation",""],
+    [59720,"هدى","39:23:22","N","GUIDANCE","guidanceOfGod",""],
+    [60134,"لمن","39:52:7","REL","FOR_REL","wills",""],
+    [60206,"لمن","39:56:13","P","LF_MIN","LF_MIN",""],
+    [60256,"اتقوا","39:61:4","V","GUARD_P","GUARD_P",""],
+    [60314,"حق","39:67:4","N","FULL","FULL",""],
+    [60408,"قيل","39:72:1","V","SAID","SAID",""],
+    [60419,"اتقوا","39:73:3","V","GUARD_P","GUARD_P",""],
+    [60680,"لمن","40:16:10","REL","ASK","kingdom",""],
+    [61256,"هدى","40:54:1","N","GUIDANCE","GUIDANCE",""],
+    [61262,"وعد","40:55:3","N","PROMISE","PROMISE",""],
+    [61264,"حق","40:55:5","N","TRUE","TRUE",""],
+    [61512,"قيل","40:73:2","V","SAID","address",""],
+    [61556,"وعد","40:77:3","N","PROMISE","PROMISE",""],
+    [61558,"حق","40:77:5","N","TRUE","TRUE",""],
+    [61671,"آمنا","40:84:5","V","BELIEVE","BELIEVE",""],
+    [61874,"يروا","41:15:14","V","SEE_NEG","SEE_NEG",""],
+    [62238,"آمنا","41:40:17","N","SAFE_H","SAFE_H",""],
+    [62276,"قيل","41:43:7","V","SAID","reported",""],
+    [62301,"هدى","41:44:15","N","GUIDANCE","GUIDANCE",""],
+    [62522,"لمن","42:5:11","REL","FOR_REL","place",""],
+    [62640,"لمن","42:12:7","REL","FOR_REL","wills",""],
+    [63146,"لمن","42:43:6","P","LZ_MIN","LZ_MIN",""],
+    [63268,"لمن","42:49:9","REL","FOR_REL","wills",""],
+    [63272,"لمن","42:49:13","REL","FOR_REL","wills",""],
+    [63669,"لمن","43:33:8","REL","FOR_REL","FOR_REL",""],
+    [64635,"هدى","45:11:2","N","GUIDANCE","GUIDANCE",""],
+    [64942,"قيل","45:32:2","V","SAID","SAID",""],
+    [64944,"وعد","45:32:4","N","PROMISE","PROMISE",""],
+    [64946,"حق","45:32:6","N","TRUE","TRUE",""],
+    [65300,"وعد","46:16:14","N","PROMISE","confirmation",""],
+    [65324,"وعد","46:17:20","N","PROMISE","PROMISE",""],
+    [65326,"حق","46:17:22","N","TRUE","TRUE",""],
+    [65335,"حق","46:18:3","V","DUE","DUE",""],
+    [65599,"يروا","46:33:2","V","SEE_NEG","SEE_NEG",""],
+    [65857,"وعد","47:15:4","V","PROMISED_P","PROMISED_P",""],
+    [65909,"أوتوا","47:16:12","V","GIVEN","GIVEN",""],
+    [65925,"هدى","47:17:4","N","GUIDANCE","GUIDANCE",""],
+    [66407,"لمن","48:14:6","REL","FOR_REL","wills",""],
+    [66757,"وعد","48:29:45","V","PROMISED_A","PROMISED_A",""],
+    [67032,"آمنا","49:14:3","V","BELIEVE","BELIEVE",""],
+    [67412,"لمن","50:37:5","REL","FOR_REL","FOR_REL",""],
+    [67566,"حق","51:19:3","N","RIGHT","RIGHT",""],
+    [67723,"قيل","51:43:4","V","SAID","address",""],
+    [68116,"يروا","52:44:2","V","SEE_COND","SEE_COND",""],
+    [68300,"لمن","53:26:16","REL","FOR_REL","wills",""],
+    [68530,"يروا","54:2:2","V","SEE_COND","SEE_COND",""],
+    [68614,"لمن","54:14:4","REL","FOR_REL","FOR_REL",""],
+    [68909,"تكذبان","55:13:4","V","DENY2","DENY2",""],
+    [68924,"تكذبان","55:16:4","V","DENY2","DENY2",""],
+    [68932,"تكذبان","55:18:4","V","DENY2","DENY2",""],
+    [68943,"تكذبان","55:21:4","V","DENY2","DENY2",""],
+    [68951,"تكذبان","55:23:4","V","DENY2","DENY2",""],
+    [68961,"تكذبان","55:25:4","V","DENY2","DENY2",""],
+    [68975,"تكذبان","55:28:4","V","DENY2","DENY2",""],
+    [68989,"تكذبان","55:30:4","V","DENY2","DENY2",""],
+    [68997,"تكذبان","55:32:4","V","DENY2","DENY2",""],
+    [69018,"تكذبان","55:34:4","V","DENY2","DENY2",""],
+    [69030,"تكذبان","55:36:4","V","DENY2","DENY2",""],
+    [69040,"تكذبان","55:38:4","V","DENY2","DENY2",""],
+    [69052,"تكذبان","55:40:4","V","DENY2","DENY2",""],
+    [69062,"تكذبان","55:42:4","V","DENY2","DENY2",""],
+    [69077,"تكذبان","55:45:4","V","DENY2","DENY2",""],
+    [69086,"تكذبان","55:47:4","V","DENY2","DENY2",""],
+    [69092,"تكذبان","55:49:4","V","DENY2","DENY2",""],
+    [69099,"تكذبان","55:51:4","V","DENY2","DENY2",""],
+    [69108,"تكذبان","55:53:4","V","DENY2","DENY2",""],
+    [69121,"تكذبان","55:55:4","V","DENY2","DENY2",""],
+    [69134,"تكذبان","55:57:4","V","DENY2","DENY2",""],
+    [69141,"تكذبان","55:59:4","V","DENY2","DENY2",""],
+    [69150,"تكذبان","55:61:4","V","DENY2","DENY2",""],
+    [69157,"تكذبان","55:63:4","V","DENY2","DENY2",""],
+    [69162,"تكذبان","55:65:4","V","DENY2","DENY2",""],
+    [69169,"تكذبان","55:67:4","V","DENY2","DENY2",""],
+    [69177,"تكذبان","55:69:4","V","DENY2","DENY2",""],
+    [69184,"تكذبان","55:71:4","V","DENY2","DENY2",""],
+    [69192,"تكذبان","55:73:4","V","DENY2","DENY2",""],
+    [69202,"تكذبان","55:75:4","V","DENY2","DENY2",""],
+    [69212,"تكذبان","55:77:4","V","DENY2","DENY2",""],
+    [69592,"حق","56:95:4","N","TRUE","certainty",""],
+    [69760,"وعد","57:10:31","V","PROMISED_A","PROMISED_A",""],
+    [69811,"قيل","57:13:11","V","SAID","SAID",""],
+    [69879,"أوتوا","57:16:17","V","GIVEN","GIVEN",""],
+    [70119,"حق","57:27:30","N","FULL","FULL",""],
+    [70133,"اتقوا","57:28:4","V","GUARD_I","GUARD_I",""],
+    [70421,"قيل","58:11:5","V","SAID","address",""],
+    [70431,"قيل","58:11:15","V","SAID","SAID",""],
+    [70440,"أوتوا","58:11:24","V","GIVEN","GIVEN",""],
+    [70835,"أوتوا","59:9:17","V","GIVEN","gift",""],
+    [70994,"اتقوا","59:18:4","V","GUARD_I","GUARD_I",""],
+    [71241,"لمن","60:6:7","REL","FOR_REL","FOR_REL",""],
+    [71913,"قيل","63:5:2","V","SAID","address",""],
+    [73009,"يروا","67:19:2","V","SEE_NEG","SEE_NEG",""],
+    [73129,"آمنا","67:29:4","V","BELIEVE","BELIEVE",""],
+    [73805,"حق","70:24:4","N","RIGHT","RIGHT",""],
+    [74280,"آمنا","72:13:5","V","BELIEVE","BELIEVE",""],
+    [74751,"أوتوا","74:31:16","V","GIVEN","GIVEN",""],
+    [74760,"أوتوا","74:31:25","V","GIVEN","GIVEN",""],
+    [74806,"لمن","74:37:1","REL","FOR_REL","FOR_REL",""],
+    [75472,"قيل","77:48:2","V","SAID","address",""],
+    [75747,"لمن","79:26:5","REL","FOR_REL","FOR_REL",""],
+    [75786,"لمن","79:36:3","REL","FOR_REL","FOR_REL",""],
+    [76061,"لمن","81:28:1","REL","FOR_REL","FOR_REL",""],
+    [77339,"أوتوا","98:4:4","V","GIVEN","GIVEN",""],
+    [77406,"لمن","98:8:19","REL","FOR_REL","FOR_REL",""]
+  ]
+}

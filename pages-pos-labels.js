@@ -7,6 +7,9 @@
         // Treat a particle as the host only for the exact combinations below.
         if (tags.length === lemmas.length && tags.length === roots.length) {
             const triple = [lemmas.join("@"), roots.join("@"), tags.join("@")].join("|");
+            if (["ل@مِن|ل@من|lamz@hrfgrr", "ل@مِنْ|ل@من|lamibt@hrfgrr",
+                 "لَ@مَنْ|ل@من|particle@ismshrt"].includes(triple))
+                return {lemma:lemmas[1], root:roots[1], pos:tags[1]};
             if (triple === "أَ@ف@لَا|أ@ف@لا|hrfstf@FA@hrfnaf")
                 return {lemma:lemmas[2], root:roots[2], pos:tags[2]};
             if (["و@لَكِنَّ|و@لكنّ|WAW@hrfinna", "و@لَكِنْ|و@لكن|WAW@hrfwsl",
@@ -93,6 +96,15 @@
         const idha = lemmas.at(-1) === "إِذَا" && roots.at(-1) === "إذا";
         const idhan = lemmas.at(-1) === "إِذًا" && roots.at(-1) === "إذا";
         const gloss = tag =>
+            evidence?.role === "OATH_C" && tag === "particle" ? "اللام الموطئة للقسم" :
+            evidence?.role === "LF_MIN" && tag === "lamibt" ? "اللام الفارقة بعد إِنْ المخففة" :
+            evidence?.role === "GIVEN" && tag === "f3l04pas" ? "أُوتِيَ، ماضٍ مبنيّ للمجهول من آتَى" :
+            evidence?.role === "DENY2" && tag === "f3l02" ? "فعل مضارع مرفوع بثبوت النون، وألف الاثنين فاعل" :
+            evidence?.role === "BELIEVE" && tag === "f3l04" ? "فعل ماضٍ، ونا المتكلمين فاعل" :
+            evidence?.role === "GUARD_I" && tag === "f3l08" ? "فعل أمر من اِتَّقَى" :
+            evidence?.role === "GUARD_P" && tag === "f3l08" ? "فعل ماضٍ من اِتَّقَى" :
+            evidence?.role === "SEE_SUB" && tag === "f3l01" ? "مضارع منصوب بحذف النون من رَأَى" :
+            ["SEE_NEG","SEE_COND"].includes(evidence?.role) && tag === "f3l01" ? "مضارع مجزوم بحذف النون من رَأَى" :
             evidence?.role === "AFL" && tag === "FA" ? "فاء الربط" :
             evidence?.role === "AFL" && tag === "hrfstf" ? "همزة الاستفهام" :
             evidence?.role === "NZI" && tag === "f3l04" ? "فعل أمر للدعاء من أَنْزَلَ" :

@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.12 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.13 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v12.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.12 with the L02.11 parent, l0212.py and l0212-review.json.
-    python l0212.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v13.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.13 with the L02.12 parent, l0213.py and l0213-review.json.
+    python l0213.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -354,6 +354,35 @@ RANKS = {
 }
 
 
+# Accepted transitions for the ten spellings in L02.13.
+BATCH = {
+    "آمنا|batch.BELIEVE": ["BELIEVE","native",["آمَنَ","أمن","f3l04"],[["آمِن","أمن","adj1act"]]],
+    "أوتوا|batch.GIVEN": ["GIVEN","native",["أُؤْتِيَ","أتي","f3l04pas"],[["أُتِيَ","أتي","f3l01pas"]]],
+    "اتقوا|batch.GUARD_I": ["GUARD_I","native",["اِتَّقَى","وقي","f3l08"],[["تَاقَ","توق","f3l01"]]],
+    "اتقوا|batch.GUARD_P": ["GUARD_P","native",["اِتَّقَى","وقي","f3l08"],[["تَاقَ","توق","f3l01"]]],
+    "تكذبان|batch.DENY2": ["DENY2","native",["كَذَّبَ","كذب","f3l02"],[["كَذَبَ","كذب","f3l01"]]],
+    "حق|batch.DUE": ["DUE","native",["حَقَّ","حقق","f3l01"],[["حَاقَ","حوق","f3l01"]]],
+    "حق|batch.FULL": ["FULL","native",["حَقّ","حقق","ismtak"],[["حَاقَ","حوق","f3l01"]]],
+    "حق|batch.RIGHT": ["RIGHT","native",["حَقّ","حقق","ismtak"],[["حَاقَ","حوق","f3l01"]]],
+    "حق|batch.TRUE": ["TRUE","native",["حَقّ","حقق","ismtak"],[["حَاقَ","حوق","f3l01"]]],
+    "قيل|batch.SAID": ["SAID","native",["قِيلَ","قول","f3l01pas"],[["قَالَ","قول","f3l01"]]],
+    "لمن|batch.ASK": ["ASK","native",["ل@مَنْ","ل@من","hrfgrr@ismstfh"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+    "لمن|batch.LF_MIN": ["LF_MIN","supplement",["ل@مِنْ","ل@من","lamibt@hrfgrr"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+    "لمن|batch.LI_REL": ["LI_REL","supplement",["ل@مَنْ","ل@من","lamibt@ismwsl"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+    "لمن|batch.LZ_MIN": ["LZ_MIN","native",["ل@مِن","ل@من","lamz@hrfgrr"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+    "لمن|batch.LZ_REL": ["LZ_REL","supplement",["ل@مَنْ","ل@من","lamz@ismwsl"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+    "لمن|batch.OATH_C": ["OATH_C","supplement",["لَ@مَنْ","ل@من","particle@ismshrt"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+    "هدى|batch.GUIDANCE": ["GUIDANCE","native",["هُدًى","هدي","ismmas1"],[["هَدَى","هدي","f3l01"]]],
+    "هدى|batch.GUIDED": ["GUIDED","native",["هَدَى","هدي","f3l01"],[["هُدًى","هدي","ismmas1"]]],
+    "وعد|batch.PROMISE": ["PROMISE","native",["وَعْد","وعد","ismmas1"],[["وَعَدَ","وعد","f3l01"]]],
+    "وعد|batch.PROMISED_A": ["PROMISED_A","native",["وَعَدَ","وعد","f3l01"],[["وَعْد","وعد","ismmas1"]]],
+    "وعد|batch.PROMISED_P": ["PROMISED_P","native",["وُعِدَ","وعد","f3l01pas"],[["وَعَدَ","وعد","f3l01"]]],
+    "يروا|batch.SEE_COND": ["SEE_COND","native",["رَأَى","رأي","f3l01"],[["رَأَى","رأي","f3l04"]]],
+    "يروا|batch.SEE_NEG": ["SEE_NEG","native",["رَأَى","رأي","f3l01"],[["رَأَى","رأي","f3l04"]]],
+    "يروا|batch.SEE_SUB": ["SEE_SUB","native",["رَأَى","رأي","f3l01"],[["رَأَى","رأي","f3l04"]]],
+}
+
+
 def apply_work(data, changes, groups):
     st = data["analysis_table"]
     selected = data["selected"]
@@ -363,7 +392,11 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.12":
+        if rule.get("layer") == "L02.13":
+            item = BATCH.get(rule["surface"] + "|" + rule["form"])
+            require(item and rule["origin"] == item[1] and new == tuple(item[2])
+                    and rule["before"] in item[3], "Wrong L02.13 reading or prefix")
+        elif rule.get("layer") == "L02.12":
             item = RANKS.get(rule["surface"] + "|" + rule["form"])
             require(item and rule["origin"] == item[1] and new == tuple(item[2])
                     and rule["before"] in item[3], "Wrong L02.12 reading or prefix")
@@ -490,6 +523,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.10": ("l02-v10.json","2aecf311601fc3e32a62911b49d2e7f4a0d526927776f22bf01dbcb9a266c28b"),
         "4.0-phase1+L02.11": ("l02-v11.json","5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153"),
         "4.0-phase1+L02.12": ("l02-v12.json","6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41"),
+        "4.0-phase1+L02.13": ("l02-v13.json","cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -645,6 +679,15 @@ def apply(delta, base, dest):
                           "The comparison uses Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
                           "(https://corpus.quran.com/).\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.12.md\n")
+            if "batch_totals" in patch:
+                stats = patch["batch_totals"]
+                notes += (f"\nL02.13 revises {stats['changed']:,} readings across ten spellings. "
+                          f"This includes {stats['mushaf']} Muṣḥaf readings and {stats['verse_matches']} exact "
+                          "full-verse matches in other works. See batch_review for the decisions, batch_labels "
+                          "for the Arabic functions, batch_reasons for the grounds and batch_verses for matches. "
+                          "The comparison uses Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
+                          "(https://corpus.quran.com/).\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.13.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

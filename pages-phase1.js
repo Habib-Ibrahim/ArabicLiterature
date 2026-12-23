@@ -2,9 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.12";
-    const patchSHA = "6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41";
-    const priorSHA = "5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153";
+    const version = "4.0-phase1+L02.13";
+    const patchSHA = "cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728";
+    const priorSHA = "6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41";
     // Frozen forms for this edition. The full patch is also verified by digest.
     const tajri = {
         "تجرى|imperfect": ["جَرَى","جري","f3l01"],
@@ -208,21 +208,47 @@
         "واتقوا|ranks.WTP": ["WTP","native",["و@اِتَّقَى","و@وقي","WAW@f3l08"],[["و@تَاقَ","و@توق","WAW@f3l01"]]],
         "يحب|ranks.LOVE": ["LOVE","native",["أَحَبَّ","حبب","f3l04"],[["حَبَا","حبو","f3l01"]]],
     };
-    function rankEvidence(delta, workId, n, surface, roleExpected) {
-        const ids = workId === mushaf ? [n] : delta.ranks_verses[workId]?.[n];
-        if (!ids?.length) throw Error("Missing L02.12 evidence");
-        const rows = ids.map(id => delta.ranks_review[id]);
+    const batchRules = {
+        "آمنا|batch.BELIEVE": ["BELIEVE","native",["آمَنَ","أمن","f3l04"],[["آمِن","أمن","adj1act"]]],
+        "أوتوا|batch.GIVEN": ["GIVEN","native",["أُؤْتِيَ","أتي","f3l04pas"],[["أُتِيَ","أتي","f3l01pas"]]],
+        "اتقوا|batch.GUARD_I": ["GUARD_I","native",["اِتَّقَى","وقي","f3l08"],[["تَاقَ","توق","f3l01"]]],
+        "اتقوا|batch.GUARD_P": ["GUARD_P","native",["اِتَّقَى","وقي","f3l08"],[["تَاقَ","توق","f3l01"]]],
+        "تكذبان|batch.DENY2": ["DENY2","native",["كَذَّبَ","كذب","f3l02"],[["كَذَبَ","كذب","f3l01"]]],
+        "حق|batch.DUE": ["DUE","native",["حَقَّ","حقق","f3l01"],[["حَاقَ","حوق","f3l01"]]],
+        "حق|batch.FULL": ["FULL","native",["حَقّ","حقق","ismtak"],[["حَاقَ","حوق","f3l01"]]],
+        "حق|batch.RIGHT": ["RIGHT","native",["حَقّ","حقق","ismtak"],[["حَاقَ","حوق","f3l01"]]],
+        "حق|batch.TRUE": ["TRUE","native",["حَقّ","حقق","ismtak"],[["حَاقَ","حوق","f3l01"]]],
+        "قيل|batch.SAID": ["SAID","native",["قِيلَ","قول","f3l01pas"],[["قَالَ","قول","f3l01"]]],
+        "لمن|batch.ASK": ["ASK","native",["ل@مَنْ","ل@من","hrfgrr@ismstfh"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+        "لمن|batch.LF_MIN": ["LF_MIN","supplement",["ل@مِنْ","ل@من","lamibt@hrfgrr"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+        "لمن|batch.LI_REL": ["LI_REL","supplement",["ل@مَنْ","ل@من","lamibt@ismwsl"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+        "لمن|batch.LZ_MIN": ["LZ_MIN","native",["ل@مِن","ل@من","lamz@hrfgrr"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+        "لمن|batch.LZ_REL": ["LZ_REL","supplement",["ل@مَنْ","ل@من","lamz@ismwsl"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+        "لمن|batch.OATH_C": ["OATH_C","supplement",["لَ@مَنْ","ل@من","particle@ismshrt"],[["ل@مَن","ل@من","hrfgrr@ismwsl"]]],
+        "هدى|batch.GUIDANCE": ["GUIDANCE","native",["هُدًى","هدي","ismmas1"],[["هَدَى","هدي","f3l01"]]],
+        "هدى|batch.GUIDED": ["GUIDED","native",["هَدَى","هدي","f3l01"],[["هُدًى","هدي","ismmas1"]]],
+        "وعد|batch.PROMISE": ["PROMISE","native",["وَعْد","وعد","ismmas1"],[["وَعَدَ","وعد","f3l01"]]],
+        "وعد|batch.PROMISED_A": ["PROMISED_A","native",["وَعَدَ","وعد","f3l01"],[["وَعْد","وعد","ismmas1"]]],
+        "وعد|batch.PROMISED_P": ["PROMISED_P","native",["وُعِدَ","وعد","f3l01pas"],[["وَعَدَ","وعد","f3l01"]]],
+        "يروا|batch.SEE_COND": ["SEE_COND","native",["رَأَى","رأي","f3l01"],[["رَأَى","رأي","f3l04"]]],
+        "يروا|batch.SEE_NEG": ["SEE_NEG","native",["رَأَى","رأي","f3l01"],[["رَأَى","رأي","f3l04"]]],
+        "يروا|batch.SEE_SUB": ["SEE_SUB","native",["رَأَى","رأي","f3l01"],[["رَأَى","رأي","f3l04"]]],
+    };
+    function reviewedEvidence(delta, group, layer, workId, n, surface, roleExpected) {
+        const ids = workId === mushaf ? [n] : delta[group + "_verses"][workId]?.[n];
+        if (!ids?.length) throw Error("Missing " + layer + " evidence");
+        const rows = ids.map(id => delta[group + "_review"][id]);
         for (const row of rows) {
             if (!row || row[0] !== surface || (roleExpected && row[3] !== roleExpected) ||
-                !delta.ranks_labels[row[3]] || (row[5] && !delta.ranks_labels[row[5]]) ||
-                !/^\d+:\d+:\d+$/.test(row[1]) || !delta.ranks_reasons[row[4]] ||
+                !delta[group + "_labels"][row[3]] || (row[5] && !delta[group + "_labels"][row[5]]) ||
+                !/^\d+:\d+:\d+$/.test(row[1]) || !delta[group + "_reasons"][row[4]] ||
                 JSON.stringify(row.slice(2)) !== JSON.stringify(rows[0].slice(2)))
-                throw Error("Inconsistent L02.12 evidence");
+                throw Error("Inconsistent " + layer + " evidence");
         }
         const [, , comparison, role, reason, alternative] = rows[0];
         return {references:rows.map(row => row[1]), comparison, role, reason, alternative,
-                label:delta.ranks_labels[role], alternativeLabel:delta.ranks_labels[alternative],
-                explanation:delta.ranks_reasons[reason], matched:workId !== mushaf};
+                label:delta[group + "_labels"][role], alternativeLabel:delta[group + "_labels"][alternative],
+                explanation:delta[group + "_reasons"][reason], matched:workId !== mushaf};
     }
     let manifestPromise, patchPromise;
     const checked = async response => {
@@ -231,12 +257,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-12").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-13").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v12.json" ||
+                    m.selection_patch.file !== "l02-v13.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -290,7 +316,12 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.12") {
+                if (rule.layer === "L02.13") {
+                    const item = batchRules[rule.surface+"|"+rule.form];
+                    if (!item || rule.origin !== item[1] || JSON.stringify(rule.after) !== JSON.stringify(item[2]) ||
+                        !item[3].some(before => JSON.stringify(rule.before) === JSON.stringify(before)))
+                        throw Error("Invalid L02.13 selection");
+                } else if (rule.layer === "L02.12") {
                     const item = rankRules[rule.surface+"|"+rule.form];
                     if (!item || rule.origin !== item[1] || JSON.stringify(rule.after) !== JSON.stringify(item[2]) ||
                         !item[3].some(before => JSON.stringify(rule.before) === JSON.stringify(before)))
@@ -399,8 +430,10 @@
                     if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || edits.has(n) ||
                         JSON.stringify(rule.before) !== JSON.stringify(before))
                         throw Error("L02 prior reading mismatch");
-                    const evidence = rule.layer === "L02.12"
-                        ? rankEvidence(delta,work.id,n,rule.surface,rankRules[rule.surface+"|"+rule.form][0]) :
+                    const evidence = rule.layer === "L02.13"
+                        ? reviewedEvidence(delta,"batch","L02.13",work.id,n,rule.surface,batchRules[rule.surface+"|"+rule.form][0]) :
+                        rule.layer === "L02.12"
+                        ? reviewedEvidence(delta,"ranks","L02.12",work.id,n,rule.surface,rankRules[rule.surface+"|"+rule.form][0]) :
                         rule.layer === "L02.11"
                         ? tenEvidence(delta,work.id,n,rule.surface,tenRules[rule.surface+"|"+rule.form][0]) :
                         rule.layer === "L02.10"
@@ -477,24 +510,27 @@
                 const selected = data.analysis_table[data.selected[n-1]];
                 if (!expected?.some(t => JSON.stringify(t) === JSON.stringify(selected)))
                     throw Error("Unexpected retained L02.11 reading");
-                contexts.set(n,{id:"L02.11",surface,evidence,sha256:priorSHA});
+                contexts.set(n,{id:"L02.11",surface,evidence,sha256:"5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153"});
             }
-            const ranked = source ? delta.ranks_review : delta.ranks_verses[work.id];
-            for (const [k, match] of Object.entries(ranked || {})) {
-                const n = Number(k);
-                if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || held.has(n) || contexts.has(n))
-                    throw Error("Invalid L02.12 position");
-                if (edits.has(n)) {
-                    if (edits.get(n).layer !== "L02.12") throw Error("Overlapping L02.12 position");
-                    continue;
+            for (const [group, layer, sha256] of [["ranks","L02.12",priorSHA],["batch","L02.13",patchSHA]]) {
+                const review = delta[group + "_review"];
+                const positions = source ? review : delta[group + "_verses"][work.id];
+                for (const [k, match] of Object.entries(positions || {})) {
+                    const n = Number(k);
+                    if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || held.has(n) || contexts.has(n))
+                        throw Error("Invalid " + layer + " position");
+                    if (edits.has(n)) {
+                        if (edits.get(n).layer !== layer) throw Error("Overlapping " + layer + " position");
+                        continue;
+                    }
+                    const surface = (source ? match : review[match[0]])[0];
+                    const evidence = reviewedEvidence(delta,group,layer,work.id,n,surface);
+                    const expected = delta[group + "_retained"][surface+"|"+evidence.role];
+                    const selected = data.analysis_table[data.selected[n-1]];
+                    if (!expected?.some(t => JSON.stringify(t) === JSON.stringify(selected)))
+                        throw Error("Unexpected retained " + layer + " reading");
+                    contexts.set(n,{id:layer,surface,evidence,sha256});
                 }
-                const surface = (source ? match : delta.ranks_review[match[0]])[0];
-                const evidence = rankEvidence(delta,work.id,n,surface);
-                const expected = delta.ranks_retained[surface+"|"+evidence.role];
-                const selected = data.analysis_table[data.selected[n-1]];
-                if (!expected?.some(t => JSON.stringify(t) === JSON.stringify(selected)))
-                    throw Error("Unexpected retained L02.12 reading");
-                contexts.set(n,{id:"L02.12",surface,evidence,sha256:patchSHA});
             }
             return {data, edits, held, contexts};
         })().catch(error => { cache.delete(work.id); throw error; });
@@ -518,8 +554,9 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.12" ? patchSHA :
-                               change.layer === "L02.11" ? priorSHA :
+                           sha256:change.layer === "L02.13" ? patchSHA :
+                               change.layer === "L02.12" ? priorSHA :
+                               change.layer === "L02.11" ? "5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153" :
                                change.layer === "L02.10" ? "2aecf311601fc3e32a62911b49d2e7f4a0d526927776f22bf01dbcb9a266c28b" :
                                change.layer === "L02.9" ? "1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622" :
                                change.layer === "L02.8" ? "237a9dea200a550a43fcfb54f3d32f62cf9a15a77d984dacb1cbb38daca62c4c" :
