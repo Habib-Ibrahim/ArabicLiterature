@@ -106,11 +106,30 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const box = section("AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
+            const revised = data.phase1.version === "4.0-phase1+L02.1";
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.1" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
             if (data.phase1.state === "selected") box.append(note);
+            const edit = data.phase1.patch;
+            if (edit) {
+                note.textContent = edit.form === "dhu.gen"
+                    ? "L02.1 reads the preposition لِـ with ذي in a genitive construction. This reading is supplied separately."
+                    : edit.origin === "native"
+                    ? "L02.1 selected this relative pronoun from the original AAW2 candidates."
+                    : "L02.1 supplied this relative pronoun outside the native candidate list.";
+                const prior = document.createElement("details");
+                const summary = document.createElement("summary");
+                summary.textContent = "Original v4 selection";
+                prior.append(summary);
+                const row = document.createElement("p");
+                if (edit.original && window.aawPublicPos) window.aawPublicPos.appendReading(row, edit.original);
+                else row.textContent = edit.original ? Object.values(edit.original).filter(Boolean).join(" · ")
+                    : "No contextual reading was selected.";
+                prior.append(row);
+                box.append(prior);
+            }
         }
         if (data.legacyUnavailable) {
             section("Earlier analysis", [], "Earlier analysis could not be loaded.");

@@ -79,9 +79,17 @@
             const paired = {form: reading(form), contextual: reading(contextual), sha: entry.candidate_sha256};
             if (paired.form === undefined || paired.contextual === undefined) throw Error("Native paired reading is incomplete");
             if (isPhase1) {
-                const expected = phase1.reading ? ["lemma","root","pos"].map(k=>phase1.reading[k] ?? null) : null;
+                const triple = item => item ? ["lemma","root","pos"].map(k => item[k] ?? null) : null;
+                const expected = triple(phase1.patch ? phase1.patch.original : phase1.reading);
                 if (JSON.stringify(expected) !== JSON.stringify(paired.contextual))
                     throw Error("V4 candidate contextual selection differs from the published result");
+                if (phase1.patch) {
+                    const active = JSON.stringify(triple(phase1.reading));
+                    const inPool = candidates.some(c => JSON.stringify(c) === active);
+                    if (phase1.patch.id !== "L02.1" ||
+                        phase1.patch.origin !== (inPool ? "native" : "supplement"))
+                        throw Error("L02 selection provenance mismatch");
+                }
             }
             return {state: options.length ? "available" : "empty", candidates, paired, isPhase1,
                     version: entry.version || null, provenance: entry.provenance, sha: entry.candidate_sha256};
@@ -160,13 +168,19 @@
                 status.textContent = {
                     unpublished: "Candidate lists are not published for this work.",
                     unavailable: "The original candidate pool was not retained for this token.",
-                    empty: "AAW2 returned no candidates for this token.",
+                    empty: token.publicAnalysis.phase1?.patch?.origin === "supplement"
+                        ? "The native pool is empty. L02.1 supplies the reading shown above."
+                        : "AAW2 returned no candidates for this token.",
                 }[data.state];
                 return;
             }
             status.textContent = data.isPhase1
                 ? data.candidates.length + " native AAW2 v4 candidate(s) returned for this token. Choose the correct reading for editorial review. The current automatic selection is marked."
                 : data.provenance + ". Choose a reading to open a correction draft.";
+            if (data.isPhase1 && token.publicAnalysis.phase1.patch?.origin === "supplement") {
+                status.textContent = data.candidates.length +
+                    " native alternatives. L02.1 supplies the current reading separately.";
+            }
             const baseline = data.isPhase1 ? token.publicAnalysis.phase1.reading :
                 (token.publicAnalysis.form || token.publicAnalysis.preference);
             for (const reading of data.candidates) {

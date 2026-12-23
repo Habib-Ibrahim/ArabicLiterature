@@ -2,17 +2,21 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    let manifestPromise;
+    const version = "4.0-phase1+L02.1";
+    const patchSHA = "636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc";
+    let manifestPromise, patchPromise;
     const checked = async response => {
         if (!response.ok) throw Error("AAW2 v4 release file unavailable");
         return response;
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-1").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
+                    m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
+                    m.selection_patch.file !== "l02-v1.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -20,7 +24,26 @@
         }
         return manifestPromise;
     }
-    function overlay(work, entry) {
+    const lexical = t => t === null ? null : {lemma:t[0],root:t[1],pos:t[2]};
+    function patch(m) {
+        if (!patchPromise) patchPromise = (async () => {
+            const response = await checked(await fetch(base + m.selection_patch.file));
+            const bytes = await response.arrayBuffer();
+            const sum = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+                b => b.toString(16).padStart(2,"0")).join("");
+            if (sum !== patchSHA) throw Error("AAW2 L02 checksum mismatch");
+            const d = JSON.parse(new TextDecoder().decode(bytes));
+            if (d.schema !== "arabicliterature-selected-delta-v1" || d.version !== version ||
+                d.base_archive_sha256 !== m.archive_sha256 || d.base_version !== m.version ||
+                d.engine_revision !== m.engine_revision || d.token_count !== m.token_count ||
+                d.totals.changed !== m.selection_patch.changed_tokens ||
+                Object.keys(d.works).length !== m.selection_patch.changed_works)
+                throw Error("AAW2 L02 release mismatch");
+            return d;
+        })().catch(error => { patchPromise = undefined; throw error; });
+        return patchPromise;
+    }
+    function overlay(work, entry, m) {
         if (cache.has(work.id)) return cache.get(work.id);
         if (cache.size >= 2) cache.delete(cache.keys().next().value);
         const pending = (async () => {
@@ -42,7 +65,24 @@
                 !Array.isArray(data.selected) || data.selected.length !== work.token_count ||
                 !Array.isArray(data.analysis_table) || JSON.stringify(data.fields) !== '["lemma","root","pos"]')
                 throw Error("AAW2 v4 annotation format or alignment mismatch");
-            return data;
+            const delta = await patch(m);
+            const edits = new Map();
+            for (const [index, ordinals] of delta.works[work.id] || []) {
+                const rule = delta.changes[index];
+                if (!rule || (rule.form === "dhu.gen"
+                    ? rule.surface !== "لذي" || rule.after[2] !== "hrfgrr@ismorm" || rule.before[2] !== "ismwsl"
+                    : rule.after[2].split("@").at(-1) !== "ismwsl"))
+                    throw Error("Invalid L02 reading");
+                for (const n of ordinals) {
+                    const code = data.selected[n-1];
+                    const before = code === -1 ? null : data.analysis_table[code];
+                    if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || edits.has(n) ||
+                        JSON.stringify(rule.before) !== JSON.stringify(before))
+                        throw Error("L02 prior reading mismatch");
+                    edits.set(n, rule);
+                }
+            }
+            return {data, edits};
         })().catch(error => { cache.delete(work.id); throw error; });
         cache.set(work.id,pending);
         return pending;
@@ -56,9 +96,17 @@
         if (!token.id.startsWith(prefix) || !Number.isSafeInteger(ordinal) ||
             ordinal < 1 || ordinal > entry.token_count)
             throw Error("Invalid AAW2 v4 token ID");
-        const data = await overlay(work,entry);
+        const {data, edits} = await overlay(work,entry,m);
+        const change = edits.get(ordinal);
+        if (change) {
+            if (token.surface !== undefined && change.surface !== token.surface)
+                throw Error("L02 token surface mismatch");
+            const {before,after,origin,form,basis} = change;
+            return {state:"selected",version,reading:lexical(after),
+                    patch:{id:"L02.1",origin,form,basis,sha256:patchSHA,original:lexical(before)}};
+        }
         const code = data.selected[ordinal-1];
-        if (code === -1) return {state:"unresolved",version:m.version};
+        if (code === -1) return {state:"unresolved",version};
         if (!Number.isSafeInteger(code) || code < 0 || code >= data.analysis_table.length)
             throw Error("Invalid AAW2 v4 reading code");
         const triple = data.analysis_table[code];
@@ -66,7 +114,7 @@
             triple.some(x => x !== null && typeof x !== "string"))
             throw Error("Invalid AAW2 v4 reading");
         const [lemma,root,pos] = triple;
-        return {state:"selected",version:m.version,reading:{lemma,root,pos}};
+        return {state:"selected",version,reading:{lemma,root,pos}};
     }
     window.aawPhase1 = {read};
 })();

@@ -106,6 +106,7 @@
                 source.analysis_version = review.phase1.version || "4.0-phase1";
                 source.phase1_context_state = review.phase1.state;
                 source.phase1_reading = review.phase1.reading || null;
+                if (review.phase1.patch) source.phase1_patch = review.phase1.patch;
             }
         }
         if (token?.publicNativePair) {

@@ -1,0 +1,316 @@
+"""L02.1 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+
+Apply the versioned set of positional changes to the frozen selected ZIP:
+    python l02.py apply l02-v1.json ArabicLiterature-v4-phase1.zip revised.zip
+Reproduce it from the site files and the reviewed spelling exceptions:
+    python l02.py build SITE_ROOT l02-context.json rebuilt.json
+The native selection, its candidate list, and the surface remain recoverable.
+"""
+import argparse
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import zipfile
+
+BASE = "4.0-phase1"
+VERSION = BASE + "+L02.1"
+BASE_ZIP = "be434a22e439d774c48821b25bd1a1b16a66e68c0ca75a7f9dcf720b6c5622dc"
+REVISION = "b886dfb128fa6e6e40425197127b7bd9cd408904"
+SCHEMA = "arabicliterature-selected-delta-v1"
+# Keys distinguish morphology even where different analyses share the same rasm.
+LEXEMES = {
+    "ms": "الَّذِي", "fs": "الَّتِي",
+    "md.nom": "اللَّذَانِ", "md.obl": "اللَّذَيْنِ",
+    "fd.nom": "اللَّتَانِ", "fd.obl": "اللَّتَيْنِ",
+    "mp": "الَّذِينَ", "fp.t": "اللَّاتِي", "fp.i": "اللَّائِي",
+    "fp.w": "اللَّوَاتِي", "fp.short": "اللَّاءِ",
+    "md.one": "الَّذَيْنِ", "fd.one": "الَّتَيْنِ",
+    "mp.nom": "اللَّذُونَ", "mp.one.nom": "الَّذُونَ",
+}
+PREFIX = {"و": "WAW", "ف": "FA", "ب": "hrfgrr", "ك": "hrfgrr", "ل": "hrfgrr"}
+# The positive rule never infers this from bare لذي. Only the pinned noun
+# constructions may remove an existing false relative. Use v4's ذو convention.
+GENITIVE = ("ل@ذُو", "ل@ذوي", "hrfgrr@ismorm")
+# Match whole tokens. Do not normalize consonants, split arbitrary clitics,
+# discard written marks, or send e.g. التين, اللات, لذي or ما through this map.
+FORMS = {
+    "الذي": "ms", "الذى": "ms", "التي": "fs", "التى": "fs",
+    "اللذان": "md.nom", "اللذين": "md.obl", "اللتان": "fd.nom", "اللتين": "fd.obl",
+    "الذين": "mp", "اللاتي": "fp.t", "اللاتى": "fp.t", "اللائي": "fp.i",
+    "اللائى": "fp.i", "اللواتي": "fp.w", "اللواتى": "fp.w",
+}
+LAM = {"للذي": "ms", "للذى": "ms", "للتي": "fs", "للتى": "fs",
+       "للذين": "mp", "للواتي": "fp.w", "للواتى": "fp.w"}
+SURFACES = {}
+for lead in ("", "و", "ف", "فو", "وو"):
+    for written, feature in FORMS.items():
+        SURFACES[lead + written] = (lead, feature)
+        if lead in ("", "و", "ف") and not feature.endswith(".nom"):
+            for prep in ("ب", "ك"):
+                SURFACES[lead + prep + written] = (lead + prep, feature)
+    if lead in ("", "و", "ف"):
+        for written, feature in LAM.items():
+            SURFACES[lead + written] = (lead + "ل", feature)
+
+
+def triple(parts):
+    prefix, feature = parts
+    if (prefix, feature) == ("ل", "dhu.gen"):
+        return GENITIVE
+    return tuple("@".join([*(PREFIX[c] if i == 2 else c for c in prefix), tail])
+                 for i, tail in enumerate((LEXEMES[feature], "الذي", "ismwsl")))
+
+
+def relative_candidate_index(surface, candidates, written_marks=False):
+    """Select a unique matching complete triple, or abstain. No new candidates.
+
+    For future data without reviewed context, abstain on contracted للذين.
+    Use the frozen exceptions only with the exact source and ordinal below.
+    """
+    if written_marks or surface not in SURFACES or surface in ("للذين", "وللذين", "فللذين"):
+        return None
+    target = triple(SURFACES[surface])
+    matches = [i for i, c in enumerate(candidates) if
+               (tuple(c) if isinstance(c, (tuple, list)) else (c.lemma, c.root, c.pos)) == target]
+    return matches[0] if len(matches) == 1 else None
+
+
+def require(test, message):
+    if not test:
+        raise ValueError(message)
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode() + b"\n"
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def reading(table, i):
+    require(type(i) is int and -1 <= i < len(table), "Bad reading code")
+    return None if i == -1 else tuple(table[i])
+
+
+def check_base(wid, obj, entry):
+    require(obj["schema"] == "aaw2-selected-context-v1" and obj["work_id"] == wid
+            and obj["fields"] == ["lemma", "root", "pos"]
+            and obj["source_sha256"] == entry["source_sha256"]
+            and obj["token_count"] == entry["token_count"] == len(obj["selected"]), wid)
+
+
+def read_gz(path, sha):
+    raw = path.read_bytes()
+    require(digest(raw) == sha, f"Checksum mismatch for {path.name}")
+    return json.loads(gzip.decompress(raw))
+
+
+def scan(job):
+    site, work, entry, paired, overrides = job
+    wid = work["id"]
+    name = wid + ".json.gz"
+    require(entry["file"] == name and paired["url"] == "./analysis-candidates-v4/" + name, wid)
+    selected = read_gz(site / "analysis-v4-phase1" / name, entry["sha256"])
+    check_base(wid, selected, work)
+    native = read_gz(site / "analysis-candidates-v4" / name, paired["candidate_sha256"])
+    for key in ("source_sha256", "token_count"):
+        require(entry[key] == paired[key] == work[key] == native["work"][key], wid)
+    require(native["work"]["id"] == wid and len(native["tokens"]) == work["token_count"], wid)
+    st = selected["analysis_table"]
+    nt = native["analysis_table"]
+    pools = native["candidate_pools"]
+    groups = defaultdict(list)
+    checked = n = 0
+    for start in range(0, work["passage_count"], 32):
+        chunk = site / "data" / wid / (str(start) + ".json.gz")
+        for passage in json.loads(gzip.decompress(chunk.read_bytes())):
+            for ordinal, surface in passage["tokens"]:
+                p, form, old = native["tokens"][n]
+                si = selected["selected"][n]
+                n += 1
+                require(n == ordinal and (st[si] if si >= 0 else None) ==
+                        (nt[old] if old >= 0 else None), wid)
+                override = overrides.pop(str(n), None)
+                if override is not None:
+                    written, prefix, feature, reason = override
+                    require(written == surface, f"Context mismatch {wid} {n}")
+                    if reason == "hold for review":
+                        require(not feature and not prefix, "Hold cannot supply a reading")
+                        continue
+                    parts = (prefix, feature)
+                else:
+                    parts = SURFACES.get(surface)
+                    reason = "paradigm"
+                if not parts:
+                    continue
+                checked += 1
+                expected = triple(parts)
+                before = reading(st, si)
+                if expected == GENITIVE:
+                    require(override and surface == "لذي" and before == triple(("", "ms")),
+                            "Unanchored false-positive correction")
+                require(0 <= p < len(pools) and (old in pools[p] or old == -1 and not pools[p]), wid)
+                if expected == before:
+                    continue
+                pool = [reading(nt, j) for j in pools[p]]
+                origin = "native" if expected in pool else "supplement"
+                groups[(surface, before, expected, parts[1], origin, reason)].append(n)
+    require(not overrides and n == work["token_count"], wid)
+    return wid, checked, groups
+
+
+def assemble(scans, context_sha):
+    types, codes, works = [], {}, {}
+    total = Counter(checked=0, changed=0, native=0, supplement=0, filled=0,
+                    context=0, changed_works=0)
+    for wid, checked, groups in scans:
+        total["checked"] += checked
+        if not groups:
+            continue
+        total["changed_works"] += 1
+        rows = []
+        for key, ordinals in groups.items():
+            if key not in codes:
+                codes[key] = len(types)
+                types.append(dict(zip(("surface","before","after","form","origin","basis"), key)))
+            rows.append([codes[key], ordinals])
+            total["changed"] += len(ordinals)
+            total[key[4]] += len(ordinals)
+            if key[1] is None:
+                total["filled"] += len(ordinals)
+            if key[5] != "paradigm":
+                total["context"] += len(ordinals)
+        works[wid] = rows
+    return dict(schema=SCHEMA, version=VERSION, base_version=BASE, base_archive_sha256=BASE_ZIP,
+                engine_revision=REVISION, context_sha256=context_sha, work_count=333,
+                token_count=28346234, totals=dict(total), changes=types, works=works)
+
+
+def build(site, context, dest):
+    raw = context.read_bytes()
+    exc = json.loads(raw)
+    catalogue = json.loads((site / "catalogue.json").read_bytes())
+    published = json.loads((site / "analysis-v4-phase1/manifest.json").read_bytes())
+    paired = json.loads((site / "candidates-v4-manifest.json").read_bytes())
+    require(catalogue["chunk_size"] == 32 and
+            published["archive_sha256"] == paired["selected_release_sha256"] == BASE_ZIP
+            and paired["engine_revision"] == published["engine_revision"] == REVISION
+            and published["version"] == paired["version"] == BASE, "Wrong release")
+    entries = published["works"]
+    require(len(entries) == 333 and entries.keys() == paired["works"].keys()
+            and exc.keys() <= entries.keys(), "Work set mismatch")
+    cat = {w["id"]: w for w in catalogue["works"]}
+    jobs = [(site, cat[k], e, paired["works"][k], exc.get(k, {})) for k, e in entries.items()]
+    with ProcessPoolExecutor(max_workers=4) as executor:
+        patch = assemble(executor.map(scan, jobs), digest(raw))
+    with dest.open("xb") as out:
+        out.write(encode(patch))
+    print(VERSION, patch["totals"], digest(encode(patch)))
+
+
+def apply_work(data, changes, groups):
+    st = data["analysis_table"]
+    selected = data["selected"]
+    positions = set()
+    indices = {tuple(t): i for i, t in enumerate(st)}
+    for index, ordinals in groups:
+        require(type(index) is int and 0 <= index < len(changes), "Invalid change")
+        rule = changes[index]
+        new = tuple(rule["after"])
+        if rule["form"] == "dhu.gen":
+            require(new == GENITIVE and rule["surface"] == "لذي" and
+                    rule["before"] == list(triple(("", "ms"))), "Not a genitive exclusion")
+        else:
+            require(len(new) == 3 and new[2].split("@")[-1] == "ismwsl"
+                    and new[1].split("@")[-1] == "الذي", "Not an L02 selection")
+        ni = indices.setdefault(new, len(st))
+        if ni == len(st):
+            st.append(list(new))
+        for n in ordinals:
+            require(type(n) is int and 1 <= n <= len(selected) and n not in positions, "Invalid ordinal")
+            positions.add(n)
+            old = reading(st, selected[n - 1])
+            before = rule["before"]
+            require(old == (tuple(before) if before is not None else None) and old != new,
+                    f"Unexpected prior selection at {n}")
+            selected[n - 1] = ni
+    # Retain exactly the selected triples, as in the original archive.
+    active = set(selected)
+    remap = {i: j for j, i in enumerate(sorted(active - {-1}))}
+    data["analysis_table"] = [st[i] for i in remap]
+    remap[-1] = -1
+    data["selected"] = [remap[j] for j in selected]
+    return len(positions)
+
+
+def apply(delta, base, dest):
+    raw = delta.read_bytes()
+    patch = json.loads(raw)
+    require(patch["schema"] == SCHEMA and patch["version"] == VERSION and
+            patch["base_archive_sha256"] == BASE_ZIP == digest(base.read_bytes()), "Wrong base release")
+    require(not dest.exists(), "Use a new output file")
+    count = changed = 0
+    with zipfile.ZipFile(base) as src, tempfile.TemporaryFile(dir=dest.parent) as tmp:
+        m = json.loads(src.read("manifest.json"))
+        require(m["version"] == BASE and m["engine_revision"] == REVISION and
+                len(m["works"]) == 333 and patch["works"].keys() <= {w["id"] for w in m["works"]},
+                "Wrong work set")
+        with zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_STORED) as out:
+            for w in m["works"]:
+                wid = w["id"]
+                blob = src.read(w["annotation_file"])
+                require(digest(blob) == w["annotation_sha256"], wid)
+                if wid in patch["works"]:
+                    data = json.loads(gzip.decompress(blob))
+                    check_base(wid, data, w)
+                    changed += apply_work(data, patch["changes"], patch["works"][wid])
+                    blob = gzip.compress(encode(data), compresslevel=6, mtime=0)
+                    w["annotation_sha256"] = digest(blob)
+                    w["unresolved_tokens"] = data["selected"].count(-1)
+                    w["annotated_tokens"] = w["token_count"] - w["unresolved_tokens"]
+                count += w["annotated_tokens"]
+                out.writestr(zipfile.ZipInfo(w["annotation_file"]), blob)
+            require(count == m["annotated_tokens"] + patch["totals"]["filled"]
+                    and changed == patch["totals"]["changed"], "Delta totals differ")
+            m.update(version=VERSION, annotated_tokens=count, unresolved_tokens=m["token_count"] - count,
+                     coverage_pct=count * 100 / m["token_count"], base_archive_sha256=BASE_ZIP,
+                     patch_file="l02-v1.json", patch_sha256=digest(raw), patch_counts=patch["totals"])
+            out.writestr(zipfile.ZipInfo("manifest.json"), encode(m))
+            out.writestr(zipfile.ZipInfo("l02-v1.json"), raw)
+            for name in ("README.md", "RELEASE-NOTES.md"):
+                out.writestr(zipfile.ZipInfo("BASE-" + name), src.read(name))
+            notes = (f"# ArabicLiterature · AAW2 {VERSION}\n\n"
+                     f"This corrected Phase I selection covers {count:,} of {m['token_count']:,} positions. "
+                     f"L02.1 changed {changed:,} readings, including {patch['totals']['filled']:,} previously unresolved positions. "
+                     "The engine revision identifies the unmodified base. This is a separate rule-based revision. "
+                     "The readings remain hypotheses.\n\n"
+                     "Each selected array indexes its own file's lemma, root and POS table. A value of -1 marks an unresolved token. "
+                     "In l02-v1.json, each work lists pairs of a zero-based change index and one-based source ordinals. "
+                     "Each change gives the surface, before and after triples, grammatical form, source and basis. "
+                     "Native means an exact match in the original candidate pool. Supplements are supplied separately by L02.1. "
+                     "The native candidate data retain the original rankings.\n\n"
+                     "See BASE-README.md for the original schema, attribution and licensing. "
+                     "The base counts there are historical. The revised counts are in manifest.json. "
+                     "Credit ArabicLiterature and OpenITI, CC BY-NC-SA 4.0. "
+                     "Base dataset https://doi.org/10.5281/zenodo.25202793\n")
+            out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
+        with zipfile.ZipFile(tmp) as check:
+            require(check.testzip() is None, "Damaged output")
+        tmp.seek(0)
+        with dest.open("xb") as out:
+            while block := tmp.read(1024 * 1024):
+                out.write(block)
+    print(VERSION, changed, count, digest(dest.read_bytes()))
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    cli.add_argument("command", choices=["build", "apply"])
+    cli.add_argument("inputs", nargs=3, type=Path)
+    args = cli.parse_args()
+    (build if args.command == "build" else apply)(*args.inputs)
