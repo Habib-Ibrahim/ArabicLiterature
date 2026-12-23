@@ -1,4 +1,4 @@
-name: Verify published L02.14 in Chrome
+name: Verify published L02.15 in Chrome
 on:
   push:
     branches:
@@ -14,268 +14,11 @@ jobs:
         run: |
           import json, hashlib, subprocess, time, urllib.request, urllib.error, shutil, concurrent.futures
           base="https://habib-ibrahim.github.io/ArabicLiterature/"
-          checks={
-            "analysis-v4-phase1/l02-v14.json": "a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d",
-            "analysis-v4-phase1/L02.14.md": "4144e4a2912c94f4d1aad57158fdb32c6c1ce0f24f3b174df971ace2104e217c",
-            "analysis-v4-phase1/l02.py": "4db903aaa5baa918f9e2e4d8895451b5444f7cb3a9ad5560144aa637c81e6480",
-            "analysis-v4-phase1/l0214-review.json": "7971174593ee85a02bfa5b5f2e369fd68f5b492efb79ffc92842d2c016378985",
-            "analysis-v4-phase1/l0214.py": "053054c14b0fa39d8f3d7ee655a6a510858b481bc90658af813b606c45463eb0",
-            "analysis-v4-phase1/manifest.json": "0971469fb1ebb345ec27ac1623a76afd6fe05791b7ed90edbec18e50e0768cec",
-            "analysis-v4-phase1/test_l0210.py": "e95f04ca7146c60dd2a029ffe46235efc2d5646ef04d28415fe46cec1482e3f6",
-            "analysis-v4-phase1/test_l0211.py": "1bfd74a364e9e529de5dc8b4f3aa4c769b0e17fe7add8bfc49a0f589e91fa1f8",
-            "analysis-v4-phase1/test_l0212.py": "96ee7b5b09cbcb989e7cbb1950615bcaed8ad5fc0ad59cab6cedb11e6fbd74e0",
-            "analysis-v4-phase1/test_l0213.py": "baea26133b881ad7a04fc40d49cf9d18232a8cd64c650c99f85978f722528d03",
-            "analysis-v4-phase1/test_l0214.py": "537a3de0b2b1d365ea5180527e29fee336f4fae736a6f30498a4422ffe3ebe53",
-            "analysis-v4-phase1/test_l028.py": "a1d607869ed3dbdb22899f6e5288433a7e29daa985dd926fdb9f7e14c7ac9c23",
-            "analysis-v4-phase1/test_l029.py": "54ea83ec1f6ac5ef420577c2c1d2efc005858904aae991c6fdf40e13b662d905",
-            "index.html": "c0cbb624aad08fee378dcdf53b7e63fc1c3acc2bc0a7566273ab1dfb8385fd1d",
-            "pages-analysis-panel.js": "fb721ae526e34a63315535b9e398c4c0d81ab5498df8bcffbb1a663a072fe98a",
-            "pages-candidate-picker.js": "d51ffe41ecd8e30920c8f6a8fc992bd5d293b384ce198363d1a4ab3f1f88275a",
-            "pages-phase1.js": "8cdc391c5aa440bffd4b66d5e25260ba5c32ef7ca826b1e26fa51020e1742f1a",
-            "pages-pos-labels.js": "b5719b8960be9b751b3baa3f79713397204b9ade947f9a12712115fbc1156045"
-          }
-          cases=[
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=93&token=openiti_7aa5668ae4b76417864ba51f.w00001460",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 2:87:18"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=95&token=openiti_7aa5668ae4b76417864ba51f.w00001482",
-              [
-                "جَاءَ فعل ماضٍ وهم ضمير مفعول به",
-                "QAC 2:89:2"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=151&token=openiti_7aa5668ae4b76417864ba51f.w00002659",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 2:145:26"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=378&token=openiti_7aa5668ae4b76417864ba51f.w00007668",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 3:86:12"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=533&token=openiti_7aa5668ae4b76417864ba51f.w00010664",
-              [
-                "جِئْنَا، ونا فاعل",
-                "QAC 4:41:3"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=533&token=openiti_7aa5668ae4b76417864ba51f.w00010669",
-              [
-                "جِئْنَا، ونا فاعل",
-                "QAC 4:41:8"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=687&token=openiti_7aa5668ae4b76417864ba51f.w00014026",
-              [
-                "جَاءَنَا، ونا مفعول به",
-                "QAC 5:19:15"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=882&token=openiti_7aa5668ae4b76417864ba51f.w00017885",
-              [
-                "جِئْتُمُونَا، ونا مفعول به",
-                "QAC 6:94:2"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=957&token=openiti_7aa5668ae4b76417864ba51f.w00019359",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 7:4:5"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1005&token=openiti_7aa5668ae4b76417864ba51f.w00020145",
-              [
-                "جِئْنَا مع ضمير مفعول به",
-                "QAC 7:52:2"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1023&token=openiti_7aa5668ae4b76417864ba51f.w00020448",
-              [
-                "أَجِئْتَنَا، والتاء فاعل ونا مفعول به",
-                "QAC 7:70:2"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1444&token=openiti_7aa5668ae4b76417864ba51f.w00027810",
-              [
-                "جَاءَ مع تاء الفاعل",
-                "QAC 10:81:6"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1550&token=openiti_7aa5668ae4b76417864ba51f.w00029520",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 11:78:1"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1592&token=openiti_7aa5668ae4b76417864ba51f.w00030165",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 11:120:11"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1864&token=openiti_7aa5668ae4b76417864ba51f.w00034119",
-              [
-                "جِئْنَا مع ضمير مفعول به",
-                "QAC 15:63:3"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=2272&token=openiti_7aa5668ae4b76417864ba51f.w00039529",
-              [
-                "أَجَاءَ، فعل ماضٍ مزيد بالهمزة",
-                "QAC 19:23:1"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=2292&token=openiti_7aa5668ae4b76417864ba51f.w00039749",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 19:43:4"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3166&token=openiti_7aa5668ae4b76417864ba51f.w00048746",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 27:8:2"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3276&token=openiti_7aa5668ae4b76417864ba51f.w00050214",
-              [
-                "جَاءَتْ، فعل ماضٍ مع تاء التأنيث",
-                "QAC 28:25:1"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3392&token=openiti_7aa5668ae4b76417864ba51f.w00052056",
-              [
-                "لام جواب لولا مع جَاءَ",
-                "QAC 29:53:6"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3696&token=openiti_7aa5668ae4b76417864ba51f.w00056770",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 35:37:19"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4126&token=openiti_7aa5668ae4b76417864ba51f.w00060356",
-              [
-                "جِيءَ، فعل ماضٍ مبني للمجهول",
-                "QAC 39:69:7"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4166&token=openiti_7aa5668ae4b76417864ba51f.w00060966",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 40:34:12"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4362&token=openiti_7aa5668ae4b76417864ba51f.w00063716",
-              [
-                "جَاءَنَا، ونا مفعول به",
-                "QAC 43:38:3"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4402&token=openiti_7aa5668ae4b76417864ba51f.w00064081",
-              [
-                "جِئْنَا مع ضمير مفعول به",
-                "QAC 43:78:2"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_8690644e10583ea215f2ac49&passage=298&token=openiti_8690644e10583ea215f2ac49.w00008166",
-              [
-                "جِئْنَا، ونا فاعل",
-                "QAC 4:41:3",
-                "The passage matches a complete verse."
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_a6283e5de7d23a360066e861&passage=7646&token=openiti_a6283e5de7d23a360066e861.w00445019",
-              [
-                "جَاءُوا، وواو الجماعة فاعل",
-                "QAC 24:13:2",
-                "The passage matches a complete verse."
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_a0d2889601a6d76bafefab81&passage=1365&token=openiti_a0d2889601a6d76bafefab81.w00033298",
-              [
-                "جَاءَ فعل ماضٍ وهم ضمير مفعول به",
-                "QAC 2:89:2",
-                "The passage matches a complete verse."
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_a0d2889601a6d76bafefab81&passage=3396&token=openiti_a0d2889601a6d76bafefab81.w00101410",
-              [
-                "جَاءَ مع ضمير المفعول به",
-                "QAC 3:81:12",
-                "The passage matches a complete verse."
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_a0d2889601a6d76bafefab81&passage=3455&token=openiti_a0d2889601a6d76bafefab81.w00103456",
-              [
-                "جَاءَنَا، ونا مفعول به",
-                "QAC 5:19:15",
-                "The passage matches a complete verse."
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_11c4aec5c7a22f3da1306c7d&passage=289&token=openiti_11c4aec5c7a22f3da1306c7d.w00005346",
-              [
-                "جِئْتُمُونَا، ونا مفعول به",
-                "QAC 6:94:2",
-                "The passage matches a complete verse."
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=17&token=openiti_7aa5668ae4b76417864ba51f.w00000123",
-              [
-                "قِيلَ ماضٍ مبنيّ للمجهول من قَالَ",
-                "QAC 2:11:2"
-              ]
-            ],
-            [
-              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=10&token=openiti_7aa5668ae4b76417864ba51f.w00000049",
-              [
-                "أُنْزِلَ ماضٍ مبنيّ للمجهول",
-                "QAC 2:4:4"
-              ]
-            ]
-          ]
+          checks={"index.html":"f30b090d2eef7276049a9c19af3d70f8debd3640e074aa388f849314ccfb8a0f","pages-analysis-panel.js":"301a992bda2f6fe52ed130f237975a801639872b622d5c7a60f30853fd614139","pages-candidate-picker.js":"257835e942a668e304fcd0cc1bfb8badf699360ef5229ee8f84af41617779abd","pages-phase1.js":"4460667fa5c655ffa9b67f2ddb0312f9d229dbbc1b04e66d7e68feaacd525d74","analysis-v4-phase1/l02-v15.json":"519c47fe960033fee3dad53b0ca061422cfe79418bb7c7e809a680939d820f9c","analysis-v4-phase1/L02.15.md":"4101118dd6b200db2bf303b220250ddfa56fb53935b0008c0937ba947f9e88d5","analysis-v4-phase1/l02.py":"a4fda43d6734ea625ca1b67d6b73bd7fd44c328e329579680dbfe3774cad5661","analysis-v4-phase1/l0215-review.json":"24a0808267c3f66e5aa78fa61bf7a9485c9df6cf51d65c7e50a8b9f755c636bc","analysis-v4-phase1/l0215.py":"0678d11203400a495c4dee6d4d8931e02036c0884cf93badad5b358b40d121d6","analysis-v4-phase1/manifest.json":"ebaf449adda4eadfbe5a2347c51df667f4086c4147b04c7b153c99414f11cfa4","analysis-v4-phase1/test_l0214.py":"230f7aad1b21a771977c4918f3823a01e8f798f8431388e36ce1d5c8421efb90","analysis-v4-phase1/test_l0215.py":"29b7ff1f7e48cd332840b69e08d32029c3c80516b187f0bfe469c4af2c45ae83"}
+          cases=[["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=93&token=openiti_7aa5668ae4b76417864ba51f.w00001460",["جَاءَ مع ضمير المفعول به","QAC 2:87:18"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=95&token=openiti_7aa5668ae4b76417864ba51f.w00001482",["جَاءَ فعل ماضٍ وهم ضمير مفعول به","QAC 2:89:2"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=151&token=openiti_7aa5668ae4b76417864ba51f.w00002659",["جَاءَ مع ضمير المفعول به","QAC 2:145:26"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=378&token=openiti_7aa5668ae4b76417864ba51f.w00007668",["جَاءَ مع ضمير المفعول به","QAC 3:86:12"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=533&token=openiti_7aa5668ae4b76417864ba51f.w00010664",["جِئْنَا، ونا فاعل","QAC 4:41:3"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=533&token=openiti_7aa5668ae4b76417864ba51f.w00010669",["جِئْنَا، ونا فاعل","QAC 4:41:8"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=687&token=openiti_7aa5668ae4b76417864ba51f.w00014026",["جَاءَنَا، ونا مفعول به","QAC 5:19:15"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=882&token=openiti_7aa5668ae4b76417864ba51f.w00017885",["جِئْتُمُونَا، ونا مفعول به","QAC 6:94:2"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=957&token=openiti_7aa5668ae4b76417864ba51f.w00019359",["جَاءَ مع ضمير المفعول به","QAC 7:4:5"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1005&token=openiti_7aa5668ae4b76417864ba51f.w00020145",["جِئْنَا مع ضمير مفعول به","QAC 7:52:2"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1023&token=openiti_7aa5668ae4b76417864ba51f.w00020448",["أَجِئْتَنَا، والتاء فاعل ونا مفعول به","QAC 7:70:2"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1444&token=openiti_7aa5668ae4b76417864ba51f.w00027810",["جَاءَ مع تاء الفاعل","QAC 10:81:6"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1550&token=openiti_7aa5668ae4b76417864ba51f.w00029520",["جَاءَ مع ضمير المفعول به","QAC 11:78:1"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1592&token=openiti_7aa5668ae4b76417864ba51f.w00030165",["جَاءَ مع ضمير المفعول به","QAC 11:120:11"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1864&token=openiti_7aa5668ae4b76417864ba51f.w00034119",["جِئْنَا مع ضمير مفعول به","QAC 15:63:3"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=2272&token=openiti_7aa5668ae4b76417864ba51f.w00039529",["أَجَاءَ، فعل ماضٍ مزيد بالهمزة","QAC 19:23:1"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=2292&token=openiti_7aa5668ae4b76417864ba51f.w00039749",["جَاءَ مع ضمير المفعول به","QAC 19:43:4"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3166&token=openiti_7aa5668ae4b76417864ba51f.w00048746",["جَاءَ مع ضمير المفعول به","QAC 27:8:2"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3276&token=openiti_7aa5668ae4b76417864ba51f.w00050214",["جَاءَتْ، فعل ماضٍ مع تاء التأنيث","QAC 28:25:1"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3392&token=openiti_7aa5668ae4b76417864ba51f.w00052056",["لام جواب لولا مع جَاءَ","QAC 29:53:6"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3696&token=openiti_7aa5668ae4b76417864ba51f.w00056770",["جَاءَ مع ضمير المفعول به","QAC 35:37:19"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4126&token=openiti_7aa5668ae4b76417864ba51f.w00060356",["جِيءَ، فعل ماضٍ مبني للمجهول","QAC 39:69:7"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4166&token=openiti_7aa5668ae4b76417864ba51f.w00060966",["جَاءَ مع ضمير المفعول به","QAC 40:34:12"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4362&token=openiti_7aa5668ae4b76417864ba51f.w00063716",["جَاءَنَا، ونا مفعول به","QAC 43:38:3"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4402&token=openiti_7aa5668ae4b76417864ba51f.w00064081",["جِئْنَا مع ضمير مفعول به","QAC 43:78:2"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_8690644e10583ea215f2ac49&passage=298&token=openiti_8690644e10583ea215f2ac49.w00008166",["جِئْنَا، ونا فاعل","QAC 4:41:3","The passage matches a complete verse."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_a6283e5de7d23a360066e861&passage=7646&token=openiti_a6283e5de7d23a360066e861.w00445019",["جَاءُوا، وواو الجماعة فاعل","QAC 24:13:2","The passage matches a complete verse."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_a0d2889601a6d76bafefab81&passage=1365&token=openiti_a0d2889601a6d76bafefab81.w00033298",["جَاءَ فعل ماضٍ وهم ضمير مفعول به","QAC 2:89:2","The passage matches a complete verse."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_a0d2889601a6d76bafefab81&passage=3396&token=openiti_a0d2889601a6d76bafefab81.w00101410",["جَاءَ مع ضمير المفعول به","QAC 3:81:12","The passage matches a complete verse."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_a0d2889601a6d76bafefab81&passage=3455&token=openiti_a0d2889601a6d76bafefab81.w00103456",["جَاءَنَا، ونا مفعول به","QAC 5:19:15","The passage matches a complete verse."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_11c4aec5c7a22f3da1306c7d&passage=289&token=openiti_11c4aec5c7a22f3da1306c7d.w00005346",["جِئْتُمُونَا، ونا مفعول به","QAC 6:94:2","The passage matches a complete verse."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=17&token=openiti_7aa5668ae4b76417864ba51f.w00000123",["قِيلَ ماضٍ مبنيّ للمجهول من قَالَ","QAC 2:11:2"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=10&token=openiti_7aa5668ae4b76417864ba51f.w00000049",["أُنْزِلَ ماضٍ مبنيّ للمجهول","QAC 2:4:4"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_f603873711af4b4f74e5cbe9&passage=796&token=openiti_f603873711af4b4f74e5cbe9.w00023336",["L02.15 selected","جَاءَ مع ضمير المفعول به","ضمير متصل في محل نصب مفعول به","Shared sequence of 24 tokens.","QAC 3:81:12"]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_f603873711af4b4f74e5cbe9&passage=1220&token=openiti_f603873711af4b4f74e5cbe9.w00040029",["L02.15 selected","جَاءَ مع ضمير المفعول به","ضمير متصل في محل نصب مفعول به","The passage describes someone or something reaching the addressees. The object كم is attached to the perfect جاء."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_11b3fc897de0b614c059c640&passage=481&token=openiti_11b3fc897de0b614c059c640.w00015228",["L02.15 selected","جَاءَ مع ضمير المفعول به","ضمير متصل في محل نصب مفعول به","The passage describes someone or something reaching the addressees. The object كم is attached to the perfect جاء."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_827008b53fb72dadac8a4fd4&passage=8108&token=openiti_827008b53fb72dadac8a4fd4.w00495607",["L02.15 selected","جَاءَ مع ضمير المفعول به","ضمير متصل في محل نصب مفعول به","The passage describes someone or something reaching the addressees. The object كم is attached to the perfect جاء."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_5557e348a1205a7962ec4163&passage=956&token=openiti_5557e348a1205a7962ec4163.w00021782",["L02.15 selected","جَاءَ مع ضمير المفعول به","ضمير متصل في محل نصب مفعول به","The conditional or temporal construction takes a verbal clause. The object is كم."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_827008b53fb72dadac8a4fd4&passage=37244&token=openiti_827008b53fb72dadac8a4fd4.w02072840",["L02.15 selected","جَاءَ مع ضمير المفعول به","ضمير متصل في محل نصب مفعول به","The passage describes someone or something reaching the addressees. The object كم is attached to the perfect جاء."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_841bf09648f72ce89ade21f1&passage=1282&token=openiti_841bf09648f72ce89ade21f1.w00045797",["L02.15 selected","جَاءَ مع ضمير المفعول به","ضمير متصل في محل نصب مفعول به","The preceding expression introduces a clause with جاء and the pronominal object كم."]],["https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_f0403718e53548d7a553d8e5&passage=1482&token=openiti_f0403718e53548d7a553d8e5.w00018635",["L02.15 selected","جَاءَ مع ضمير المفعول به","ضمير متصل في محل نصب مفعول به","Shared sequence of 9 tokens.","QAC 7:69:3","QAC 7:63:3"]]]
           def check(item):
               path,want=item
-              uri=base+path+('' if path.endswith('l02-v14.json') else '?v=l02-14')
+              uri=base+path+('' if path.endswith('l02-v15.json') else '?v=l02-15')
               for num in range(5):
                   try:
                       with urllib.request.urlopen(uri,timeout=35) as res:
@@ -312,7 +55,7 @@ jobs:
                   limit=time.monotonic()+35
                   while True:
                       boxes=drv(prefix+'execute/sync',{'script':'return Array.from(document.querySelectorAll(".phase1-analysis"), v=>v.textContent);','args':[]})
-                      if any(all(term in box for term in ['L02.14',*terms]) for box in boxes):
+                      if any(all(term in box for term in ['L02.15',*terms]) and 'undefined' not in box and not ('L02.15 selected' in box and 'matches a complete verse' in box) for box in boxes):
                           print("Verified in Chrome",uri.split('token=')[-1],*terms)
                           break
                       if time.monotonic()>limit:
@@ -320,7 +63,7 @@ jobs:
                           print("URL",drv(prefix+'url'))
                           raise AssertionError(terms)
                       time.sleep(.35)
-              print("All",len(cases),"live reader checks passed for 9ef1de302a0c644cf81442f72fdcce7c2803435c")
+              print("All",len(cases),"live reader checks passed for 5e5855c8dfb2f6d89563b0ec70827673f2aa5c35")
           finally:
               driver.terminate()
               driver.wait(timeout=10)
