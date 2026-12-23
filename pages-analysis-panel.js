@@ -106,12 +106,12 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.11";
+            const revised = data.phase1.version === "4.0-phase1+L02.12";
             const edit = data.phase1.patch || data.phase1.classification;
             const la = edit?.id === "L02.9" ? edit.evidence : null;
-            const ten = edit?.id === "L02.11" ? edit.evidence : null;
+            const ranked = ["L02.11","L02.12"].includes(edit?.id) ? edit.evidence : null;
             const idh = edit?.id === "L02.10" ? edit.evidence : null;
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.11" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, ten || idh || la);
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.12" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, ranked || idh || la);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
@@ -120,10 +120,10 @@
                 note.textContent = data.phase1.review.id + " left this reading unchanged for review (" + data.phase1.review.reason + ").";
             }
             if (edit) {
-                if (ten || idh || la || edit.id === "L02.8" || edit.id === "L02.7") {
+                if (ranked || idh || la || edit.id === "L02.8" || edit.id === "L02.7") {
                     const e = edit.evidence;
                     const particle = edit.id === "L02.8";
-                    const labels = ten ? {[e.role]:e.label, [e.alternative]:e.alternativeLabel} : idh ? {
+                    const labels = ranked ? {[e.role]:e.label, [e.alternative]:e.alternativeLabel} : idh ? {
                         IDH:"إِذْ الزمانية", TIME:"إِذَا الزمنية المحضة", COND:"إِذَا الشرطية غير الجازمة",
                         SUR:"إِذَا الفجائية", ANS:"إِذًا الجوابية", CAUSE:"إِذْ التعليلية"
                     } : la ? {
@@ -139,7 +139,7 @@
                     };
                     note.dir = "ltr";
                     note.textContent = data.phase1.classification
-                        ? (ten ? "L02.11 retains " : idh ? "L02.10 retains " : "L02.9 retains the negative tag and identifies ") +
+                        ? (ranked ? edit.id + " retains " : idh ? "L02.10 retains " : "L02.9 retains the negative tag and identifies ") +
                           labels[e.role] + ". " + e.explanation
                         : edit.id + (edit.origin === "supplement"
                         ? " supplies " + labels[e.role] + " because the original candidates lack this reading. "
@@ -147,7 +147,7 @@
                     if (e.alternative) note.append(" Another possible analysis is " + labels[e.alternative] + ".");
                     const comparable = idh && ["IDH","TIME","COND"].includes(e.role) && e.comparison === "T"
                         ? "T" : la && ["JINS","OATH"].includes(e.role) ? "NEG" : e.role;
-                    if (ten || e.comparison !== comparable) note.append(" The comparison corpus uses " + e.comparison + " here.");
+                    if (ranked || e.comparison !== comparable) note.append(" The comparison corpus uses " + e.comparison + " here.");
                     if (e.matched) note.append(" The passage matches a complete verse.");
                     note.append(" Compare ");
                     e.references.forEach((ref,i) => {

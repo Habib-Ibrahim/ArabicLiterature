@@ -7,6 +7,8 @@
         // Treat a particle as the host only for the exact combinations below.
         if (tags.length === lemmas.length && tags.length === roots.length) {
             const triple = [lemmas.join("@"), roots.join("@"), tags.join("@")].join("|");
+            if (triple === "أَ@ف@لَا|أ@ف@لا|hrfstf@FA@hrfnaf")
+                return {lemma:lemmas[2], root:roots[2], pos:tags[2]};
             if (["و@لَكِنَّ|و@لكنّ|WAW@hrfinna", "و@لَكِنْ|و@لكن|WAW@hrfwsl",
                  "و@لَمَّا|و@لم|WAW@hrfjzm", "ل@مَا|ل@ما|hrfgrr@hrfmas",
                  "أَ@لَا|أ@لا|hrfstf@hrfnaf"].includes(triple))
@@ -91,6 +93,20 @@
         const idha = lemmas.at(-1) === "إِذَا" && roots.at(-1) === "إذا";
         const idhan = lemmas.at(-1) === "إِذًا" && roots.at(-1) === "إذا";
         const gloss = tag =>
+            evidence?.role === "AFL" && tag === "FA" ? "فاء الربط" :
+            evidence?.role === "AFL" && tag === "hrfstf" ? "همزة الاستفهام" :
+            evidence?.role === "NZI" && tag === "f3l04" ? "فعل أمر للدعاء من أَنْزَلَ" :
+            evidence?.role === "NZA" && tag === "f3l04" ? "ماضٍ معلوم على وزن أَفْعَلَ" :
+            evidence?.role === "NZP" && tag === "f3l04pas" ? "ماضٍ مبنيّ للمجهول على وزن أُفْعِلَ" :
+            evidence?.role === "WTI" && tag === "f3l08" ? "فعل أمر من اِتَّقَى" :
+            evidence?.role === "WTP" && tag === "f3l08" ? "فعل ماضٍ من اِتَّقَى" :
+            evidence?.role === "CAME" && tag === "DMT" ? "ضمير متّصل في محل نصب مفعول به" :
+            evidence?.role === "LOVE" && tag === "f3l04" ? "فعل مضارع من أَحَبَّ" :
+            evidence?.role === "LAM" && tag === "hrfjzm" ? "حرف نفي وجزم وقلب" :
+            evidence?.role === "WHY" && tag === "ismstfh" ? "لام الجرّ مع ما الاستفهامية" :
+            evidence?.role === "IN_SRC" && tag === "zrfmak" ? "اسم مكان مجرور بمِنْ" :
+            evidence?.role === "IN_REL" && tag === "zrfmak" ? "ظرف مكان للعلاقة أو الاعتبار" :
+            evidence?.role === "IN_PRES" && tag === "zrfmak" ? "ظرف مكان للحضور أو القرب" :
             evidence?.role === "WL" && tag === "hrfwsl" ? "حرف استدراك غير عامل" :
             evidence?.role === "WK" && tag === "hrfinna" ? "لَكِنَّ المشددة الناسخة" :
             evidence?.role === "AZ" && tag === "particle" ? "أَنْ الزائدة" :

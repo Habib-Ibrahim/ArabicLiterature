@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.11 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.12 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v11.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.11 with the L02.10 parent, l0211.py and l0211-review.json.
-    python l0211.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v12.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.12 with the L02.11 parent, l0212.py and l0212-review.json.
+    python l0212.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -331,6 +331,29 @@ TEN = {
 }
 
 
+# Accepted transitions for the ten spellings in L02.12.
+RANKS = {
+    "أفلا|ranks.AFL": ["AFL","supplement",["أَ@ف@لَا","أ@ف@لا","hrfstf@FA@hrfnaf"],[["أَفَلَ","أفل","f3l01"],["أَفْل","أفل","ismmas1"]]],
+    "أنزل|ranks.NZP": ["NZP","native",["أُنْزِلَ","نزل","f3l04pas"],[["أَنْزَلَ","نزل","f3l04"]]],
+    "جاءهم|ranks.CAME": ["CAME","native",["جَاءَ@هم","جيأ@هم","f3l01@DMT"],[["جَاءٍ@هم","جيأ@هم","adj1act@DMT"]]],
+    "علم|ranks.KN": ["KN","native",["عِلْم","علم","ismmas1"],[["عَلِمَ","علم","f3l01"]]],
+    "علم|ranks.TEACH": ["TEACH","native",["عَلَّمَ","علم","f3l02"],[["عَلِمَ","علم","f3l01"]]],
+    "على|ranks.PREP": ["PREP","native",["عَلَى","علو","hrfgrr"],[["عُلًى","علو","ismori"]]],
+    "عند|ranks.IN_LOC": ["IN_LOC","native",["عِنْد","عند","zrfmak"],[["عِنْد","عند","zrfzam"],["عَنَد","عند","ismmas1"]]],
+    "عند|ranks.IN_PRES": ["IN_PRES","native",["عِنْد","عند","zrfmak"],[["عِنْد","عند","zrfzam"],["عَنَد","عند","ismmas1"],["عَنَدَ","عند","f3l01"]]],
+    "عند|ranks.IN_REL": ["IN_REL","native",["عِنْد","عند","zrfmak"],[["عِنْد","عند","zrfzam"],["عَنَد","عند","ismmas1"]]],
+    "عند|ranks.IN_SRC": ["IN_SRC","native",["عِنْد","عند","zrfmak"],[["عَنَد","عند","ismmas1"]]],
+    "كذبوا|ranks.K1P": ["K1P","native",["كُذِبَ","كذب","f3l01pas"],[["كَذَبَ","كذب","f3l01"]]],
+    "كذبوا|ranks.K2A": ["K2A","native",["كَذَّبَ","كذب","f3l02"],[["كَذَبَ","كذب","f3l01"]]],
+    "كذبوا|ranks.K2P": ["K2P","native",["كُذِّبَ","كذب","f3l02pas"],[["كَذَبَ","كذب","f3l01"]]],
+    "لم|ranks.LAM": ["LAM","native",["لَمْ","لم","hrfjzm"],[["لِمَ","لم","ismstfh"]]],
+    "لم|ranks.WHY": ["WHY","native",["لِمَ","لم","ismstfh"],[["لَم","لم","hrfjzm"]]],
+    "واتقوا|ranks.WTI": ["WTI","native",["و@اِتَّقَى","و@وقي","WAW@f3l08"],[["و@تَاقَ","و@توق","WAW@f3l01"]]],
+    "واتقوا|ranks.WTP": ["WTP","native",["و@اِتَّقَى","و@وقي","WAW@f3l08"],[["و@تَاقَ","و@توق","WAW@f3l01"]]],
+    "يحب|ranks.LOVE": ["LOVE","native",["أَحَبَّ","حبب","f3l04"],[["حَبَا","حبو","f3l01"]]],
+}
+
+
 def apply_work(data, changes, groups):
     st = data["analysis_table"]
     selected = data["selected"]
@@ -340,7 +363,11 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.11":
+        if rule.get("layer") == "L02.12":
+            item = RANKS.get(rule["surface"] + "|" + rule["form"])
+            require(item and rule["origin"] == item[1] and new == tuple(item[2])
+                    and rule["before"] in item[3], "Wrong L02.12 reading or prefix")
+        elif rule.get("layer") == "L02.11":
             item = TEN.get(rule["surface"] + "|" + rule["form"])
             require(item and rule["origin"] == item[1] and new == tuple(item[2])
                     and rule["before"] in item[3], "Wrong L02.11 reading or prefix")
@@ -462,6 +489,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.9": ("l02-v9.json","1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622"),
         "4.0-phase1+L02.10": ("l02-v10.json","2aecf311601fc3e32a62911b49d2e7f4a0d526927776f22bf01dbcb9a266c28b"),
         "4.0-phase1+L02.11": ("l02-v11.json","5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153"),
+        "4.0-phase1+L02.12": ("l02-v12.json","6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -607,6 +635,16 @@ def apply(delta, base, dest):
                           "The comparison uses Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
                           "(https://corpus.quran.com/).\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.11.md\n")
+            if "ranks_totals" in patch:
+                stats = patch["ranks_totals"]
+                notes += (f"\nL02.12 revises {stats['changed']:,} readings across ten spellings. "
+                          f"This includes {stats['mushaf']} Muṣḥaf readings and {stats['verse_matches']} exact "
+                          "full-verse matches in other works. The review covers all occurrences of ranks 23–32 in the Muṣḥaf. "
+                          "See ranks_review for position-level decisions and ranks_labels for Arabic labels. "
+                          "Look up the explanation in ranks_reasons and external matches in ranks_verses. "
+                          "The comparison uses Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
+                          "(https://corpus.quran.com/).\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.12.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")
