@@ -24,12 +24,12 @@ class Mushaf(unittest.TestCase):
         manifest=json.loads((HERE/"manifest.json").read_bytes())
         cfg=manifest["selection_patch"]
         self.assertEqual(self.raw,l02.encode(r.combine(self.parent,self.ledger)))
-        self.assertEqual(l02.digest(self.raw),cfg["sha256"])
+        self.assertEqual(l02.digest(self.raw),cfg["history"]["l02-v16.json"])
         self.assertEqual(cfg["history"]["l02-v15.json"],r.PRIOR)
         self.assertEqual(r.LEDGER_SHA,cfg["mu_review_sha256"])
-        self.assertEqual(manifest["effective_version"],r.VERSION)
-        self.assertEqual(cfg["changed_tokens"],140401)
-        self.assertEqual(cfg["effective_annotated_tokens"],27850156)
+        self.assertEqual(self.patch["version"],r.VERSION)
+        self.assertEqual(self.patch["totals"]["changed"],140401)
+        self.assertEqual(manifest["annotated_tokens"]+self.patch["totals"]["filled"],27850156)
         self.assertEqual(cfg["mu_totals"],self.patch["mu_totals"])
 
     def test_only_mushaf(self):

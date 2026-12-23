@@ -6,6 +6,10 @@
     function mainSegment(lemmas, roots, tags, evidence = null) {
         // Treat a particle as the host only for the exact combinations below.
         if (tags.length === lemmas.length && tags.length === roots.length) {
+            if (evidence?.family === "dual") {
+                const i = tags.findLastIndex(t => !["DMT","nountwk"].includes(t));
+                if (i >= 0) return {lemma:lemmas[i],root:roots[i],pos:tags[i]};
+            }
             const triple = [lemmas.join("@"), roots.join("@"), tags.join("@")].join("|");
             if (evidence?.family === "mushaf") {
                 // In these reviewed readings, the particle or pronoun is the head.
@@ -114,7 +118,25 @@
         const idh = lemmas.at(-1) === "إِذْ" && roots.at(-1) === "إذ";
         const idha = lemmas.at(-1) === "إِذَا" && roots.at(-1) === "إذا";
         const idhan = lemmas.at(-1) === "إِذًا" && roots.at(-1) === "إذا";
-        const gloss = tag =>
+        function dualGloss(tag) {
+            if (evidence?.family !== "dual") return null;
+            if (tag.startsWith("f3l")) {
+                const tense = {PERF:"فعل ماضٍ",IMPF:"فعل مضارع",IMPV:"فعل أمر"}[evidence.verb];
+                if (tense) return tense + (tag.endsWith("pas") ? " مبني للمجهول" : "");
+            }
+            if (tag === "DMT") {
+                if (tags.includes("hrfinna")) return "ضمير متصل في محل نصب اسم الحرف الناسخ";
+                if (tags.some(t=>t.startsWith("f3l"))) return "ضمير متصل في محل نصب مفعول به";
+                if (tags.at(-2) === "hrfgrr") return "ضمير متصل في محل جر بحرف الجر";
+                return "ضمير متصل في محل جر بالإضافة";
+            }
+            if (tag === "dmm") return "ضمير نصب منفصل";
+            if (tag === "adjaf3alfa3la2" && evidence.role === "Ghulf") return "غُلْفٌ · جمع أَغْلَف، خبر مرفوع";
+            if (tag === "adjasuad") return "صفة لون";
+            if (tag === "particle") return ({Oath:"لام موطئة للقسم",Ma155:"ما الزائدة للتوكيد",LamV:"لام مفتوحة",Copu:"لام مفتوحة"})[evidence.role] || "لام التوكيد";
+            return null;
+        }
+        const gloss = tag => dualGloss(tag) || (
             evidence?.family === "mushaf" && tag === "DMT" && pos === "ismorf@DMT" &&
                 lemma === "لَعْنَة@ي" && root === "لعن@ي" ? "ياء المتكلم في محل جر مضاف إليه" :
             evidence?.family === "mushaf" && tag === "ismAll" ? "لفظ الجلالة في النداء" :
@@ -176,7 +198,7 @@
             isLa && tag === "hrfnaf" && evidence?.role === "OATH" ? "لَا مع القَسَم" :
             light && tag === "hrfinna" ? "إِنْ المخففة من الثقيلة" :
             adjective && tag === "adjspl" ? "صفة" :
-            purpose && tag === "hrfnsb" ? "لام التعليل" : null;
+            purpose && tag === "hrfnsb" ? "لام التعليل" : null);
         function line(box, label, value, dir) {
             if (!value) return;
             const row = document.createElement("span");

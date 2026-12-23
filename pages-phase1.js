@@ -2,9 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.16";
-    const patchSHA = "40561897dba605fe141d75bbf0750e61a11c2f9e250e258b4862b77d4e6d49a0";
-    const priorSHA = "519c47fe960033fee3dad53b0ca061422cfe79418bb7c7e809a680939d820f9c";
+    const version = "4.0-phase1+L02.17";
+    const patchSHA = "643a2cd428c7250c9daf5a44f71ee815ea8caf4db41d4b1e73713585c617e20a";
+    const priorSHA = "40561897dba605fe141d75bbf0750e61a11c2f9e250e258b4862b77d4e6d49a0";
     // Frozen forms for this edition. The full patch is also verified by digest.
     const tajri = {
         "تجرى|imperfect": ["جَرَى","جري","f3l01"],
@@ -307,6 +307,14 @@
         "mu.8": ["أيها",["أَيْ@ها","أي@ها","hrfcll@DMT"],["أَيُّهَا","أيّ","nida"],"native"],
         "mu.9": ["ذلكم",["ذَلَّلَ@كم","ذلل@كم","f3l02@DMT"],["ذَلِكَ","ذلك","ismdem"],"supplement"],
     };
+    function dualEvidence(delta, workId, n, role) {
+        const row = delta.dual_refs[n], item = delta.dual_notes[role];
+        if (workId !== mushaf || !row || !item || !/^\d+:\d+:\d+$/.test(row[0]))
+            throw Error("Invalid L02.17 evidence");
+        return {family:"dual",role,label:item[0],comparison:row[1],verb:row[6],
+                explanation:item[1] + (row[2] ? " MASAQ · " + row[2] + "." : ""),
+                matched:false,references:[row[0]]};
+    }
     function muEvidence(delta, workId, n, role) {
         const row = delta.mu_refs[n];
         if (workId !== mushaf || !row || !delta.mu_labels[role] ||
@@ -356,12 +364,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-16").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-17").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v16.json" ||
+                    m.selection_patch.file !== "l02-v17.json.gz" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -373,7 +381,9 @@
     function patch(m) {
         if (!patchPromise) patchPromise = (async () => {
             const response = await checked(await fetch(base + m.selection_patch.file));
-            const bytes = await response.arrayBuffer();
+            const packed = await response.arrayBuffer();
+            const stream = new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"));
+            const bytes = await new Response(stream).arrayBuffer();
             const sum = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
                 b => b.toString(16).padStart(2,"0")).join("");
             if (sum !== patchSHA) throw Error("AAW2 L02 checksum mismatch");
@@ -415,7 +425,11 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.16") {
+                if (rule.layer === "L02.17") {
+                    if (work.id !== mushaf || rule.after.length !== 3 ||
+                        new Set(rule.after.map(item=>item.split("@").length)).size !== 1 ||
+                        !["native","supplement"].includes(rule.origin)) throw Error("Invalid L02.17 selection");
+                } else if (rule.layer === "L02.16") {
                     const expected = mushafRules[rule.form];
                     if (work.id !== mushaf || !expected || JSON.stringify(expected) !== JSON.stringify(
                         [rule.surface,rule.before,rule.after,rule.origin]))
@@ -544,7 +558,9 @@
                     if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || edits.has(n) ||
                         JSON.stringify(rule.before) !== JSON.stringify(before))
                         throw Error("L02 prior reading mismatch");
-                    const evidence = rule.layer === "L02.16"
+                    const evidence = rule.layer === "L02.17"
+                        ? dualEvidence(delta,work.id,n,rule.form) :
+                        rule.layer === "L02.16"
                         ? muEvidence(delta,work.id,n,rule.form) :
                         rule.layer === "L02.15"
                         ? kumEvidence(delta,work.id,n,rule.surface) :
@@ -702,8 +718,9 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.16" ? patchSHA :
-                               change.layer === "L02.15" ? priorSHA :
+                           sha256:change.layer === "L02.17" ? patchSHA :
+                               change.layer === "L02.16" ? priorSHA :
+                               change.layer === "L02.15" ? "519c47fe960033fee3dad53b0ca061422cfe79418bb7c7e809a680939d820f9c" :
                                change.layer === "L02.14" ? "a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d" :
                                change.layer === "L02.13" ? "cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728" :
                                change.layer === "L02.12" ? "6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41" :

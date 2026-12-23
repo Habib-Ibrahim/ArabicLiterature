@@ -1,7 +1,7 @@
-"""L02.1 through cumulative L02.16 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.17 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v16.json ArabicLiterature-v4-phase1.zip revised.zip
+    python l02.py apply l02-v17.json.gz ArabicLiterature-v4-phase1.zip revised.zip
 Rebuild L02.16 with the L02.15 parent, l0216.py and l0216-review.json.
     python l0216.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
@@ -472,7 +472,11 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.16":
+        if rule.get("layer") == "L02.17":
+            require(data["work_id"] == "openiti_7aa5668ae4b76417864ba51f" and len(new) == 3 and
+                    len({a.count("@") for a in new}) == 1 and all(all(a.split("@")) for a in new)
+                    and rule["origin"] in ("native","supplement"), "Invalid L02.17 reading")
+        elif rule.get("layer") == "L02.16":
             require(MUSHAF_16.get(rule["form"]) == [rule[k] for k in ("surface","before","after","origin")],
                     "Wrong L02.16 reading or prefix")
         elif rule.get("layer") == "L02.15":
@@ -597,6 +601,8 @@ def apply_work(data, changes, groups):
 
 def apply(delta, base, dest):
     raw = delta.read_bytes()
+    if raw.startswith(b"\x1f\x8b"):
+        raw = gzip.decompress(raw)
     patch = json.loads(raw)
     version = patch["version"]
     releases = {
@@ -615,6 +621,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.13": ("l02-v13.json","cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728"),
         "4.0-phase1+L02.14": ("l02-v14.json","a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d"),
         "4.0-phase1+L02.15": ("l02-v15.json","519c47fe960033fee3dad53b0ca061422cfe79418bb7c7e809a680939d820f9c"),
+        "4.0-phase1+L02.17": ("l02-v17.json","643a2cd428c7250c9daf5a44f71ee815ea8caf4db41d4b1e73713585c617e20a"),
         "4.0-phase1+L02.16": ("l02-v16.json","40561897dba605fe141d75bbf0750e61a11c2f9e250e258b4862b77d4e6d49a0"),
     }
     require(version in releases, "Unknown L02 version")
@@ -797,8 +804,13 @@ def apply(delta, base, dest):
             if "mu_totals" in patch:
                 notes += ("\nL02.16 revises 624 positions in the Muṣḥaf. Of these, 284 select an original "
                           "candidate and 340 supply an analysis, including 16 previously empty positions. "
-                          "The 166 positions in mu_open are recorded for review without changing the selection.\n"
+                          "L02.16 left 166 positions open at the time of that release.\n"
                           "https://habib-ibrahim.github.io/ArabicLiterature/mushaf-audit.html\n")
+            if "dual_totals" in patch:
+                notes += ("\nL02.17 applies 11,861 Muṣḥaf changes. 9,839 select original candidates and "
+                          "2,022 supply readings, including 240 gaps. 8,628 positions remain for review. "
+                          "134 of the previous 166 decisions are resolved.\n"
+                          "https://habib-ibrahim.github.io/ArabicLiterature/mushaf-review.html\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")
