@@ -1,43 +1,193 @@
-name: Check L02.12 corpus release
+name: Verify published L02.12 in Chrome
 on:
   push:
     branches:
       - checks/l0212
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  verify:
+  live:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    defaults:
-      run:
-        working-directory: analysis-v4-phase1
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Run the regression suite and check reader scripts
+      - name: Check published files and reader panels
+        shell: python
         run: |
-          python -m unittest discover -p 'test_l02*.py'
-          node --check ../pages-phase1.js
-          node --check ../pages-candidate-picker.js
-          node --check ../pages-analysis-panel.js
-          node --check ../pages-pos-labels.js
-      - name: Rebuild all 333 works and verify byte identity
-        run: |
-          python l0212.py .. /tmp/rebuilt-l0212.json
-          cmp l02-v12.json /tmp/rebuilt-l0212.json
-      - name: Check cumulative reader selections against the candidate pools
-        run: node --experimental-global-webcrypto check-reader.cjs
-      - name: Compare every token and export the audit
-        run: python release_l0212.py
-      - name: Save verified selections and audit
-        uses: actions/upload-artifact@v4
-        with:
-          name: ArabicLiterature-L02.12
-          path: |
-            /tmp/ArabicLiterature-v4-phase1-L02.12.zip
-            /tmp/ArabicLiterature-L02.12-Audit.csv
-          if-no-files-found: error
-          compression-level: 1
-          retention-days: 90
+          import json, hashlib, subprocess, time, urllib.request, urllib.error, shutil, concurrent.futures
+          base="https://habib-ibrahim.github.io/ArabicLiterature/"
+          checks={
+            "analysis-v4-phase1/l02-v12.json": "6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41",
+            "analysis-v4-phase1/l0212-review.json": "1b87a223b87c93123ba30334fb42a2d287e4979db2ee57a7d4e5be88fb03bef4",
+            "analysis-v4-phase1/l0212.py": "fd847f8907e40812ac54f1976d7a6c9eea075e79717089405bbd6f613935b3e6",
+            "analysis-v4-phase1/manifest.json": "0f9532c659cbb8d8bfb1181c6e54935d738a36b177f24c3cf819f4d85ab00f0b",
+            "analysis-v4-phase1/l02.py": "99188d55b722a07731f2efd38c6a91fc10652020b94c46641965d3f44f77a1a8",
+            "analysis-v4-phase1/test_l0211.py": "bb7ba63106cc738671c5bcb97bedae5776b0f272765128edbbcddd9951a5fc94",
+            "pages-phase1.js": "ab55e5e1bdfe2ce3813c03e6fbd9b9f3818b69576ebabc4f828bfa4498b8976e",
+            "pages-analysis-panel.js": "172d555cf866597b8c92d4ef997920e8226e46d9d9037e84bcc5cb5147fedc27",
+            "pages-candidate-picker.js": "2d8b84a5a0354d528f821ed6b86bac68317968ac2fee5be172bd5141747a16b4",
+            "pages-pos-labels.js": "81752e9da9567261e6b73b6f09d730eb7533c84a27d18714d837c8c02c0a08ef",
+            "index.html": "109ce81ee00c8d24a98811460c7145f1e01de9c219b7b9cdcf471e753688855b",
+            "analysis-v4-phase1/test_l0212.py": "0105ffa24406e746c1f0dddd0e234b2d5651845b9476316f26da20c787664378",
+            "analysis-v4-phase1/L02.12.md": "b2988f23b5f73f910fabd3756787651fff0e78dcacdf17e0b1e3f14106bd6eb7"
+          }
+          cases=[
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=10&token=openiti_7aa5668ae4b76417864ba51f.w00000049",
+              [
+                "أُنْزِلَ ماضٍ مبنيّ للمجهول",
+                "QAC 2:4:4"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=50&token=openiti_7aa5668ae4b76417864ba51f.w00000675",
+              [
+                "همزة الاستفهام والفاء ولا النافية",
+                "QAC 2:44:9"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=782&token=openiti_7aa5668ae4b76417864ba51f.w00016118",
+              [
+                "أَنْزِلْ فعل أمر للدعاء",
+                "QAC 5:114:7"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=628&token=openiti_7aa5668ae4b76417864ba51f.w00012648",
+              [
+                "أَنْزَلَ ماضٍ مبنيّ للمعلوم",
+                "QAC 4:136:14",
+                "أُنْزِلَ ماضٍ مبنيّ للمجهول"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1705&token=openiti_7aa5668ae4b76417864ba51f.w00031960",
+              [
+                "كُذِبُوا ماضٍ مبنيّ للمجهول من كَذَبَ",
+                "QAC 12:110:8",
+                "كُذِّبُوا ماضٍ مبنيّ للمجهول من كَذَّبَ"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=60&token=openiti_7aa5668ae4b76417864ba51f.w00000798",
+              [
+                "عِنْد للعلاقة أو الاعتبار",
+                "QAC 2:54:19"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_105f006cce9bd80f05bd5938&passage=44&token=openiti_105f006cce9bd80f05bd5938.w00002103",
+              [
+                "همزة الاستفهام والفاء ولا النافية",
+                "QAC 45:23:23",
+                "The passage matches a complete verse."
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=149&token=openiti_7aa5668ae4b76417864ba51f.w00002561",
+              [
+                "عَلَى حرف جرّ",
+                "QAC 2:143:7"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=54&token=openiti_7aa5668ae4b76417864ba51f.w00000705",
+              [
+                "وَاتَّقُوا فعل أمر للجمع",
+                "QAC 2:48:1"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=95&token=openiti_7aa5668ae4b76417864ba51f.w00001482",
+              [
+                "جَاءَ فعل ماضٍ وهم ضمير مفعول به",
+                "QAC 2:89:2"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=196&token=openiti_7aa5668ae4b76417864ba51f.w00003560",
+              [
+                "يُحِبُّ مضارع أَحَبَّ",
+                "QAC 2:190:12"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=202&token=openiti_7aa5668ae4b76417864ba51f.w00003689",
+              [
+                "لَمْ حرف نفي وجزم وقلب",
+                "QAC 2:196:46"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=357&token=openiti_7aa5668ae4b76417864ba51f.w00007269",
+              [
+                "لِمَ استفهام عن السبب",
+                "QAC 3:65:3"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=4902&token=openiti_7aa5668ae4b76417864ba51f.w00068868",
+              [
+                "عَلَّمَ فعل ماضٍ مزيد بالتضعيف",
+                "QAC 55:2:1"
+              ]
+            ],
+            [
+              "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=982&token=openiti_7aa5668ae4b76417864ba51f.w00019694",
+              [
+                "عِنْد ظرف مكان",
+                "QAC 7:29:7",
+                "عِنْد للزمان، أي وقت الصلاة"
+              ]
+            ]
+          ]
+          def check(item):
+              path,want=item
+              uri=base+path+('' if path.endswith('l02-v12.json') else '?v=l02-12')
+              for num in range(5):
+                  try:
+                      with urllib.request.urlopen(uri,timeout=35) as res:
+                          got=hashlib.sha256(res.read()).hexdigest()
+                      assert got==want,(got,want)
+                      print("Live SHA matches",path,want)
+                      return
+                  except Exception as e:
+                      print("Retry",path,str(e)[:200])
+                      if num==4:raise
+                      time.sleep(8)
+          with concurrent.futures.ThreadPoolExecutor(4) as pool:
+              list(pool.map(check,checks.items()))
+          def drv(path,params=None):
+              req=urllib.request.Request('http://127.0.0.1:9515/'+path, data=None if params is None else json.dumps(params).encode(),headers={'Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=60) as response:
+                      return json.load(response)['value']
+              except urllib.error.HTTPError as ex:
+                  print(ex.read()[:420])
+                  raise
+          driver=subprocess.Popen(['chromedriver','--port=9515','--allowed-ips=127.0.0.1'])
+          try:
+              for i in range(30):
+                  try:
+                      if drv('status')['ready']:break
+                  except urllib.error.URLError:time.sleep(.25)
+              config={'browserName':'chrome','pageLoadStrategy':'eager','goog:chromeOptions':{'args':['--headless=new','--disable-dev-shm-usage','--window-size=1440,1080','--lang=en-US']}}
+              sid=drv('session',{'capabilities':{'alwaysMatch':config}})['sessionId']
+              prefix='session/'+sid+'/'
+              for uri,terms in cases:
+                  assert uri.startswith(base+'?work=')
+                  drv(prefix+'url',{'url':uri})
+                  limit=time.monotonic()+35
+                  while True:
+                      boxes=drv(prefix+'execute/sync',{'script':'return Array.from(document.querySelectorAll(".phase1-analysis"), v=>v.textContent);','args':[]})
+                      if any(all(term in box for term in ['L02.12',*terms]) for box in boxes):
+                          print("Verified in Chrome",uri.split('token=')[-1],*terms)
+                          break
+                      if time.monotonic()>limit:
+                          print("Panel",str(boxes)[:650])
+                          print("URL",drv(prefix+'url'))
+                          raise AssertionError(terms)
+                      time.sleep(.35)
+              print("All",len(cases),"live reader checks passed for c098ceb33e665568bae9b3d516672dcafb64436a")
+          finally:
+              driver.terminate()
+              driver.wait(timeout=10)
