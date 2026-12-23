@@ -58,20 +58,27 @@ jobs:
                       if time.monotonic()>limit:raise AssertionError((query,data[:300],required))
                       time.sleep(.25)
                   print('Audit page verified',query)
+              failures=[]
               for uri,terms in cases:
                   assert uri.startswith(base+'?work=')
                   drv(prefix+'url',{'url':uri})
-                  limit=time.monotonic()+35
+                  limit=time.monotonic()+15
                   while True:
                       boxes=drv(prefix+'execute/sync',{'script':'return Array.from(document.querySelectorAll(".phase1-analysis"), v=>v.textContent);','args':[]})
+                      history_panels=boxes
+                      boxes=[panel.partition("Original v4 selection")[0] for panel in history_panels]
                       if any(('L02.16 selected' not in box and 'L02.16 supplies' not in box or ('Not established' not in box and 'رمز غير مفسر' not in box)) and all(term in box for term in ['L02.16',*terms]) and 'undefined' not in box and not ('L02.15 selected' in box and 'matches a complete verse' in box) for box in boxes):
+                          if uri.endswith('w00001475') and 'QAC 2:88:5' in terms:
+                              assert any('Original v4 selection' in panel and 'zrfusl' in panel.partition('Original v4 selection')[2] for panel in history_panels)
                           print("Verified in Chrome",uri.split('token=')[-1],*terms)
                           break
                       if time.monotonic()>limit:
                           print("Panel",str(boxes)[:650])
                           print("URL",drv(prefix+'url'))
-                          raise AssertionError(terms)
+                          failures.append((uri,terms))
+                          break
                       time.sleep(.35)
+              assert not failures,failures
               print("All",len(cases),"live reader checks passed for 9889e35cb1a1c9149939bf2e691f4755750f44e3")
           finally:
               driver.terminate()
