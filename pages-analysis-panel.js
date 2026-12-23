@@ -106,12 +106,12 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.14";
+            const revised = data.phase1.version === "4.0-phase1+L02.15";
             const edit = data.phase1.patch || data.phase1.classification;
             const la = edit?.id === "L02.9" ? edit.evidence : null;
-            const ranked = ["L02.11","L02.12","L02.13","L02.14"].includes(edit?.id) ? edit.evidence : null;
+            const ranked = ["L02.11","L02.12","L02.13","L02.14","L02.15"].includes(edit?.id) ? edit.evidence : null;
             const idh = edit?.id === "L02.10" ? edit.evidence : null;
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.14" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, ranked || idh || la);
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.15" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, ranked || idh || la);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
@@ -147,9 +147,10 @@
                     if (e.alternative) note.append(" Another possible analysis is " + labels[e.alternative] + ".");
                     const comparable = idh && ["IDH","TIME","COND"].includes(e.role) && e.comparison === "T"
                         ? "T" : la && ["JINS","OATH"].includes(e.role) ? "NEG" : e.role;
-                    if (ranked || e.comparison !== comparable) note.append(" The comparison corpus uses " + e.comparison + " here.");
+                    if (e.comparison && (ranked || e.comparison !== comparable)) note.append(" The comparison corpus uses " + e.comparison + " here.");
                     if (e.matched) note.append(" The passage matches a complete verse.");
-                    note.append(" Compare ");
+                    if (e.shared) note.append(" Shared sequence of " + e.shared + " tokens.");
+                    if (e.references.length) note.append(" Compare ");
                     e.references.forEach((ref,i) => {
                         if (i) note.append(i === e.references.length - 1 ? " and " : ", ");
                         const link = document.createElement("a");
@@ -159,7 +160,7 @@
                         link.textContent = "QAC " + ref;
                         note.append(link);
                     });
-                    note.append(".");
+                    if (e.references.length) note.append(".");
                 } else if (edit.id === "L02.6") {
                     const meaning = {
                         "imperfect": "the imperfect of جَرَى",

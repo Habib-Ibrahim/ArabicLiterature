@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.14 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.15 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v14.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.14 with the L02.13 parent, l0214.py and l0214-review.json.
-    python l0214.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v15.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.15 with the L02.14 parent, l0215.py and l0215-review.json.
+    python l0215.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -410,6 +410,13 @@ JAA = {
 }
 
 
+KUM = {
+    "kum.0": ["جاءكم",["جَاءٍ@كم","جيأ@كم","adj1act@DMT"],["جَاءَ@كم","جيأ@كم","f3l01@DMT"],"native"],
+    "kum.1": ["وجاءكم",["و@جَاءٍ@كم","و@جيأ@كم","WAW@adj1act@DMT"],["و@جَاءَ@كم","و@جيأ@كم","WAW@f3l01@DMT"],"native"],
+    "kum.2": ["فجاءكم",["ف@جَاءٍ@كم","ف@جيأ@كم","FA@adj1act@DMT"],["ف@جَاءَ@كم","ف@جيأ@كم","FA@f3l01@DMT"],"native"],
+}
+
+
 def apply_work(data, changes, groups):
     st = data["analysis_table"]
     selected = data["selected"]
@@ -419,7 +426,10 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.14":
+        if rule.get("layer") == "L02.15":
+            require(KUM.get(rule["form"]) == [rule[k] for k in ("surface","before","after","origin")],
+                    "Wrong L02.15 reading or prefix")
+        elif rule.get("layer") == "L02.14":
             require(JAA.get(rule["form"]) == [rule[k] for k in ("surface","before","after","origin")],
                     "Wrong L02.14 reading or prefix")
         elif rule.get("layer") == "L02.13":
@@ -555,6 +565,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.12": ("l02-v12.json","6b16f3755684c3678126da046eeb7584d4bce830dd28b1a2b865d374b0084e41"),
         "4.0-phase1+L02.13": ("l02-v13.json","cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728"),
         "4.0-phase1+L02.14": ("l02-v14.json","a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d"),
+        "4.0-phase1+L02.15": ("l02-v15.json","519c47fe960033fee3dad53b0ca061422cfe79418bb7c7e809a680939d820f9c"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -728,6 +739,11 @@ def apply(delta, base, dest):
                           "jaa_labels and jaa_reasons for the grammatical explanations. Comparison data from "
                           "Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes (https://corpus.quran.com/).\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.14.md\n")
+            if "kum_totals" in patch:
+                notes += ("\nL02.15 selects the original second candidate for 486 positions of جاءكم, وجاءكم "
+                          "and فجاءكم outside the Muṣḥaf. It preserves all earlier selections. "
+                          "The evidence for 186 positions includes a shorter run of words from a verse.\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.15.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")
