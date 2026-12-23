@@ -1,0 +1,65 @@
+name: Check L02.12 corpus alignment
+on:
+  push:
+    branches:
+      - checks/l0212
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the full-verse reference index
+        working-directory: analysis-v4-phase1
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          import l0211 as verify
+          from collections import defaultdict
+          site = pathlib.Path('..')
+          verify.LEADS = {'أنزل','أفلا','على','واتقوا','جاءهم','يحب','لم','كذبوا','علم','عند'}
+          catalogue = json.loads((site/'catalogue.json').read_bytes())
+          works = {w['id']:w for w in catalogue['works']}
+          included = json.loads(pathlib.Path('manifest.json').read_bytes())['works']
+          index = defaultdict(list)
+          source = [[p['passage']['index'],p['tokens']] for p in verify.passages(site,works[verify.MUSHAF])]
+          assert verify.digest(source)==verify.TEXT_SHA
+          for _,tokens in source:
+              if tokens:
+                  verify.index_verse(index,tuple(x for _,x in tokens),tokens[0][0])
+          rows = []
+          for wid in included:
+              if wid==verify.MUSHAF:
+                  continue
+              for p in verify.passages(site,works[wid]):
+                  tokens=p['tokens']
+                  words=tuple(x for _,x in tokens)
+                  if not any(x in verify.LEADS for x in words):
+                      continue
+                  for j,refs in verify.align(words,index).items():
+                      n,x=tokens[j]
+                      rows.append([wid,n,p['passage']['index'],x,sorted(refs)])
+          rows.sort()
+          assert len(rows)==1415 and verify.digest(rows)=='9c066758631500d9f0ab805dea027b77e653c95c05ffd551982148073026fd7b'
+          # Only public work IDs, ordinals and references are reported.
+          for i in range(0,len(rows),20):
+              print('VerifiedMatches',i,json.dumps(rows[i:i+20],ensure_ascii=False,separators=(',',':')))
+          PY
+      - name: Run regression tests
+        working-directory: analysis-v4-phase1
+        run: python -m unittest discover -p 'test_l02*.py'
+      - name: Verify the new release when staged
+        working-directory: analysis-v4-phase1
+        run: |
+          if [ -f l0212.py ]; then
+            python l0212.py .. /tmp/rebuilt-l0212.json
+            cmp l02-v12.json /tmp/rebuilt-l0212.json
+            node --check ../pages-phase1.js
+            node --check ../pages-candidate-picker.js
+            node --check ../pages-analysis-panel.js
+            node --check ../pages-pos-labels.js
+          fi
