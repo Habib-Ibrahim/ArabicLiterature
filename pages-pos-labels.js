@@ -6,6 +6,8 @@
     function mainSegment(lemmas, roots, tags) {
         if (lemmas.length !== tags.length || lemmas.some(piece => !piece) ||
             tags.some((code, index) => !lexical.has(code) && !clitics.has(code) &&
+                !(code === "hrfnsb" && lemmas[index] === "ل" &&
+                  lemmas[index+1] === "جَرَى" && tags[index+1] === "f3l01") &&
                 !(index === 0 && code === "hrfstf" && lemmas[index] === "أَ" &&
                   lemmas.includes("رَبّ")))) return null;
         const hosts = tags.map((tag, index) =>
@@ -42,7 +44,10 @@
         // The native adjspl label is underspecified. Only gloss the exact
         // definite adjective at issue here. Retain the original tag.
         const adjective = lemma === "ال@حَقّ" && root === "ال@حقق" && pos === "ART@adjspl";
-        const gloss = tag => adjective && tag === "adjspl" ? "صفة" : null;
+        const purpose = (pos === "hrfnsb@f3l01" || pos === "WAW@hrfnsb@f3l01") &&
+            lemma.endsWith("ل@جَرَى") && root?.endsWith("ل@جري");
+        const gloss = tag => adjective && tag === "adjspl" ? "صفة" :
+            purpose && tag === "hrfnsb" ? "لام التعليل" : null;
         function line(box, label, value, dir) {
             if (!value) return;
             const row = document.createElement("span");

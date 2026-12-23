@@ -1,8 +1,8 @@
-"""L02.1 through cumulative L02.5 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.6 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v5.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.5 from a checkout containing L02.4 with l025.py.
+    python l02.py apply l02-v6.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.6 from a checkout containing L02.5 with l026.py.
     python l025.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
@@ -215,6 +215,41 @@ def build(site, context, dest):
     print(VERSION, patch["totals"], digest(encode(patch)))
 
 
+# Keep the offline applier standalone. These are the L02.6 spellings and triples.
+TAJRI = {
+    "تجرى|imperfect": ("جَرَى","جري","f3l01"),
+    "تجرى|iv": ("أَجْرَى","جري","f3l04"),
+    "تجرى|iv.passive": ("أُجْرِيَ","جري","f3l04pas"),
+    "تجري|imperfect": ("جَرَى","جري","f3l01"),
+    "تجري|iv": ("أَجْرَى","جري","f3l04"),
+    "تجري|iv.passive": ("أُجْرِيَ","جري","f3l04pas"),
+    "تجرين|iv": ("أَجْرَى","جري","f3l04"),
+    "تجريه|iv": ("أَجْرَى@ه","جري@ه","f3l04@DMT"),
+    "تجريها|iv": ("أَجْرَى@ها","جري@ها","f3l04@DMT"),
+    "تجريهما|iv": ("أَجْرَى@هما","جري@هما","f3l04@DMT"),
+    "تجريهن|iv": ("أَجْرَى@هن","جري@هن","f3l04@DMT"),
+    "ستجري|imperfect": ("س@جَرَى","س@جري","SIN@f3l01"),
+    "فتجرى|imperfect": ("ف@جَرَى","ف@جري","FA@f3l01"),
+    "فتجرى|iv": ("ف@أَجْرَى","ف@جري","FA@f3l04"),
+    "فتجري|imperfect": ("ف@جَرَى","ف@جري","FA@f3l01"),
+    "فتجري|iv": ("ف@أَجْرَى","ف@جري","FA@f3l04"),
+    "فتجريه|iv": ("ف@أَجْرَى@ه","ف@جري@ه","FA@f3l04@DMT"),
+    "فتجريها|iv": ("ف@أَجْرَى@ها","ف@جري@ها","FA@f3l04@DMT"),
+    "لتجري|emphatic": ("ل@جَرَى","ل@جري","lamz@f3l01"),
+    "لتجري|emphatic.iv": ("ل@أَجْرَى","ل@جري","lamz@f3l04"),
+    "لتجري|purpose": ("ل@جَرَى","ل@جري","hrfnsb@f3l01"),
+    "وتجرى|imperfect": ("و@جَرَى","و@جري","WAW@f3l01"),
+    "وتجرى|iv": ("و@أَجْرَى","و@جري","WAW@f3l04"),
+    "وتجرى|iv.passive": ("و@أُجْرِيَ","و@جري","WAW@f3l04pas"),
+    "وتجري|imperfect": ("و@جَرَى","و@جري","WAW@f3l01"),
+    "وتجري|iv": ("و@أَجْرَى","و@جري","WAW@f3l04"),
+    "وتجريه|iv": ("و@أَجْرَى@ه","و@جري@ه","WAW@f3l04@DMT"),
+    "وتجريها|iv": ("و@أَجْرَى@ها","و@جري@ها","WAW@f3l04@DMT"),
+    "وجرين|perfect": ("و@جَرَى","و@جري","WAW@f3l01"),
+    "ولتجري|purpose": ("و@ل@جَرَى","و@ل@جري","WAW@hrfnsb@f3l01"),
+}
+
+
 def apply_work(data, changes, groups):
     st = data["analysis_table"]
     selected = data["selected"]
@@ -224,7 +259,12 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.5":
+        if rule.get("layer") == "L02.6":
+            key = rule["surface"] + "|" + rule["form"]
+            supplied = rule["form"] in {"purpose","emphatic","emphatic.iv"}
+            require(TAJRI.get(key) == new and rule["origin"] == ("supplement" if supplied else "native"),
+                    "Wrong L02.6 analysis or origin")
+        elif rule.get("layer") == "L02.5":
             surface, form = rule["surface"], rule["form"]
             lead = {"الحق": ("",""), "فالحق": ("ف@","FA@"), "والحق": ("و@","WAW@"),
                     "بالحق": ("ب@","hrfgrr@"), "وبالحق": ("و@ب@","WAW@hrfgrr@"),
@@ -305,6 +345,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.3": ("l02-v3.json","e29bda4330c23861ee7b4796904c5c3e512b22d7280975ae124757ffb19c9cb3"),
         "4.0-phase1+L02.4": ("l02-v4.json","9ed27864aee0c9f35b53eaecf80c501be4f2ee4e1aa74c19843ebd30ad663b4a"),
         "4.0-phase1+L02.5": ("l02-v5.json","c1737411f2fa6b701269b4da27c0a6fca37bce2579042ef0c3f1887ca60ac6c7"),
+        "4.0-phase1+L02.6": ("l02-v6.json","c6408d1ebe22a404b21525e19876d2c9ab0bea2b0db6ba4634ab70d8ec326d85"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -387,6 +428,13 @@ def apply(delta, base, dest):
                           f"The haqq_held section records {stats['held']} positions left unchanged for review. "
                           "Source spellings and earlier corrections are preserved.\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.5.md\n")
+            if "tajri_totals" in patch:
+                stats = patch["tajri_totals"]
+                notes += (f"\nL02.6 revises {stats['changed']:,} readings of تجري and related forms. "
+                          "It distinguishes جَرَى, أَجْرَى and its passive. The original source is unchanged. "
+                          f"{stats['supplement']} analyses supply combinations with purpose or emphatic lām. "
+                          f"The tajri_held section records {stats['held']} unchanged positions for review.\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.6.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

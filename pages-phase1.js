@@ -2,9 +2,42 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.5";
-    const patchSHA = "c1737411f2fa6b701269b4da27c0a6fca37bce2579042ef0c3f1887ca60ac6c7";
-    const priorSHA = "9ed27864aee0c9f35b53eaecf80c501be4f2ee4e1aa74c19843ebd30ad663b4a";
+    const version = "4.0-phase1+L02.6";
+    const patchSHA = "c6408d1ebe22a404b21525e19876d2c9ab0bea2b0db6ba4634ab70d8ec326d85";
+    const priorSHA = "c1737411f2fa6b701269b4da27c0a6fca37bce2579042ef0c3f1887ca60ac6c7";
+    // Frozen forms for this edition. The full patch is also verified by digest.
+    const tajri = {
+        "تجرى|imperfect": ["جَرَى","جري","f3l01"],
+        "تجرى|iv": ["أَجْرَى","جري","f3l04"],
+        "تجرى|iv.passive": ["أُجْرِيَ","جري","f3l04pas"],
+        "تجري|imperfect": ["جَرَى","جري","f3l01"],
+        "تجري|iv": ["أَجْرَى","جري","f3l04"],
+        "تجري|iv.passive": ["أُجْرِيَ","جري","f3l04pas"],
+        "تجرين|iv": ["أَجْرَى","جري","f3l04"],
+        "تجريه|iv": ["أَجْرَى@ه","جري@ه","f3l04@DMT"],
+        "تجريها|iv": ["أَجْرَى@ها","جري@ها","f3l04@DMT"],
+        "تجريهما|iv": ["أَجْرَى@هما","جري@هما","f3l04@DMT"],
+        "تجريهن|iv": ["أَجْرَى@هن","جري@هن","f3l04@DMT"],
+        "ستجري|imperfect": ["س@جَرَى","س@جري","SIN@f3l01"],
+        "فتجرى|imperfect": ["ف@جَرَى","ف@جري","FA@f3l01"],
+        "فتجرى|iv": ["ف@أَجْرَى","ف@جري","FA@f3l04"],
+        "فتجري|imperfect": ["ف@جَرَى","ف@جري","FA@f3l01"],
+        "فتجري|iv": ["ف@أَجْرَى","ف@جري","FA@f3l04"],
+        "فتجريه|iv": ["ف@أَجْرَى@ه","ف@جري@ه","FA@f3l04@DMT"],
+        "فتجريها|iv": ["ف@أَجْرَى@ها","ف@جري@ها","FA@f3l04@DMT"],
+        "لتجري|emphatic": ["ل@جَرَى","ل@جري","lamz@f3l01"],
+        "لتجري|emphatic.iv": ["ل@أَجْرَى","ل@جري","lamz@f3l04"],
+        "لتجري|purpose": ["ل@جَرَى","ل@جري","hrfnsb@f3l01"],
+        "وتجرى|imperfect": ["و@جَرَى","و@جري","WAW@f3l01"],
+        "وتجرى|iv": ["و@أَجْرَى","و@جري","WAW@f3l04"],
+        "وتجرى|iv.passive": ["و@أُجْرِيَ","و@جري","WAW@f3l04pas"],
+        "وتجري|imperfect": ["و@جَرَى","و@جري","WAW@f3l01"],
+        "وتجري|iv": ["و@أَجْرَى","و@جري","WAW@f3l04"],
+        "وتجريه|iv": ["و@أَجْرَى@ه","و@جري@ه","WAW@f3l04@DMT"],
+        "وتجريها|iv": ["و@أَجْرَى@ها","و@جري@ها","WAW@f3l04@DMT"],
+        "وجرين|perfect": ["و@جَرَى","و@جري","WAW@f3l01"],
+        "ولتجري|purpose": ["و@ل@جَرَى","و@ل@جري","WAW@hrfnsb@f3l01"],
+    };
     let manifestPromise, patchPromise;
     const checked = async response => {
         if (!response.ok) throw Error("AAW2 v4 release file unavailable");
@@ -12,12 +45,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-5").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-6").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v5.json" ||
+                    m.selection_patch.file !== "l02-v6.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -71,7 +104,13 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.5") {
+                if (rule.layer === "L02.6") {
+                    const expected = tajri[rule.surface + "|" + rule.form];
+                    const added = ["purpose","emphatic","emphatic.iv"].includes(rule.form);
+                    if (!expected || JSON.stringify(expected) !== JSON.stringify(rule.after) ||
+                        rule.origin !== (added ? "supplement" : "native"))
+                        throw Error("Invalid L02.6 selection");
+                } else if (rule.layer === "L02.5") {
                     const lead = {
                         "الحق":["",""], "فالحق":["ف@","FA@"], "والحق":["و@","WAW@"],
                         "بالحق":["ب@","hrfgrr@"], "وبالحق":["و@ب@","WAW@hrfgrr@"],
@@ -138,11 +177,13 @@
                 }
             }
             const held = new Map();
-            for (const [surface,reason,ordinals] of delta.haqq_held[work.id] || []) {
-                for (const n of ordinals) {
-                    if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count ||
-                        edits.has(n) || held.has(n)) throw Error("Invalid L02.5 review position");
-                    held.set(n,{surface,reason});
+            for (const [id, review] of [["L02.5",delta.haqq_held],["L02.6",delta.tajri_held]]) {
+                for (const [surface,reason,ordinals] of review[work.id] || []) {
+                    for (const n of ordinals) {
+                        if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count ||
+                            edits.has(n) || held.has(n)) throw Error("Invalid " + id + " review position");
+                        held.set(n,{id,surface,reason});
+                    }
                 }
             }
             return {data, edits, held};
@@ -167,8 +208,9 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.5" ? patchSHA :
-                               change.layer === "L02.4" ? priorSHA :
+                           sha256:change.layer === "L02.6" ? patchSHA :
+                               change.layer === "L02.5" ? priorSHA :
+                               change.layer === "L02.4" ? "9ed27864aee0c9f35b53eaecf80c501be4f2ee4e1aa74c19843ebd30ad663b4a" :
                                change.layer === "L02.3" ? "e29bda4330c23861ee7b4796904c5c3e512b22d7280975ae124757ffb19c9cb3" :
                                change.layer === "L02.2" ? "34dc2e0cec3ed536473afe4f87a23e21b184efb7f9bb202cd7b2a0873253b23c" : "636c12ed5a07ce142acd19382ac3fe8008869f613372012b2d1818d2e2974fdc",
                            original:lexical(before)}};

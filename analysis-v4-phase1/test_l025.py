@@ -80,8 +80,7 @@ class Haqq(TestCase):
         d, prev = json.loads(raw), json.loads(parent)
         self.assertEqual(l02.digest(parent),rule.PRIOR)
         self.assertEqual(d["parent_patch_sha256"],rule.PRIOR)
-        self.assertEqual(l02.digest(raw),m["selection_patch"]["sha256"])
-        self.assertEqual(m["effective_version"],rule.VERSION)
+        self.assertEqual(l02.digest(raw),m["selection_patch"]["history"]["l02-v5.json"])
         self.assertEqual(d["version"],rule.VERSION)
         self.assertEqual(d["changes"][:len(prev["changes"])],prev["changes"])
         for attr in prev.keys()-{"parent_patch_sha256","changes","version","works","totals"}:
