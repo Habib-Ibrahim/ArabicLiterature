@@ -142,8 +142,7 @@ class TemporalParticles(unittest.TestCase):
     def test_cumulative(self):
         cfg = json.loads((HERE / "manifest.json").read_bytes())
         m,d = cfg["selection_patch"],self.patch
-        self.assertEqual(cfg["effective_version"],rule.VERSION)
-        self.assertEqual(m["sha256"],l02.digest(self.raw))
+        self.assertEqual(m["history"]["l02-v10.json"],l02.digest(self.raw))
         self.assertEqual(m["idh_review_sha256"],rule.LEDGER_SHA)
         self.assertEqual(m["idh_totals"],d["idh_totals"])
         self.assertEqual(d["version"],rule.VERSION)
@@ -162,7 +161,7 @@ class TemporalParticles(unittest.TestCase):
             self.assertEqual(len(ords),len(set(ords)),w)
         for k,added in {"changed":950,"checked":1268,"native":421,"supplement":529,"filled":0,"context":950}.items():
             self.assertEqual(d["totals"][k]-prev["totals"][k],added)
-        self.assertEqual(m["changed_tokens"],135784)
+        self.assertEqual(d["totals"]["changed"],135784)
         self.assertEqual(m["effective_annotated_tokens"],27850122)
 
 

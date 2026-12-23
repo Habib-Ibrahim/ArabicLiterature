@@ -2,9 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.10";
-    const patchSHA = "2aecf311601fc3e32a62911b49d2e7f4a0d526927776f22bf01dbcb9a266c28b";
-    const priorSHA = "1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622";
+    const version = "4.0-phase1+L02.11";
+    const patchSHA = "5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153";
+    const priorSHA = "2aecf311601fc3e32a62911b49d2e7f4a0d526927776f22bf01dbcb9a266c28b";
     // Frozen forms for this edition. The full patch is also verified by digest.
     const tajri = {
         "تجرى|imperfect": ["جَرَى","جري","f3l01"],
@@ -133,6 +133,61 @@
         return {references:rows.map(row => row[1]), comparison, role, reason, alternative,
                 explanation:delta.idh_reasons[reason], matched:workId !== mushaf};
     }
+    const tenRules = {
+        "أعلم|ten.AE": ["AE","native",["أَعْلَمُ","علم","adjcmpsup"],[["عَلَّمَ","علم","f3l02"]]],
+        "أعلم|ten.AV": ["AV","native",["عَلِمَ","علم","f3l01"],[["عَلَّمَ","علم","f3l02"]]],
+        "ألا|ten.AL": ["AL","supplement",["أَنْ@لَا","أنّ@لا","hrfinna@hrfnaf"],[["أَن@لَا","أن@لا","hrfnsb@hrfnaf"]]],
+        "ألا|ten.AQ": ["AQ","native",["أَ@لَا","أ@لا","hrfstf@hrfnaf"],[["أَن@لَا","أن@لا","hrfnsb@hrfnaf"]]],
+        "ألا|ten.AT": ["AT","native",["أَلَا","ألا","hrftnbh"],[["أَن@لَا","أن@لا","hrfnsb@hrfnaf"]]],
+        "ألا|ten.PH": ["PH","supplement",["أَنْ@لَا","أن@لا","hrftfsr@hrfjzm"],[["أَن@لَا","أن@لا","hrfnsb@hrfnaf"]]],
+        "أمة|ten.UM": ["UM","native",["أُمَّة","أمم","ismfemplutak"],[["أَمَة","أمو","ismfemplutak"]]],
+        "أن|ten.AA": ["AA","native",["أَن","أن","hrfnsb"],[["أَنَّ","أنّ","hrfinna"]]],
+        "أن|ten.AH": ["AH","native",["أَنَّ","أنّ","hrfinna"],[["أَن","أن","hrfnsb"]]],
+        "أن|ten.AP": ["AP","supplement",["أَنْ","أن","hrfmas"],[["أَن","أن","hrfnsb"],["أَنَّ","أنّ","hrfinna"]]],
+        "أن|ten.AZ": ["AZ","supplement",["أَنْ","أن","particle"],[["أَن","أن","hrfnsb"]]],
+        "أن|ten.EX": ["EX","supplement",["أَنْ","أن","hrftfsr"],[["أَن","أن","hrfnsb"],["أَنَّ","أنّ","hrfinna"]]],
+        "أن|ten.LI": ["LI","supplement",["أَنْ","أنّ","hrfinna"],[["أَنَّ","أنّ","hrfinna"],["أَن","أن","hrfnsb"]]],
+        "بعد|ten.BD": ["BD","native",["بُعْد","بعد","ismmas1"],[["بَعْد","بعد","zrfzam"]]],
+        "بعد|ten.BT": ["BT","native",["بَعْد","بعد","zrfzam"],[["بُعْد","بعد","ismmas1"]]],
+        "فلما|ten.LT": ["LT","native",["ف@لَمَّا","ف@لمّا","FA@zrfzam"],[["فِلْم","فلم","ismfor"]]],
+        "قبل|ten.QD": ["QD","supplement",["قِبَل","قبل","zrfmak"],[["قَبْل","قبل","zrfzam"]]],
+        "قبل|ten.QF": ["QF","native",["قُبُل","قبل","ismori"],[["قَبَل","قبل","ismori"]]],
+        "قبل|ten.QP": ["QP","native",["قِبَل","قبل","ismori"],[["قَبِلَ","قبل","f3l01"],["قَبْل","قبل","zrfzam"]]],
+        "قبل|ten.QT": ["QT","native",["قَبْل","قبل","zrfzam"],[["قَبَل","قبل","ismori"]]],
+        "قبلهم|ten.QH": ["QH","native",["قَبْل@هم","قبل@هم","zrfzam@DMT"],[["قَبَل@هم","قبل@هم","ismori@DMT"],["قَبِلَ@هم","قبل@هم","f3l01@DMT"]]],
+        "لما|ten.LB": ["LB","supplement",["ل@مَا","ل@ما","lamibt@ismwsl"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+        "لما|ten.LD": ["LD","supplement",["ل@مَا","ل@ما","hrfgrr@hrfmas"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+        "لما|ten.LJ": ["LJ","native",["لَمَّا","لم","hrfjzm"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+        "لما|ten.LM": ["LM","supplement",["ل@مَا","ل@ما","hrfgrr@hrfmas"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+        "لما|ten.LP": ["LP","native",["ل@مَا","ل@ما","hrfgrr@ismwsl"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+        "لما|ten.LR": ["LR","supplement",["لَمَّا","لمّا","hrfexc"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+        "لما|ten.LT": ["LT","native",["لَمَّا","لمّا","zrfzam"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+        "لما|ten.LZ": ["LZ","supplement",["ل@مَا","ل@ما","lamz@ismwsl"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+        "لما|ten.VN": ["VN","supplement",["لَمّ","لمم","ismmas1"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+        "ما|ten.MM": ["MM","supplement",["مَا","ما","hrfmas"],[["مَا","ما","ismstfh"]]],
+        "ما|ten.MR": ["MR","native",["مَا","ما","ismwsl"],[["مَا","ما","ismstfh"]]],
+        "ولكن|ten.WK": ["WK","native",["و@لَكِنَّ","و@لكنّ","WAW@hrfinna"],[["و@لَكِنْ","و@لكن","WAW@hrfwsl"],["و@لَكَن","و@لكن","WAW@ismmas1"],["و@لَكَن","و@لكن","WAW@ismtak"]]],
+        "ولكن|ten.WL": ["WL","native",["و@لَكِنْ","و@لكن","WAW@hrfwsl"],[["و@لَكَن","و@لكن","WAW@ismmas1"],["و@لَكَن","و@لكن","WAW@ismtak"]]],
+        "ولما|ten.LJ": ["LJ","native",["و@لَمَّا","و@لم","WAW@hrfjzm"],[["أَوْلَمَ","ولم","f3l04"]]],
+        "ولما|ten.LP": ["LP","native",["و@ل@مَا","و@ل@ما","WAW@hrfgrr@ismwsl"],[["أَوْلَمَ","ولم","f3l04"]]],
+        "ولما|ten.LT": ["LT","native",["و@لَمَّا","و@لمّا","WAW@zrfzam"],[["أَوْلَمَ","ولم","f3l04"]]],
+    };
+    function tenEvidence(delta, workId, n, surface, roleExpected) {
+        const ids = workId === mushaf ? [n] : delta.ten_verses[workId]?.[n];
+        if (!ids?.length) throw Error("Missing L02.11 evidence");
+        const rows = ids.map(id => delta.ten_review[id]);
+        for (const row of rows) {
+            if (!row || row[0] !== surface || (roleExpected && row[3] !== roleExpected) ||
+                !delta.ten_labels[row[3]] || (row[5] && !delta.ten_labels[row[5]]) ||
+                !/^\d+:\d+:\d+$/.test(row[1]) || !delta.ten_reasons[row[4]] ||
+                JSON.stringify(row.slice(2)) !== JSON.stringify(rows[0].slice(2)))
+                throw Error("Inconsistent L02.11 evidence");
+        }
+        const [, , comparison, role, reason, alternative] = rows[0];
+        return {references:rows.map(row => row[1]), comparison, role, reason, alternative,
+                label:delta.ten_labels[role], alternativeLabel:delta.ten_labels[alternative],
+                explanation:delta.ten_reasons[reason], matched:workId !== mushaf};
+    }
     let manifestPromise, patchPromise;
     const checked = async response => {
         if (!response.ok) throw Error("AAW2 v4 release file unavailable");
@@ -140,12 +195,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-10").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-11").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v10.json" ||
+                    m.selection_patch.file !== "l02-v11.json" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -199,7 +254,12 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.10") {
+                if (rule.layer === "L02.11") {
+                    const item = tenRules[rule.surface+"|"+rule.form];
+                    if (!item || rule.origin !== item[1] || JSON.stringify(rule.after) !== JSON.stringify(item[2]) ||
+                        !item[3].some(before => JSON.stringify(rule.before) === JSON.stringify(before)))
+                        throw Error("Invalid L02.11 selection");
+                } else if (rule.layer === "L02.10") {
                     const item = idhRules[rule.surface+"|"+rule.form];
                     if (!item || rule.origin !== item[1] || JSON.stringify(rule.after) !== JSON.stringify(item[2]) ||
                         !item[3].some(before => JSON.stringify(rule.before) === JSON.stringify(before)))
@@ -298,7 +358,9 @@
                     if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || edits.has(n) ||
                         JSON.stringify(rule.before) !== JSON.stringify(before))
                         throw Error("L02 prior reading mismatch");
-                    const evidence = rule.layer === "L02.10"
+                    const evidence = rule.layer === "L02.11"
+                        ? tenEvidence(delta,work.id,n,rule.surface,tenRules[rule.surface+"|"+rule.form][0]) :
+                        rule.layer === "L02.10"
                         ? idhEvidence(delta,work.id,n,rule.surface,idhRules[rule.surface+"|"+rule.form][0]) :
                         rule.layer === "L02.9"
                         ? laEvidence(delta,work.id,n,rule.surface,laRules[rule.surface+"|"+rule.form][0]) :
@@ -336,7 +398,7 @@
                 if (!expected || evidence.role === "PRO" ||
                     JSON.stringify(data.analysis_table[data.selected[n-1]]) !== JSON.stringify(expected))
                     throw Error("Unexpected retained L02.9 reading");
-                contexts.set(n,{id:"L02.9",surface,evidence,sha256:priorSHA});
+                contexts.set(n,{id:"L02.9",surface,evidence,sha256:"1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622"});
             }
             const occasions = source ? delta.idh_review : delta.idh_verses[work.id];
             for (const [k, match] of Object.entries(occasions || {})) {
@@ -355,7 +417,24 @@
                     evidence.role === "ANS" && surface === "فإذا" ? ["ف@إِذًا","ف@إذا","FA@hrfjwb"] : null;
                 if (!expected || JSON.stringify(data.analysis_table[data.selected[n-1]]) !== JSON.stringify(expected))
                     throw Error("Unexpected retained L02.10 reading");
-                contexts.set(n,{id:"L02.10",surface,evidence,sha256:patchSHA});
+                contexts.set(n,{id:"L02.10",surface,evidence,sha256:priorSHA});
+            }
+            const aligned = source ? delta.ten_review : delta.ten_verses[work.id];
+            for (const [k, match] of Object.entries(aligned || {})) {
+                const n = Number(k);
+                if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || held.has(n) || contexts.has(n))
+                    throw Error("Invalid L02.11 position");
+                if (edits.has(n)) {
+                    if (edits.get(n).layer !== "L02.11") throw Error("Overlapping L02.11 position");
+                    continue;
+                }
+                const surface = (source ? match : delta.ten_review[match[0]])[0];
+                const evidence = tenEvidence(delta,work.id,n,surface);
+                const expected = delta.ten_retained[surface+"|"+evidence.role];
+                const selected = data.analysis_table[data.selected[n-1]];
+                if (!expected?.some(t => JSON.stringify(t) === JSON.stringify(selected)))
+                    throw Error("Unexpected retained L02.11 reading");
+                contexts.set(n,{id:"L02.11",surface,evidence,sha256:patchSHA});
             }
             return {data, edits, held, contexts};
         })().catch(error => { cache.delete(work.id); throw error; });
@@ -379,8 +458,9 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.10" ? patchSHA :
-                               change.layer === "L02.9" ? priorSHA :
+                           sha256:change.layer === "L02.11" ? patchSHA :
+                               change.layer === "L02.10" ? priorSHA :
+                               change.layer === "L02.9" ? "1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622" :
                                change.layer === "L02.8" ? "237a9dea200a550a43fcfb54f3d32f62cf9a15a77d984dacb1cbb38daca62c4c" :
                                change.layer === "L02.7" ? "043ee8000b488fb048f852815d50e8b4fe2b8a3dd1dae651a0c8e54386173d1b" :
                                change.layer === "L02.6" ? "c6408d1ebe22a404b21525e19876d2c9ab0bea2b0db6ba4634ab70d8ec326d85" :

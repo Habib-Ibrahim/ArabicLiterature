@@ -1,9 +1,9 @@
-"""L02.1 through cumulative L02.10 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.11 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v10.json ArabicLiterature-v4-phase1.zip revised.zip
-Rebuild L02.10 with the L02.9 parent, l0210.py and l0210-review.json.
-    python l0210.py SITE_ROOT rebuilt.json
+    python l02.py apply l02-v11.json ArabicLiterature-v4-phase1.zip revised.zip
+Rebuild L02.11 with the L02.10 parent, l0211.py and l0211-review.json.
+    python l0211.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
     python l02.py build SITE_ROOT l02-context.json rebuilt-v1.json
 The native selection, its candidate list, and the surface remain recoverable.
@@ -289,6 +289,48 @@ IDH = {
 }
 
 
+# Accepted transitions for the twelve spellings in L02.11.
+TEN = {
+    "أعلم|ten.AE": ["AE","native",["أَعْلَمُ","علم","adjcmpsup"],[["عَلَّمَ","علم","f3l02"]]],
+    "أعلم|ten.AV": ["AV","native",["عَلِمَ","علم","f3l01"],[["عَلَّمَ","علم","f3l02"]]],
+    "ألا|ten.AL": ["AL","supplement",["أَنْ@لَا","أنّ@لا","hrfinna@hrfnaf"],[["أَن@لَا","أن@لا","hrfnsb@hrfnaf"]]],
+    "ألا|ten.AQ": ["AQ","native",["أَ@لَا","أ@لا","hrfstf@hrfnaf"],[["أَن@لَا","أن@لا","hrfnsb@hrfnaf"]]],
+    "ألا|ten.AT": ["AT","native",["أَلَا","ألا","hrftnbh"],[["أَن@لَا","أن@لا","hrfnsb@hrfnaf"]]],
+    "ألا|ten.PH": ["PH","supplement",["أَنْ@لَا","أن@لا","hrftfsr@hrfjzm"],[["أَن@لَا","أن@لا","hrfnsb@hrfnaf"]]],
+    "أمة|ten.UM": ["UM","native",["أُمَّة","أمم","ismfemplutak"],[["أَمَة","أمو","ismfemplutak"]]],
+    "أن|ten.AA": ["AA","native",["أَن","أن","hrfnsb"],[["أَنَّ","أنّ","hrfinna"]]],
+    "أن|ten.AH": ["AH","native",["أَنَّ","أنّ","hrfinna"],[["أَن","أن","hrfnsb"]]],
+    "أن|ten.AP": ["AP","supplement",["أَنْ","أن","hrfmas"],[["أَن","أن","hrfnsb"],["أَنَّ","أنّ","hrfinna"]]],
+    "أن|ten.AZ": ["AZ","supplement",["أَنْ","أن","particle"],[["أَن","أن","hrfnsb"]]],
+    "أن|ten.EX": ["EX","supplement",["أَنْ","أن","hrftfsr"],[["أَن","أن","hrfnsb"],["أَنَّ","أنّ","hrfinna"]]],
+    "أن|ten.LI": ["LI","supplement",["أَنْ","أنّ","hrfinna"],[["أَنَّ","أنّ","hrfinna"],["أَن","أن","hrfnsb"]]],
+    "بعد|ten.BD": ["BD","native",["بُعْد","بعد","ismmas1"],[["بَعْد","بعد","zrfzam"]]],
+    "بعد|ten.BT": ["BT","native",["بَعْد","بعد","zrfzam"],[["بُعْد","بعد","ismmas1"]]],
+    "فلما|ten.LT": ["LT","native",["ف@لَمَّا","ف@لمّا","FA@zrfzam"],[["فِلْم","فلم","ismfor"]]],
+    "قبل|ten.QD": ["QD","supplement",["قِبَل","قبل","zrfmak"],[["قَبْل","قبل","zrfzam"]]],
+    "قبل|ten.QF": ["QF","native",["قُبُل","قبل","ismori"],[["قَبَل","قبل","ismori"]]],
+    "قبل|ten.QP": ["QP","native",["قِبَل","قبل","ismori"],[["قَبِلَ","قبل","f3l01"],["قَبْل","قبل","zrfzam"]]],
+    "قبل|ten.QT": ["QT","native",["قَبْل","قبل","zrfzam"],[["قَبَل","قبل","ismori"]]],
+    "قبلهم|ten.QH": ["QH","native",["قَبْل@هم","قبل@هم","zrfzam@DMT"],[["قَبَل@هم","قبل@هم","ismori@DMT"],["قَبِلَ@هم","قبل@هم","f3l01@DMT"]]],
+    "لما|ten.LB": ["LB","supplement",["ل@مَا","ل@ما","lamibt@ismwsl"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+    "لما|ten.LD": ["LD","supplement",["ل@مَا","ل@ما","hrfgrr@hrfmas"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+    "لما|ten.LJ": ["LJ","native",["لَمَّا","لم","hrfjzm"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+    "لما|ten.LM": ["LM","supplement",["ل@مَا","ل@ما","hrfgrr@hrfmas"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+    "لما|ten.LP": ["LP","native",["ل@مَا","ل@ما","hrfgrr@ismwsl"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+    "لما|ten.LR": ["LR","supplement",["لَمَّا","لمّا","hrfexc"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+    "لما|ten.LT": ["LT","native",["لَمَّا","لمّا","zrfzam"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+    "لما|ten.LZ": ["LZ","supplement",["ل@مَا","ل@ما","lamz@ismwsl"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+    "لما|ten.VN": ["VN","supplement",["لَمّ","لمم","ismmas1"],[["ل@ما","ل@ما","hrfgrr@MA"]]],
+    "ما|ten.MM": ["MM","supplement",["مَا","ما","hrfmas"],[["مَا","ما","ismstfh"]]],
+    "ما|ten.MR": ["MR","native",["مَا","ما","ismwsl"],[["مَا","ما","ismstfh"]]],
+    "ولكن|ten.WK": ["WK","native",["و@لَكِنَّ","و@لكنّ","WAW@hrfinna"],[["و@لَكِنْ","و@لكن","WAW@hrfwsl"],["و@لَكَن","و@لكن","WAW@ismmas1"],["و@لَكَن","و@لكن","WAW@ismtak"]]],
+    "ولكن|ten.WL": ["WL","native",["و@لَكِنْ","و@لكن","WAW@hrfwsl"],[["و@لَكَن","و@لكن","WAW@ismmas1"],["و@لَكَن","و@لكن","WAW@ismtak"]]],
+    "ولما|ten.LJ": ["LJ","native",["و@لَمَّا","و@لم","WAW@hrfjzm"],[["أَوْلَمَ","ولم","f3l04"]]],
+    "ولما|ten.LP": ["LP","native",["و@ل@مَا","و@ل@ما","WAW@hrfgrr@ismwsl"],[["أَوْلَمَ","ولم","f3l04"]]],
+    "ولما|ten.LT": ["LT","native",["و@لَمَّا","و@لمّا","WAW@zrfzam"],[["أَوْلَمَ","ولم","f3l04"]]],
+}
+
+
 def apply_work(data, changes, groups):
     st = data["analysis_table"]
     selected = data["selected"]
@@ -298,7 +340,11 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.10":
+        if rule.get("layer") == "L02.11":
+            item = TEN.get(rule["surface"] + "|" + rule["form"])
+            require(item and rule["origin"] == item[1] and new == tuple(item[2])
+                    and rule["before"] in item[3], "Wrong L02.11 reading or prefix")
+        elif rule.get("layer") == "L02.10":
             item = IDH.get(rule["surface"] + "|" + rule["form"])
             require(item and rule["origin"] == item[1] and new == tuple(item[2])
                     and rule["before"] in item[3], "Wrong L02.10 reading or prefix")
@@ -415,6 +461,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.8": ("l02-v8.json","237a9dea200a550a43fcfb54f3d32f62cf9a15a77d984dacb1cbb38daca62c4c"),
         "4.0-phase1+L02.9": ("l02-v9.json","1c7e6be8954946e6ad8b5f974d6a408e30b9c8289e185e288bdd2cfa9cc99622"),
         "4.0-phase1+L02.10": ("l02-v10.json","2aecf311601fc3e32a62911b49d2e7f4a0d526927776f22bf01dbcb9a266c28b"),
+        "4.0-phase1+L02.11": ("l02-v11.json","5fc7f371ac5c21dbbda0f135c06447ea65a82f3054a050665318aa781a4cc153"),
     }
     require(version in releases, "Unknown L02 version")
     filename, expected = releases[version]
@@ -550,6 +597,16 @@ def apply(delta, base, dest):
                           "The comparison uses Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
                           "(https://corpus.quran.com/).\n"
                           "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.10.md\n")
+            if "ten_totals" in patch:
+                stats = patch["ten_totals"]
+                notes += (f"\nL02.11 revises {stats['changed']:,} readings across twelve spellings. "
+                          f"This includes {stats['mushaf']} Muṣḥaf readings and {stats['verse_matches']} exact "
+                          "full-verse matches in other works. Generic standalone MA is excluded. "
+                          "See ten_review for position-level decisions and ten_labels for Arabic labels. "
+                          "Look up the explanation in ten_reasons and external matches in ten_verses. "
+                          "The comparison uses Quranic Arabic Corpus, morphology v0.4 © 2011 Kais Dukes "
+                          "(https://corpus.quran.com/).\n"
+                          "See https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.11.md\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")
