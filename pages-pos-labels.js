@@ -6,7 +6,7 @@
     function mainSegment(lemmas, roots, tags, evidence = null) {
         // Treat a particle as the host only for the exact combinations below.
         if (tags.length === lemmas.length && tags.length === roots.length) {
-            if (evidence?.family === "edition18") {
+            if (evidence?.family === "edition18" || evidence?.family === "edition19") {
                 const i = evidence.role === "MaLam" ? tags.indexOf("ismstfh") :
                     evidence.role === "Kullama" ? tags.indexOf("ismori") :
                     tags.findLastIndex(t => !["DMT","nountwk"].includes(t));
@@ -134,6 +134,13 @@
                 if (tag === "ismorm" && role === "Ulu") return "ملحق بجمع المذكر السالم";
                 if (tag === "particle") return ({Exhort:"حرف تحضيض",InitialHatta:"حَتَّى الابتدائية",Kaffa:"ما الكافّة",MaExtra:"ما الزائدة للتوكيد"})[role] || "لام مفتوحة";
                 if (tag === "DMT" && role === "Laday") return "ياء المتكلم في محل جر بالإضافة";
+            } else if (evidence?.family === "edition19") {
+                const role = evidence.role;
+                if (tag === "particle") return ({Way:"كلمة تعجب وتنبيه",Law:"لام جواب لو",Result:"لام الجواب",Sworn:"لام التوكيد"})[role] || "أداة";
+                if (tag === "DMT" && role === "Extend") return "نون الوقاية وياء المتكلم المحذوفة في محل نصب";
+                if (tag === "DMT" && role === "Wail") return "ياء المتكلم المنقلبة ألفًا في النداء";
+                if (tag === "DMT" && role === "Return") return "ياء المتكلم المحذوفة في محل جر بالإضافة";
+                if (tag === "adjective" && role === "Green") return "صفة من اِدْهَامَّ على وزن اِفْعَالَّ";
             } else if (evidence?.family !== "dual") return null;
             if (tag.startsWith("f3l")) {
                 const tense = {PERF:"فعل ماضٍ",IMPF:"فعل مضارع",IMPV:"فعل أمر"}[evidence.verb];
