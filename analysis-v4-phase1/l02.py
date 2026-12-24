@@ -1,7 +1,7 @@
-"""L02.1 through cumulative L02.22 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.23 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v22.json.gz ArabicLiterature-v4-phase1.zip revised.zip
+    python l02.py apply l02-v23.json.gz ArabicLiterature-v4-phase1.zip revised.zip
 Rebuild L02.16 with the L02.15 parent, l0216.py and l0216-review.json.
     python l0216.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
@@ -472,10 +472,10 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") == "L02.22":
+        if rule.get("layer") in ("L02.22", "L02.23"):
             require(data["work_id"] == "openiti_7aa5668ae4b76417864ba51f" and len(new)==3 and
                     len({x.count("@") for x in new})==1 and all(all(x.split("@")) for x in new) and
-                    rule["origin"] in ("native","supplement"), "Invalid L02.22 reading")
+                    rule["origin"] in ("native","supplement"), "Invalid " + rule["layer"] + " reading")
         elif rule.get("layer") == "L02.21":
             require(data["work_id"] == "openiti_7aa5668ae4b76417864ba51f" and len(new)==3 and
                     len({x.count("@") for x in new})==1 and all(all(x.split("@")) for x in new) and
@@ -642,6 +642,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.13": ("l02-v13.json","cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728"),
         "4.0-phase1+L02.14": ("l02-v14.json","a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d"),
         "4.0-phase1+L02.15": ("l02-v15.json","519c47fe960033fee3dad53b0ca061422cfe79418bb7c7e809a680939d820f9c"),
+        "4.0-phase1+L02.23": ("l02-v23.json","a3a39dfda2976c10237c6de8ee01c5607236e46f58014dc48a3a32d01a974b52"),
         "4.0-phase1+L02.22": ("l02-v22.json","bf252fa20d39478cbe9c6b22898ad2fb97d50c06171f6172c3d306164e7af4a3"),
         "4.0-phase1+L02.21": ("l02-v21.json","17255dc741668ce283ee728a3c98dd925d1c3251d1aa21cfe59b1ec3aaadb6ff"),
         "4.0-phase1+L02.20": ("l02-v20.json","fa84ab33b807e0ed55f88f5c0b66a9befdb4f0db310d34419c2fb8cb08c2287b"),
@@ -866,6 +867,11 @@ def apply(delta, base, dest):
                           "Of all 77,797 reader tokens, 185 still require review. "
                           "The engine and model are unchanged.\n"
                           "https://habib-ibrahim.github.io/ArabicLiterature/mushaf-22.html\n")
+            if "review23_totals" in patch:
+                notes += ("\nL02.23 reviewed 92 queued positions and 22 parallels from the Muṣḥaf. "
+                          "We changed 105 selections and retained nine. The queue contains 93 positions. "
+                          "The comparison covers 77,797 reader tokens. The model remains unchanged.\n"
+                          "https://habib-ibrahim.github.io/ArabicLiterature/mushaf-23.html\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

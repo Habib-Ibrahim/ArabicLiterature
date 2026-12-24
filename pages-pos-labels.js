@@ -6,7 +6,7 @@
     function mainSegment(lemmas, roots, tags, evidence = null) {
         // Treat a particle as the host only for the exact combinations below.
         if (tags.length === lemmas.length && tags.length === roots.length) {
-            if (evidence?.family === "edition22") {
+            if (["edition22", "edition23"].includes(evidence?.family)) {
                 const i = tags.findLastIndex(t => !["DMT","particle","nountwk"].includes(t));
                 if (i>=0) return {lemma:lemmas[i],root:roots[i],pos:tags[i]};
                 if (tags.length===1) return {lemma:lemmas[0],root:roots[0],pos:tags[0]};
@@ -204,6 +204,24 @@
                 if (tag === "nida" && role === "Address") return "أيّ منادى والهاء للتنبيه";
                 if (tag === "adjfe33il") return "صيغة مبالغة على وزن فِعِّيل";
                 if (tag === "adjnis" && role === "Samiri") return "نسبة مستعملة عَلَمًا في النداء";
+            } else if (evidence?.family === "edition23") {
+                const role = evidence.role;
+                if (tag === "hrfnsb" && role === "Obey") return "لام التعليل، والفعل منصوب بأن مضمرة";
+                if (tag === "noun" && role === "Kaayyin") return "اسم مبنيّ للتكثير بمعنى كم الخبرية";
+                if (tag === "noun" && role === "Bond") return "اسم منصوب مفعول به";
+                if (tag === "ismori" && role === "Maturity") return "اسم يدلّ على بلوغ القوّة، وهو مضاف";
+                if (tag === "ismori" && role === "Hasha") return "اسم بمعنى التنزيه";
+                if (tag === "ismori" && role === "Other") return "اسم في موضع نعت منصوب وهو مضاف";
+                if (tag === "ismori" && role === "AnyForm") return "اسم مبهم مجرور بفي، وهو مضاف";
+                if (tag === "ismshrt" && role === "However") return "اسم شرط غير جازم يفيد الكيفية";
+                if (tag === "ismshrt" && role === "Whichever") return "اسم شرط جازم في محل نصب مفعول به";
+                if (tag === "nida" && role === "Address") return "أيّ منادى والهاء للتنبيه";
+                if (tag === "adjspl") return role === "Good" ? "صفة مستعملة استعمال الاسم" : "صفة";
+                if (tag === "adjaf3al") return "اسم تفضيل";
+                if (tag === "ismnty") return "اسم مرّة";
+                if (tag === "ismjm3") return "اسم جنس جمعي";
+                if (tag === "ismmas1" && ["Shoving","Seizing","Gaze","Passing"].includes(role))
+                    return "مصدر منصوب على المفعول المطلق";
             } else if (evidence?.family !== "dual") return null;
             if (tag.startsWith("f3l")) {
                 const tense = {PERF:"فعل ماضٍ",IMPF:"فعل مضارع",IMPV:"فعل أمر"}[evidence.verb];

@@ -86,7 +86,7 @@
                 if (phase1.patch) {
                     const active = JSON.stringify(triple(phase1.reading));
                     const inPool = candidates.some(c => JSON.stringify(c) === active);
-                    if (!["L02.1","L02.2","L02.3","L02.4","L02.5","L02.6","L02.7","L02.8","L02.9","L02.10","L02.11","L02.12","L02.13","L02.14","L02.15","L02.16","L02.17","L02.18","L02.19","L02.20","L02.21","L02.22"].includes(phase1.patch.id) ||
+                    if (!["L02.1","L02.2","L02.3","L02.4","L02.5","L02.6","L02.7","L02.8","L02.9","L02.10","L02.11","L02.12","L02.13","L02.14","L02.15","L02.16","L02.17","L02.18","L02.19","L02.20","L02.21","L02.22","L02.23"].includes(phase1.patch.id) ||
                         phase1.patch.origin !== (inPool ? "native" : "supplement"))
                         throw Error("L02 selection provenance mismatch");
                 }
