@@ -106,12 +106,12 @@
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
             const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.20";
+            const revised = data.phase1.version === "4.0-phase1+L02.21";
             const edit = data.phase1.patch || data.phase1.classification;
             const la = edit?.id === "L02.9" ? edit.evidence : null;
-            const ranked = ["L02.11","L02.12","L02.13","L02.14","L02.15","L02.16","L02.17","L02.18","L02.19","L02.20"].includes(edit?.id) ? edit.evidence : null;
+            const ranked = ["L02.11","L02.12","L02.13","L02.14","L02.15","L02.16","L02.17","L02.18","L02.19","L02.20","L02.21"].includes(edit?.id) ? edit.evidence : null;
             const idh = edit?.id === "L02.10" ? edit.evidence : null;
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.20" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, ranked || idh || la);
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.21" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, ranked || idh || la);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";

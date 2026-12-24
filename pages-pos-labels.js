@@ -6,6 +6,11 @@
     function mainSegment(lemmas, roots, tags, evidence = null) {
         // Treat a particle as the host only for the exact combinations below.
         if (tags.length === lemmas.length && tags.length === roots.length) {
+            if (evidence?.family === "edition21") {
+                const host = {Kullama:"ismori",AsIf:"hrfinna",Restrict:"hrfinna",AnyTerm:"ismshrt",Because:"hrfgrr"}[evidence.role];
+                const i = host ? tags.indexOf(host) : tags.length-1;
+                if (i>=0) return {lemma:lemmas[i],root:roots[i],pos:tags[i]};
+            }
             if (evidence?.family === "edition20") {
                 const host = {Extra:"hrfsrt",Condition:"hrfsrt",Praise:"f3lirr",Block:"hrfinna",
                               Rub:"hrfgrr",LightAn:"hrfinna"}[evidence.role];
@@ -162,6 +167,14 @@
                 if (tag === "hrfwsl" && role === "I") return "حرف استدراك";
                 if (tag === "ismf3l") return "اسم فعل أمر";
                 if (tag === "f3lirr" && role === "Bring") return "فعل أمر جامد";
+            } else if (evidence?.family === "edition21") {
+                const role = evidence.role;
+                if (tag === "particle") return ["AsIf","Restrict"].includes(role) ? "ما الكافّة" : "ما الزائدة للتوكيد";
+                if (tag === "noun" && role === "Wonder") return "ما التعجّبية، نكرة تامّة";
+                if (tag === "adjective" && ["Chosen","People"].includes(role)) return "صفة مشبّهة على وزن فَيْعِل";
+                if (tag === "ismori" && ["Welfare","Ear"].includes(role)) return "اسم يدل على الخير مقابل الشر";
+                if (tag === "adjfa3l" && role === "Peace") return "صفة مشبّهة على وزن فَعْل";
+                if (tag === "hrfmas" && ["Kullama","Ability","Until","Duration"].includes(role)) return "ما المصدرية الظرفية";
             } else if (evidence?.family !== "dual") return null;
             if (tag.startsWith("f3l")) {
                 const tense = {PERF:"فعل ماضٍ",IMPF:"فعل مضارع",IMPV:"فعل أمر"}[evidence.verb];
