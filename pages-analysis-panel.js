@@ -85,6 +85,33 @@
         return row;
     }
 
+    let priorities;
+    async function priority(work,token,legacy) {
+        if(work.id!==lisanWork || work.source_sha256!=="34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d" ||
+           legacy.form || legacy.preference) return null;
+        if(!priorities) priorities=fetch("./analysis-lisan/L03.2/reader.json.gz").then(async response=>{
+            if(!response.ok) throw Error("Lisān review unavailable");
+            let bytes=new Uint8Array(await response.arrayBuffer());
+            if(bytes[0]===31 && bytes[1]===139)
+                bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+            const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+            if(digest!=="632b888b5c496cae68b178ef0ee6f97eaa5ebcdea264eceafab8421a21306134")throw Error("Lisān review version mismatch");
+            const data=JSON.parse(new TextDecoder().decode(bytes));
+            if(data.work!==lisanWork || data.source!==work.source_sha256)throw Error("Lisān edition mismatch");
+            const result=new Map();
+            for(const [ordinal,rank,v,rule] of data.ids) {
+                const [,surface,prior]=data.summary[rank-1];
+                result.set(data.work+".w"+String(ordinal).padStart(8,"0"),
+                  {ordinal,surface,prior,edition:"L03.2",reason:data.notes[rule],rule,after:v?data.readings[v].slice(1):null});
+            }
+            return result;
+        }).catch(error=>{priorities=undefined;throw error;});
+        const entry=(await priorities).get(token.id);
+        if(!entry) return null;
+        if(entry.surface!==token.surface || entry.prior!==legacy.status)throw Error("Lisān review guard failed");
+        return entry;
+    }
+
     async function read(work, token) {
         const [legacy, v4] = await Promise.allSettled([
             readLegacy(work,token),
@@ -94,7 +121,15 @@
         if (legacy.status === "fulfilled") {
             const result={...legacy.value,phase1};
             if (work.id===lisanWork) {
-                try { result.lisan=await attested(work,token,legacy.value); }
+                try {
+                    if(legacy.value.form || legacy.value.preference) {
+                        result.lisan=await attested(work,token,legacy.value);
+                    } else {
+                        const review=await priority(work,token,legacy.value).catch(()=>{result.lisanUnavailable=true;return null});
+                        if(review && !review.after) result.lisanHold=review;
+                        else result.lisan=review||(token.surface==="حديث"?await attested(work,token,legacy.value):null);
+                    }
+                }
                 catch { result.lisanUnavailable=true; }
             }
             return result;
@@ -120,7 +155,7 @@
                 }
                 const parts = typeof reading.root === "string" ? reading.root.split("@") : [];
                 const tags = typeof reading.pos === "string" ? reading.pos.split("@") : [];
-                const lookups = parts.length === tags.length ? parts.filter((root, i) =>
+                const lookups = !reading.key && parts.length === tags.length ? parts.filter((root, i) =>
                     /^[\u0621-\u064A\u064B-\u065F\u0670]{2,12}$/.test(root) && /^(ism|f3l|adj)/.test(tags[i])) : [];
                 for (const root of new Set(lookups)) {
                     const lookup = document.createElement("a");
@@ -143,7 +178,21 @@
             panel.append(box);
             return box;
         };
-        if (data.lisan) {
+        if (data.lisanHold || data.lisan?.edition==="L03.2") {
+            const entry=data.lisanHold||data.lisan;
+            const [lemma,root,pos]=entry.after||[];
+            const title=entry.after?"Provisional reading · rule-based":"Open question";
+            const key=entry.rule==="Letter"||/ismprs|ismlqb|ismnsb|ismtrb/.test(pos||"");
+            const box=section("Lisān al-ʿArab · L03.2 · "+title,entry.after?[{lemma,root,pos,key}]:[],"No new reading assigned.");
+            box.className=entry.after?"lisan-analysis":"lisan-review";
+            if(key)box.append(document.createTextNode("The root field holds a lookup key for this name or letter."));
+            const note=document.createElement("p");
+            note.lang="ar";note.dir="rtl";note.textContent=entry.reason;
+            const link=document.createElement("a");
+            link.href="./lisan-32.html?token="+entry.ordinal;
+            link.textContent="See this occurrence · "+entry.surface;
+            box.append(note,link);
+        } else if (data.lisan) {
             const entry=data.lisan;
             const [lemma,root,pos]=entry.after;
             const box=section("Lisān al-ʿArab · L03.1 · Contextual reading",[{lemma,root,pos}],"");
@@ -160,9 +209,9 @@
             evidence.textContent=entry.report?"See the construction":"Compare readings · "+entry.article;
             box.append(reason,verse," · ",evidence);
         } else if (data.lisanUnavailable) {
-            section("Lisān al-ʿArab · L03.1",[],"The contextual layer could not be verified. Earlier records follow.");
+            section("Lisān al-ʿArab · L03",[],"The contextual layer could not be verified. Earlier records follow.");
         }
-        if (data.phase1 && !data.lisan) {
+        if (data.phase1 && !data.lisan && !data.lisanHold) {
             const states = {
                 selected: "",
                 unresolved: "No contextual reading selected in AAW2 v4.",

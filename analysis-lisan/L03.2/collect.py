@@ -1,0 +1,84 @@
+"""Collect every L03.2 target from the source edition and original reader analyses."""
+import argparse
+import sys
+import json
+import lzma
+import csv
+from pathlib import Path
+from bisect import bisect_right
+from collections import Counter
+
+HERE=Path(__file__).resolve().parent
+QUEUE='2be460cc02b504a5f625d628b845120f1e01f3a44c4d3bf903114a1172e5616e'
+
+
+def collect(source,site,destination,prior):
+    sys.path.insert(0,str(prior.resolve()))
+    from compare import legacy,ARABIC,physical_lines,passages,read_csv,write_csv,sha,check,WORK,READER
+    manifest=json.loads((prior/'checksums.json').read_bytes())
+    for name in ['next-100.csv','hadith.json','decisions.jsonl','legacy-packs.csv','articles.csv.xz',
+                 'comparison.csv.xz','rebuild.py','compare.py','blank-forms.csv.xz']:
+        check(sha((prior/name).read_bytes())==manifest[name],f'L03.1 file changed {name}')
+    check(manifest['next-100.csv']==QUEUE,'Different queue')
+    targets=list(read_csv(prior/'next-100.csv'))
+    by_word={r['surface']:i for i,r in enumerate(targets,1)}
+    check(len(by_word)==len(targets)==100,'Queue mismatch')
+    excluded={n for n,*_ in json.loads((prior/'hadith.json').read_bytes())['examples']}
+    excluded.update(json.loads(row)['ordinal'] for row in (prior/'decisions.jsonl').read_bytes().splitlines())
+    check(len(excluded)==9601,'Parent decisions')
+    with lzma.open(prior/'articles.csv.xz','rt',encoding='utf-8-sig',newline='') as f:
+        articles=list(csv.DictReader(f))
+    starts=[int(r['line']) for r in articles]
+    with lzma.open(prior/'comparison.csv.xz','rt',encoding='utf-8-sig',newline='') as f:
+        parallels={int(r['ordinal']):r for r in csv.DictReader(f) if r['surface'] in by_word}
+    table,ids,packs=legacy(site)
+    check(packs==[[int(t['start']),int(t['end']),t['git_blob']] for t in read_csv(prior/'legacy-packs.csv')],'Original annotation packs changed')
+    source_lines=physical_lines(source)
+    parts=list(passages(source_lines))
+    n=0
+    rows=[]
+    counts=Counter()
+    first={}
+    for p,(i,page,body) in enumerate(parts):
+        words=ARABIC.findall(body)
+        for j,w in enumerate(words):
+            idx=n+j+1
+            if w not in by_word or idx in excluded:
+                continue
+            rank=by_word[w]
+            earlier=table[ids[idx-1]]
+            status=earlier[3]
+            check(not any(earlier[:3]+earlier[5:8]) and status==targets[rank-1]['legacy_status'],f'Existing record at {idx}')
+            k=bisect_right(starts,i)-1
+            a=articles[k] if k>=0 and int(articles[k]['end_line'])>=i else None
+            before=' '.join(words[max(0,j-8):j])
+            after=' '.join(words[j+1:j+9])
+            prev=' '.join(ARABIC.findall(parts[p-1][2])[-6:]) if not before and p else ''
+            subsequent=' '.join(ARABIC.findall(parts[p+1][2])[:6]) if not after and p+1<len(parts) else ''
+            # The reader sometimes omits the heading that immediately precedes a continuation.
+            source_left=' '.join(ARABIC.findall(source_lines[i-1])[-8:]) if not before and i>1 else ''
+            v=parallels.get(idx,{})
+            token=WORK+f'.w{idx:08d}'
+            url=READER+f'?work={WORK}&passage={p}&token={token}'
+            rows.append([rank,idx,token,p,i,page,a['headword'] if a else '',a['line'] if a else '',w,status,
+                         before,after,prev,subsequent,source_left,v.get('reference',''),url])
+            first.setdefault(w,idx)
+            counts[w]+=1
+        n+=len(words)
+    check(n==2908903 and len(parts)==132076 and len(rows)==29292,'Coverage mismatch')
+    for t in targets:
+        w=t['surface']
+        check(counts[w]==int(t['frequency']) and first[w]==int(t['first_ordinal']),w)
+    destination.mkdir(parents=True,exist_ok=True)
+    write_csv(destination/'contexts.csv',['rank','ordinal','token','passage','passage_line','page','article',
+              'article_line','surface','prior_status','left','right','previous_if_initial','next_if_final',
+              'preceding_source_line_end','parallel','reader'],rows)
+    print('Checked 258 packs and 100 queue rows, collected',len(rows),'positions,',len(parallels),'parallel positions')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    for name in ('source','site','destination'):
+        parser.add_argument(name,type=Path)
+    parser.add_argument('--prior',type=Path,default=HERE.parent/'L03.1')
+    collect(**vars(parser.parse_args()))
