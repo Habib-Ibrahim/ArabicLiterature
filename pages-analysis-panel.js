@@ -47,13 +47,58 @@
                 contextState, suggestions, heuristic, predictionBundle: entry.predictions_sha256};
     }
 
+    // A separate edition of attested readings in the Lisān, outside Phase I.
+    const lisanWork = "openiti_360f74a2cb9aafbf822916ff";
+    let lisanDecisions, reportNouns;
+    async function attested(work, token, legacy) {
+        if (work.id!==lisanWork || work.source_sha256!=="34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d") return null;
+        if (token.surface==="حديث" && !legacy.form && !legacy.preference && legacy.status==="unresolved_candidate") {
+            if (!reportNouns) reportNouns=fetch("./analysis-lisan/L03.1/hadith.json").then(async r=>{
+                if(!r.ok) throw Error("Lisān report data unavailable");
+                const bytes=await r.arrayBuffer();
+                const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+                if(hash!=="2b0a41dc2ed45156502b36bef7a5219dea4c4bcfe7f6cff01198e5a62c160598")throw Error("Lisān report version mismatch");
+                const data=JSON.parse(new TextDecoder().decode(bytes));
+                return new Map(data.examples.map(([ordinal,p,cue])=>[data.work+".w"+String(ordinal).padStart(8,"0"),
+                    {ordinal,after:data.reading,report:true,reason:"في صيغة «"+cue+" حديث» قرأنا حَدِيث اسمًا بمعنى الخبر، وجمعه أحاديث."}]));
+            }).catch(error=>{reportNouns=undefined;throw error;});
+            return (await reportNouns).get(token.id)||null;
+        }
+        if (!lisanDecisions) {
+            lisanDecisions = fetch("./analysis-lisan/L03.1/decisions.jsonl").then(async r=>{
+                if(!r.ok) throw Error("Lisān decisions unavailable");
+                const bytes=await r.arrayBuffer();
+                const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+                if(digest!=="0db7c2c6170bb82ef061851d51b9a349f444b5d8611347b5615a2b3cc99696d6") throw Error("Lisān version mismatch");
+                return new Map(new TextDecoder().decode(bytes).trimEnd().split("\n").map(line=>{
+                    const row=JSON.parse(line);
+                    return [row.token,row];
+                }));
+            }).catch(error=>{lisanDecisions=undefined;throw error;});
+        }
+        const row=(await lisanDecisions).get(token.id);
+        if (!row) return null;
+        const old = row.layer==="Form" ? legacy.form : legacy.preference;
+        if (row.surface!==token.surface || !old ||
+            JSON.stringify([old.lemma,old.root,old.pos])!==JSON.stringify(row.before))
+            throw Error("Lisān witness mismatch");
+        return row;
+    }
+
     async function read(work, token) {
         const [legacy, v4] = await Promise.allSettled([
             readLegacy(work,token),
             window.aawPhase1 ? window.aawPhase1.read(work,token) : Promise.reject(Error("AAW2 v4 client unavailable"))
         ]);
         const phase1 = v4.status === "fulfilled" ? v4.value : {state:"unavailable"};
-        if (legacy.status === "fulfilled") return {...legacy.value,phase1};
+        if (legacy.status === "fulfilled") {
+            const result={...legacy.value,phase1};
+            if (work.id===lisanWork) {
+                try { result.lisan=await attested(work,token,legacy.value); }
+                catch { result.lisanUnavailable=true; }
+            }
+            return result;
+        }
         if (phase1.state === "selected" || phase1.state === "unresolved")
             return {phase1,legacyUnavailable:true,form:null,preference:null,suggestions:[],heuristic:null,
                     contextState:"pool_unavailable",predictionBundle:null};
@@ -98,7 +143,26 @@
             panel.append(box);
             return box;
         };
-        if (data.phase1) {
+        if (data.lisan) {
+            const entry=data.lisan;
+            const [lemma,root,pos]=entry.after;
+            const box=section("Lisān al-ʿArab · L03.1 · Contextual reading",[{lemma,root,pos}],"");
+            box.className="lisan-analysis";
+            const reason=document.createElement("p");
+            reason.dir="rtl";
+            reason.lang="ar";
+            reason.textContent=entry.reason;
+            const verse=document.createElement("a");
+            verse.href=entry.report?"./dictionary.html?root=حديث":"./mushaf-24.html?token="+entry.quran_ordinal;
+            verse.textContent=entry.report?"Lisān · حدث · line 32716":"Q "+entry.ref+" · L02.24";
+            const evidence=document.createElement("a");
+            evidence.href="./dictionary.html?"+(entry.report?"view=hadith&":"")+"token="+entry.ordinal;
+            evidence.textContent=entry.report?"See the construction":"Compare readings · "+entry.article;
+            box.append(reason,verse," · ",evidence);
+        } else if (data.lisanUnavailable) {
+            section("Lisān al-ʿArab · L03.1",[],"The contextual layer could not be verified. Earlier records follow.");
+        }
+        if (data.phase1 && !data.lisan) {
             const states = {
                 selected: "",
                 unresolved: "No contextual reading selected in AAW2 v4.",

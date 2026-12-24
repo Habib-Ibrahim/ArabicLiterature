@@ -3,43 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>معجم العربية التراثية</title>
+  <title>لسان العرب · فهرس المواد وشواهد المصحف</title>
   <style>
-    body { font: 1.15rem/1.8 system-ui, sans-serif; max-width: 46rem; margin: auto; padding: 1.5rem; color: #24221d; background: #fbf8f0; }
-    a { color: #17534d; }
-    nav a { margin-inline-end: 1em; }
-    article { border-block-start: 1px solid #d5ccba; padding-block: 1rem; }
-    h2 { margin-block: 0 .3em; }
-    .source { font-size: .9rem; }
-    bdi { overflow-wrap: anywhere; }
-    #lisan-search { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-    #lisan-query { flex: 1 1 14rem; min-width: 0; font: inherit; padding: .35rem; }
-    #lisan-search button { font: inherit; padding: .35rem .7rem; }
-    #lisan-results { padding-inline-start: 1.5rem; }
-    #lisan-results li { margin-block: .8rem; }
-    #lisan-results small, #lisan-results li a { display: block; }
+    :root{--ink:#172e2a;--green:#145948;--gold:#805522;--pale:#e7f1e9;--line:#d6dbd1;--muted:#4b615c}
+    *{box-sizing:border-box}
+    body{color:var(--ink);background:#f8f6f0;margin:0;font:1.04rem/1.82 system-ui,sans-serif;overflow-wrap:anywhere}
+    header,main,footer{max-width:61rem;padding:0 1.4rem;margin:auto}
+    header{border-top:5px solid var(--green);padding-top:1.6rem}
+    a{color:var(--green);text-underline-offset:.2em}
+    .bar,.row,.pager,nav,form,.tabs{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+    .bar,.row{justify-content:space-between}
+    .bar,.source,small,.fine{font-size:.92rem;color:var(--muted)}
+    .edition{letter-spacing:.08em;font-weight:650;color:var(--gold)}
+    h1,h2,h3,p{margin:0}
+    h1,h2,.arabic,#lisan-results .article-title,blockquote{font-family:"Noto Naskh Arabic","Arabic Typesetting","Times New Roman",serif}
+    h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.45;margin-top:.7rem}
+    h2{font-size:1.8rem}
+    header>p{margin:.25rem 0 1.05rem}
+    .lead{max-width:46rem}
+    form{background:white;border:1px solid #8da099;border-radius:.65rem;padding:.45rem;gap:.25rem}
+    form:focus-within{outline:2px solid #29725b}
+    #lisan-query{background:transparent;min-width:0;flex:1;font:inherit;font-size:1.2rem;padding:.35rem .65rem;border:none;outline:none}
+    button{font:inherit;color:var(--green);background:transparent;border:1px solid var(--line);border-radius:.5rem;padding:.28rem .85rem;cursor:pointer}
+    button:hover{background:#e5ede6}
+    button:disabled{opacity:.42;cursor:default}
+    button[type=submit],button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+    nav{margin:.5rem 0;gap:.9rem;font-size:.95rem}
+    .tabs{gap:.4rem;padding:1rem 0 .4rem}
+    .tabs button{font-size:.94rem}
+    .tabs span{font-variant-numeric:tabular-nums;margin-inline-start:.35em}
+    .pager{gap:.4rem}
+    .pager button{font-size:.93rem}
+    .bounds{margin:.8rem 0}
+    #lisan-results{padding:0;list-style:none;margin:0}
+    #lisan-results>li{border:1px solid var(--line);border-inline-start:4px solid #7d9887;border-radius:.65rem;padding:1rem 1.3rem;background:#fff;margin-bottom:.8rem}
+    .article-title{font-size:1.75rem;color:var(--green);line-height:1.6}
+    .badge{color:var(--gold);background:#f6eddc;font-size:.87rem;padding:.12rem .55rem;border-radius:.25rem}
+    .arabic,blockquote{font-size:1.4rem;line-height:1.85}
+    blockquote{margin:.55em 0;color:#163e34;background:var(--pale);padding:.5rem .85rem;border-radius:.35rem}
+    .source,.actions{display:flex;flex-wrap:wrap;column-gap:1rem;align-items:center}
+    .actions{margin-top:.5rem;font-size:.96rem}
+    small{display:block}
+    .em{color:var(--green);font-weight:bold}
+    .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.5rem 0}
+    .compare>div{border:1px solid var(--line);padding:.5rem .75rem;border-radius:.35rem}
+    .compare>div:first-child{background:var(--pale)}
+    .compare bdi{unicode-bidi:isolate}
+    code,bdi[dir=ltr]{direction:ltr;unicode-bidi:isolate}
+    .evidence{border-block-start:1px solid var(--line);padding-block:.55rem}
+    #guide,details,footer,article{margin:1rem 0;padding:1rem 0;border-top:1px solid var(--line)}
+    summary{color:var(--green);font-weight:600;cursor:pointer}
+    details p{margin:.65rem 0}
+    #guide{margin:.4rem 0 0;padding:.65rem 0;font-size:.95rem;color:var(--muted)}
+    footer.source{display:block;padding:1.5rem;margin:auto}
+    @media(max-width:550px){header,main{padding-inline:.85rem}#lisan-results>li{padding:.75rem}.tabs button{font-size:.88rem;padding:.28rem .55rem}.compare{grid-template-columns:1fr}nav{gap:.65rem}.bar{font-size:.84rem}}
   </style>
-  <script defer src="./pages-lisan-index.js"></script>
+  <script defer src="./pages-lisan-index.js?v=l03-1"></script>
 </head>
 <body>
   <header>
-    <a href="https://habib-ibrahim.github.io/ArabicLiterature/">مكتبة الأدب العربي</a>
-    <h1>معجم العربية التراثية</h1>
-    <p>ثلاث مواد تجريبية من لسان العرب، مع شواهد من مدونة OpenITI.</p>
-    <nav aria-label="المواد"><a href="#ktb">كتب</a><a href="#alm">علم</a><a href="#ayn">عين</a></nav>
+    <div class="bar"><a href="https://habib-ibrahim.github.io/ArabicLiterature/">مكتبة الأدب العربي</a><bdi class="edition" dir="ltr">L03.1 · OpenITI</bdi></div>
+    <h1>لسان العرب</h1>
+    <p class="lead">ابن منظور · فهرس المواد وشواهد المصحف. يعرض الفهرس مطلع كل مادة وموضعها في النصّ، ويربط الشواهد بتحليل ألفاظها.</p>
+    <form id="lisan-search" role="search">
+      <input id="lisan-query" name="root" type="search" dir="rtl" aria-label="المادة أو الجذر أو الشاهد" placeholder="ابحث عن مادّة أو جذر" autocomplete="off">
+      <button type="submit">ابحث</button>
+    </form>
+    <nav aria-label="أمثلة"><span class="fine">جرّب</span><a href="?root=فتح">فتح</a><a href="?root=عمر">عمر</a><a href="?root=زلزل">زلزل</a><a href="?root=أوي">أوي</a><a href="?view=readings&amp;q=ربك">ربّك في الشواهد</a></nav>
   </header>
   <main>
-    <section aria-labelledby="lisan-heading">
-      <h2 id="lisan-heading">فهرس مواد لسان العرب</h2>
-      <p>ابحث عن مادّة أو جذر في ٩٬١٥٥ مدخلاً موسوماً في نصّ OpenITI. المواد الثلاث أدناه تتضمّن شواهد مدروسة.</p>
-      <form id="lisan-search" role="search">
-        <label for="lisan-query">المادّة أو الجذر</label>
-        <input id="lisan-query" name="root" type="search" dir="rtl" autocomplete="off">
-        <button type="submit">ابحث</button>
-      </form>
-      <p id="lisan-status" role="status"></p>
+    <section aria-label="نتائج البحث">
+      <div id="tabs" class="tabs"></div>
+      <p id="guide"></p>
+      <div class="row bounds"><p id="lisan-status" role="status">جارٍ تحميل الفهرس…</p><div id="top" class="pager"></div></div>
       <ul id="lisan-results"></ul>
+      <div id="bottom" class="pager"></div>
     </section>
+    <details>
+      <summary>كيف أقرأ نتائج المراجعة؟</summary>
+      <p>يتضمن الفهرس ٩٬٣٣٩ مادة و١٢ قسمًا في آخر الكتاب. استعدنا ٢٧٥ مطلعًا وردت في فقرات عادية، وألحقنا ٩١ عنوانًا بما قبله، منها أسماء رواة وشروح أبيات. احتفظنا بلفظ النسخة ورقم سطرها. علامة الصفحة هي آخر علامة تسبق المطلع في الملف.</p>
+      <p>لبعض المواد القصيرة مطلع في سطر العنوان وحده. نعرض النص المتاح في موضعه، ونحجب رابط القارئ إذا كان سيحيل إلى مادة أخرى. وقد يبدأ النص في القارئ بعد سطر العنوان.</p>
+      <p>تأتي المطابقة الحرفية أولًا. نميّز الإحالة إلى موضع مناقشة اللفظ من التشابه في رسم الهمزة أو حرف العلّة. وقد يرد الاسم في كلام ابن منظور دون أن يفرد له مادة. تظلّ النسبة الاشتقاقية مسألة مستقلة.</p>
+      <p>قارنّا ١٬٦٩٩ مفتاحًا من حقول الجذور في نسخة المصحف <bdi>L02.24</bdi>. اقتصرنا على الكلمات ذات العنصر المعجمي الواحد والجذر المكوّن من ثلاثة أو أربعة أحرف. الأعداد هنا تخصّ هذا الاختيار من المصحف.</p>
+      <p>راجعنا ١٣٥ موضعًا ضمن آيات كاملة متطابقة في ألفاظها. يظهر التحليل السابق للمقارنة. وفي ٩٬٤٦٦ موضعًا خلت من التحليل أضفنا قراءة «حديث» اسمًا بمعنى الخبر إذا سبقته «في» أو «وفي» أو «ومنه» في الفقرة نفسها. هذا قرار مبنيّ على السياق المتكرّر، وبقي ٣٥١ موضعًا للمراجعة، منها «حديث السنّ».</p>
+      <p>اقترحنا أيضًا مراجعة تصنيف «حديث» في ١١ موضعًا من المصحف، منها «وهل أتاك حديث موسى». بقيت نسخة المصحف المنشورة على حالها.</p>
+      <nav><a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-lisan/L03.1/quran-followup-11.csv">مواضع «حديث» في المصحف</a>
+      <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/tree/main/analysis-lisan/L03.1">البيانات ومنهج المراجعة</a></nav>
+    </details>
+    <h2>شواهد من صحيح البخاري</h2>
+    <nav><a href="#ktb">كتب</a><a href="#alm">علم</a><a href="#ayn">عين</a></nav>
     <article id="ktb">
       <h2>كَتَبَ</h2>
       <p>الجذر: ك ت ب. خَطَّ الكلام، ويأتي في سياق المراسلة.</p>

@@ -1,0 +1,23 @@
+{
+  "source_lines": 304003,
+  "reader_passages": 132076,
+  "reader_tokens": 2908903,
+  "old_tags": 9155,
+  "old_unlinked": 1237,
+  "old_no_opening": 12,
+  "articles": 9351,
+  "distinct_titles": 9343,
+  "statuses": {
+    "Marked": 9061,
+    "Recover": 275,
+    "Keep": 3,
+    "Section": 12
+  },
+  "linked": 8083,
+  "unlinked": 1268,
+  "separate_sections": 12,
+  "revised_links": 35,
+  "source_page_differs": 116,
+  "articles_json_sha256": "5de644e703fb4f7155e385779348b08e695e19c72a958f0d180ea66ac5297c80",
+  "attached": 91
+}

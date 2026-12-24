@@ -1,0 +1,9 @@
+﻿layer,legacy_status,positions
+Blank,ambiguous,22475
+Blank,timeout_review,3
+Blank,unresolved_candidate,164744
+Form,corpus_evidence_only,494945
+Form,direct_dictionary_evidence,841388
+Form,historical_evidence,236668
+Form,morphological_evidence,123660
+Preference,ambiguous,1025020
