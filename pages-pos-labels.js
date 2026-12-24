@@ -6,6 +6,12 @@
     function mainSegment(lemmas, roots, tags, evidence = null) {
         // Treat a particle as the host only for the exact combinations below.
         if (tags.length === lemmas.length && tags.length === roots.length) {
+            if (evidence?.family === "edition20") {
+                const host = {Extra:"hrfsrt",Condition:"hrfsrt",Praise:"f3lirr",Block:"hrfinna",
+                              Rub:"hrfgrr",LightAn:"hrfinna"}[evidence.role];
+                const i = host ? tags.indexOf(host) : tags.findLastIndex(t => !["DMT","nountwk"].includes(t));
+                if (i>=0) return {lemma:lemmas[i],root:roots[i],pos:tags[i]};
+            }
             if (evidence?.family === "edition18" || evidence?.family === "edition19") {
                 const i = evidence.role === "MaLam" ? tags.indexOf("ismstfh") :
                     evidence.role === "Kullama" ? tags.indexOf("ismori") :
@@ -141,6 +147,21 @@
                 if (tag === "DMT" && role === "Wail") return "ياء المتكلم المنقلبة ألفًا في النداء";
                 if (tag === "DMT" && role === "Return") return "ياء المتكلم المحذوفة في محل جر بالإضافة";
                 if (tag === "adjective" && role === "Green") return "صفة من اِدْهَامَّ على وزن اِفْعَالَّ";
+            } else if (evidence?.family === "edition20") {
+                const role = evidence.role;
+                if (tag === "particle") return ({PartLight:"اللام الفارقة",Fariqa:"اللام الفارقة",VEmph:"لام التوكيد",Reply:"لام الجواب",Block:"ما الكافّة",Rub:"ما الكافّة",Extra:"ما الزائدة المؤكدة",Urge:"حرف تحضيض"})[role] || "أداة";
+                if (tag === "DMT" && role === "Elide") return "نون الوقاية وياء المتكلم المحذوفة في محل نصب";
+                if (tag === "DMT" && tags.some(t=>t.startsWith("adj"))) return "ضمير متصل في محل جر بالإضافة";
+                if (tag === "adjective" && role === "Nine") return "اسم فاعل من افعلّ";
+                if (tag === "noun" && role === "Site") return "اسم مكان";
+                if (tag === "noun" && role === "Mim") return "مصدر ميميّ أو اسم مكان";
+                if (tag === "hrfnsb" && role === "VNegative") return "لام الجحود";
+                if (tag === "hrfnsb" && role === "VLam") return "لام التعليل";
+                if (tag === "hrfinna" && ["Light","LightAn"].includes(role)) return "حرف ناسخ مخفف من الثقيل";
+                if (tag === "MA" && role === "Praise") return "ما بعد فعل المدح";
+                if (tag === "hrfwsl" && role === "I") return "حرف استدراك";
+                if (tag === "ismf3l") return "اسم فعل أمر";
+                if (tag === "f3lirr" && role === "Bring") return "فعل أمر جامد";
             } else if (evidence?.family !== "dual") return null;
             if (tag.startsWith("f3l")) {
                 const tense = {PERF:"فعل ماضٍ",IMPF:"فعل مضارع",IMPV:"فعل أمر"}[evidence.verb];
