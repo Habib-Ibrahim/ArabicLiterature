@@ -85,28 +85,33 @@
         return row;
     }
 
-    let priorities;
-    async function priority(work,token,legacy) {
+    const reviewCache=new Map();
+    const releases={
+        "L03.2":"632b888b5c496cae68b178ef0ee6f97eaa5ebcdea264eceafab8421a21306134",
+        "L03.3":"6c29a2e9253de343e3fc3cabe92157d58d5ea1d83b7881dc0399256e91accf80"
+    };
+    async function priority(work,token,legacy,edition) {
         if(work.id!==lisanWork || work.source_sha256!=="34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d" ||
            legacy.form || legacy.preference) return null;
-        if(!priorities) priorities=fetch("./analysis-lisan/L03.2/reader.json.gz").then(async response=>{
+        if(!reviewCache.has(edition)) reviewCache.set(edition,fetch("./analysis-lisan/"+edition+"/reader.json.gz").then(async response=>{
             if(!response.ok) throw Error("Lisān review unavailable");
             let bytes=new Uint8Array(await response.arrayBuffer());
             if(bytes[0]===31 && bytes[1]===139)
                 bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
             const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
-            if(digest!=="632b888b5c496cae68b178ef0ee6f97eaa5ebcdea264eceafab8421a21306134")throw Error("Lisān review version mismatch");
+            if(digest!==releases[edition])throw Error("Lisān review version mismatch");
             const data=JSON.parse(new TextDecoder().decode(bytes));
-            if(data.work!==lisanWork || data.source!==work.source_sha256)throw Error("Lisān edition mismatch");
+            if(data.release!==edition || data.work!==lisanWork || data.source!==work.source_sha256)throw Error("Lisān edition mismatch");
             const result=new Map();
+            const groups=new Map(data.summary.map(row=>[row[0],row]));
             for(const [ordinal,rank,v,rule] of data.ids) {
-                const [,surface,prior]=data.summary[rank-1];
+                const [,surface,prior]=groups.get(rank);
                 result.set(data.work+".w"+String(ordinal).padStart(8,"0"),
-                  {ordinal,surface,prior,edition:"L03.2",reason:data.notes[rule],rule,after:v?data.readings[v].slice(1):null});
+                  {ordinal,surface,prior,edition,reason:data.notes[rule],rule,after:v?data.readings[v].slice(1):null});
             }
             return result;
-        }).catch(error=>{priorities=undefined;throw error;});
-        const entry=(await priorities).get(token.id);
+        }).catch(error=>{reviewCache.delete(edition);throw error;}));
+        const entry=(await reviewCache.get(edition)).get(token.id);
         if(!entry) return null;
         if(entry.surface!==token.surface || entry.prior!==legacy.status)throw Error("Lisān review guard failed");
         return entry;
@@ -125,7 +130,8 @@
                     if(legacy.value.form || legacy.value.preference) {
                         result.lisan=await attested(work,token,legacy.value);
                     } else {
-                        const review=await priority(work,token,legacy.value).catch(()=>{result.lisanUnavailable=true;return null});
+                        const consult=edition=>priority(work,token,legacy.value,edition).catch(()=>{result.lisanUnavailable=true;return null});
+                        const review=await consult("L03.3")||await consult("L03.2");
                         if(review && !review.after) result.lisanHold=review;
                         else result.lisan=review||(token.surface==="حديث"?await attested(work,token,legacy.value):null);
                     }
@@ -178,18 +184,18 @@
             panel.append(box);
             return box;
         };
-        if (data.lisanHold || data.lisan?.edition==="L03.2") {
+        if (data.lisanHold || data.lisan?.edition==="L03.2" || data.lisan?.edition==="L03.3") {
             const entry=data.lisanHold||data.lisan;
             const [lemma,root,pos]=entry.after||[];
-            const title=entry.after?"Provisional reading · rule-based":"Open question";
-            const key=entry.rule==="Letter"||/ismprs|ismlqb|ismnsb|ismtrb/.test(pos||"");
-            const box=section("Lisān al-ʿArab · L03.2 · "+title,entry.after?[{lemma,root,pos,key}]:[],"No new reading assigned.");
+            const title=entry.after?(entry.edition==="L03.3"?"Provisional reading · contextual":"Provisional reading · rule-based"):"Open question";
+            const key=entry.rule==="Letter"||["139","180"].includes(entry.rule)||/ismprs|ismlqb|ismnsb|ismtrb/.test(pos||"");
+            const box=section("Lisān al-ʿArab · "+entry.edition+" · "+title,entry.after?[{lemma,root,pos,key}]:[],"No new reading assigned.");
             box.className=entry.after?"lisan-analysis":"lisan-review";
             if(key)box.append(document.createTextNode("The root field holds a lookup key for this name or letter."));
             const note=document.createElement("p");
             note.lang="ar";note.dir="rtl";note.textContent=entry.reason;
             const link=document.createElement("a");
-            link.href="./lisan-32.html?token="+entry.ordinal;
+            link.href=(entry.edition==="L03.3"?"./lisan-33.html?token=":"./lisan-32.html?token=")+entry.ordinal;
             link.textContent="See this occurrence · "+entry.surface;
             box.append(note,link);
         } else if (data.lisan) {

@@ -1,0 +1,38 @@
+{
+  "release": "L03.3",
+  "source_sha256": "34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d",
+  "reader_tokens": 2908903,
+  "source_queue": 8911,
+  "provisional": 8462,
+  "held": 449,
+  "previous_blanks": 150386,
+  "remaining_blanks": 141924,
+  "remaining_spellings": 64425,
+  "cumulative_added": 45433,
+  "complete_spellings": 93,
+  "all_top_100": 4438,
+  "next_100_new": 4435,
+  "selected_by_prior": {
+    "ambiguous": 779,
+    "unresolved_candidate": 7683
+  },
+  "variants": 264,
+  "parallel_positions": 29,
+  "queues": {
+    "revisited": {
+      "spellings": 51,
+      "positions": 1922,
+      "provisional": 1667,
+      "held": 255
+    },
+    "new": {
+      "spellings": 100,
+      "positions": 6989,
+      "provisional": 6795,
+      "held": 194
+    }
+  },
+  "lookup_sha256": "6570ca12439821a0c16fd1c964c2832f09beeefbfc0b319b9cf2fb2e6284aff9",
+  "reader_sha256": "6c29a2e9253de343e3fc3cabe92157d58d5ea1d83b7881dc0399256e91accf80",
+  "contexts_sha256": "f724f0f8067639bf634bf05b05e4468b26a3d16f28f429afe6e4bc7b7b51750c"
+}
