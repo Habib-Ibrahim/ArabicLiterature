@@ -1,7 +1,7 @@
-"""L02.1 through cumulative L02.23 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
+"""L02.1 through cumulative L02.24 for ArabicLiterature v4 Phase I. Python 3.10+, standard library.
 
 Apply the versioned set of positional changes to the frozen selected ZIP:
-    python l02.py apply l02-v23.json.gz ArabicLiterature-v4-phase1.zip revised.zip
+    python l02.py apply l02-v24.json.gz ArabicLiterature-v4-phase1.zip revised.zip
 Rebuild L02.16 with the L02.15 parent, l0216.py and l0216-review.json.
     python l0216.py SITE_ROOT rebuilt.json
 The original build command produces only L02.1.
@@ -472,7 +472,7 @@ def apply_work(data, changes, groups):
         require(type(index) is int and 0 <= index < len(changes), "Invalid change")
         rule = changes[index]
         new = tuple(rule["after"])
-        if rule.get("layer") in ("L02.22", "L02.23"):
+        if rule.get("layer") in ("L02.22", "L02.23", "L02.24"):
             require(data["work_id"] == "openiti_7aa5668ae4b76417864ba51f" and len(new)==3 and
                     len({x.count("@") for x in new})==1 and all(all(x.split("@")) for x in new) and
                     rule["origin"] in ("native","supplement"), "Invalid " + rule["layer"] + " reading")
@@ -642,6 +642,7 @@ def apply(delta, base, dest):
         "4.0-phase1+L02.13": ("l02-v13.json","cfdd693cac2729410b7a24d2f76db4c566c6c3ff27e5c7cbdb22b94a161b0728"),
         "4.0-phase1+L02.14": ("l02-v14.json","a5118d67e3efbbac4de1dad219d836558459cb94221266485dc2ba53fa8f815d"),
         "4.0-phase1+L02.15": ("l02-v15.json","519c47fe960033fee3dad53b0ca061422cfe79418bb7c7e809a680939d820f9c"),
+        "4.0-phase1+L02.24": ("l02-v24.json","e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"),
         "4.0-phase1+L02.23": ("l02-v23.json","a3a39dfda2976c10237c6de8ee01c5607236e46f58014dc48a3a32d01a974b52"),
         "4.0-phase1+L02.22": ("l02-v22.json","bf252fa20d39478cbe9c6b22898ad2fb97d50c06171f6172c3d306164e7af4a3"),
         "4.0-phase1+L02.21": ("l02-v21.json","17255dc741668ce283ee728a3c98dd925d1c3251d1aa21cfe59b1ec3aaadb6ff"),
@@ -672,6 +673,13 @@ def apply(delta, base, dest):
                     data = json.loads(gzip.decompress(blob))
                     check_base(wid, data, w)
                     changed += apply_work(data, patch["changes"], patch["works"][wid])
+                    if "review24_totals" in patch and wid == "openiti_7aa5668ae4b76417864ba51f":
+                        for key, row in patch["review24_unchanged"].items():
+                            index = data["selected"][int(key)-1]
+                            require(index >= 0 and data["analysis_table"][index] == row["before"],
+                                    "Invalid L02.24 context at " + key)
+                        data["lexical_spans"] = patch["lexical_spans"]
+                        data["review24_contexts"] = patch["review24_unchanged"]
                     blob = gzip.compress(encode(data), compresslevel=6, mtime=0)
                     w["annotation_sha256"] = digest(blob)
                     w["unresolved_tokens"] = data["selected"].count(-1)
@@ -872,6 +880,15 @@ def apply(delta, base, dest):
                           "We changed 105 selections and retained nine. The queue contains 93 positions. "
                           "The comparison covers 77,797 reader tokens. The model remains unchanged.\n"
                           "https://habib-ibrahim.github.io/ArabicLiterature/mushaf-23.html\n")
+            if "review24_totals" in patch:
+                notes += ("\nL02.24 resolves the last 93 entries in the Muṣḥaf queue and checks seven parallels. "
+                          "83 selections changed, 15 were retained and two written parts form one name. "
+                          "For lexical counts, use lexical_spans in the Muṣḥaf annotation to count "
+                          "ordinals 58334 and 58335 once under إِلْيَاس. Their selected fields remain "
+                          "the original token readings. See review24_contexts for retained decisions "
+                          "and review24_refs and review24_notes in l02-v24.json for explanations. "
+                          "The comparison covers 77,797 reader tokens. The model remains unchanged.\n"
+                          "https://habib-ibrahim.github.io/ArabicLiterature/mushaf-24.html\n")
             out.writestr(zipfile.ZipInfo("README.md"), notes.encode())
         with zipfile.ZipFile(tmp) as check:
             require(check.testzip() is None, "Damaged output")

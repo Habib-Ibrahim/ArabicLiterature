@@ -105,13 +105,15 @@
                 not_in_phase1: "This work is not yet included in AAW2 v4 Phase I. Earlier analysis is shown below.",
                 unavailable: "AAW2 v4 could not be loaded. Earlier analysis is shown below; do not mistake it for v4."
             };
-            const reading = data.phase1.state === "selected" ? [data.phase1.reading] : [];
-            const revised = data.phase1.version === "4.0-phase1+L02.23";
+            const joint = data.phase1.classification?.span;
+            const reading = joint ? [{lemma:joint.reading[0],root:joint.reading[1],pos:joint.reading[2]}] :
+                data.phase1.state === "selected" ? [data.phase1.reading] : [];
+            const revised = data.phase1.version === "4.0-phase1+L02.24";
             const edit = data.phase1.patch || data.phase1.classification;
             const la = edit?.id === "L02.9" ? edit.evidence : null;
-            const ranked = ["L02.11","L02.12","L02.13","L02.14","L02.15","L02.16","L02.17","L02.18","L02.19","L02.20","L02.21","L02.22","L02.23"].includes(edit?.id) ? edit.evidence : null;
+            const ranked = ["L02.11","L02.12","L02.13","L02.14","L02.15","L02.16","L02.17","L02.18","L02.19","L02.20","L02.21","L02.22","L02.23","L02.24"].includes(edit?.id) ? edit.evidence : null;
             const idh = edit?.id === "L02.10" ? edit.evidence : null;
-            const box = section(revised ? "AAW2 v4 — Phase I · L02.23" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, ranked || idh || la);
+            const box = section(revised ? "AAW2 v4 — Phase I · L02.24" : "AAW2 v4 — Phase I", reading, states[data.phase1.state] || states.unavailable, ranked || idh || la);
             box.className = "phase1-analysis";
             const note = document.createElement("small");
             note.textContent = "Automatically selected contextual reading; not manually validated.";
@@ -148,7 +150,7 @@
                     };
                     note.dir = "ltr";
                     note.textContent = data.phase1.classification
-                        ? (ranked ? edit.id + " retains " : idh ? "L02.10 retains " : "L02.9 retains the negative tag and identifies ") +
+                        ? (joint ? "L02.24 reads إل and ياسين together as " : ranked ? edit.id + " retains " : idh ? "L02.10 retains " : "L02.9 retains the negative tag and identifies ") +
                           labels[e.role] + ". " + e.explanation
                         : edit.id + (edit.origin === "supplement"
                         ? " supplies " + labels[e.role] + " because the original candidates lack this reading. "

@@ -6,6 +6,10 @@
     function mainSegment(lemmas, roots, tags, evidence = null) {
         // Treat a particle as the host only for the exact combinations below.
         if (tags.length === lemmas.length && tags.length === roots.length) {
+            if (evidence?.family === "edition24") {
+                const i=tags.includes("f3lirr") ? tags.indexOf("f3lirr") : tags.findLastIndex(t=>t!=="DMT");
+                if (i>=0) return {lemma:lemmas[i],root:roots[i],pos:tags[i]};
+            }
             if (["edition22", "edition23"].includes(evidence?.family)) {
                 const i = tags.findLastIndex(t => !["DMT","particle","nountwk"].includes(t));
                 if (i>=0) return {lemma:lemmas[i],root:roots[i],pos:tags[i]};
@@ -222,6 +226,17 @@
                 if (tag === "ismjm3") return "اسم جنس جمعي";
                 if (tag === "ismmas1" && ["Shoving","Seizing","Gaze","Passing"].includes(role))
                     return "مصدر منصوب على المفعول المطلق";
+            } else if (evidence?.family === "edition24") {
+                const role = evidence.role;
+                if (tag === "hrfnaf" && role === "Rebut") return "لَا للردّ على الكلام السابق";
+                if (tag === "particle" && role === "Reinforce") return "لَا الزائدة للتوكيد";
+                if (tag === "particle" && role === "Ka") return "ما الكافّة";
+                if (tag === "particle") return "ما الزائدة للتوكيد";
+                if (tag === "f3lirr") return role === "Praise" ? "فعل ماضٍ جامد للمدح" : "فعل ماضٍ جامد للذمّ";
+                if (tag === "noun" && role === "Succession") return "ما نكرة موصوفة في محل نصب تمييز";
+                if (tag === "adjspl") return "صفة";
+                if (tag === "ismori") return "اسم";
+                if (tag === "ismnty") return "اسم وحدة";
             } else if (evidence?.family !== "dual") return null;
             if (tag.startsWith("f3l")) {
                 const tense = {PERF:"فعل ماضٍ",IMPF:"فعل مضارع",IMPV:"فعل أمر"}[evidence.verb];
