@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لسان العرب · ١٥٨ صيغة · L03.4</title>
+  <style>
+    :root{--ink:#19392f;--muted:#52635d;--green:#145b4c;--paper:#f8f6f0;--stroke:#dadcd3;--gold:#805321}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.76 system-ui,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+    header,main,footer{max-width:64rem;margin:auto;padding:1.35rem}
+    header{border-top:5px solid var(--green);padding-bottom:0}
+    main{padding-top:.6rem}
+    h1,h2,p,blockquote{margin:0}
+    h1,h2,.context,.word{font-family:"Noto Naskh Arabic","Arabic Typesetting","Times New Roman",serif}
+    h1{font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.5;margin:.8rem 0 0}
+    .bar,.actions,.stats,.nav,form,.chips{display:flex;flex-wrap:wrap;gap:.45rem .8rem;align-items:center}
+    .bar{justify-content:space-between}
+    .stats{justify-content:space-between;border-block:1px solid var(--stroke);margin:1rem 0;padding:.75rem .4rem}
+    .stats span{display:flex;gap:.4rem;align-items:baseline;color:var(--muted)}
+    .stats b{font-size:1.3rem;color:var(--green);font-variant-numeric:tabular-nums}
+    a{color:var(--green);text-underline-offset:.2rem}
+    small,.fine,.actions,.nav,.chips,.tag{font-size:.92rem;color:var(--muted)}
+    form{margin:.65rem 0}
+    input,button,select{font:inherit;border:1px solid #aebfb4;background:white;border-radius:.5rem;color:var(--ink);padding:.35rem .65rem;max-width:100%}
+    input{flex:1;min-width:12rem}
+    button,select{cursor:pointer}
+    :focus-visible{outline:3px solid #bc9147;outline-offset:2px}
+    button:hover{background:#e2eee6}
+    button.primary,button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+    button:disabled{opacity:.42;cursor:default}
+    .chips button{font-size:.95rem;background:transparent;border-color:var(--stroke)}
+    .chips button:hover{background:white}
+    .chips button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+    #status{min-height:1.9rem;margin:.5rem 0}
+    ol{list-style:none;padding:0;margin:.4rem 0}
+    li{border:1px solid var(--stroke);border-inline-start:4px solid #709582;background:white;border-radius:.72rem;margin-bottom:.75rem;padding:1rem 1.25rem}
+    li.hold{border-inline-start-color:#b98c46}
+    h2{font-size:1.6rem;line-height:1.4}
+    .tag{background:#e7f2eb;color:#205642;border-radius:.4rem;padding:.1rem .5rem}
+    .hold .tag{background:#f8ecd7;color:#714514}
+    .context{font-size:1.5rem;line-height:1.8;margin:.45rem 0}
+    mark{background:#f6e1ab;border-radius:.2em;color:inherit;padding:0 .12rem}
+    .analysis{display:flex;align-items:baseline;gap:.4rem 1.1rem;flex-wrap:wrap;margin:.6rem 0 .4rem;padding:.45rem .7rem;border-radius:.42rem;background:#f4f6f1}
+    .word{font-size:1.36rem}
+    code,bdi{overflow-wrap:anywhere}
+    code{font-size:.93rem}
+    .source{color:#785320;border-inline-start:2px solid #caa873;padding-inline-start:.6rem;margin:.4rem 0}
+    .actions{margin-top:.65rem}
+    .neighbours{background:#f7f6ef;border:1px solid var(--stroke);border-radius:8px;padding:.4rem .8rem;color:var(--ink)}
+    .neighbours summary{cursor:pointer;font-weight:600;color:var(--green)}
+    details{margin:.8rem 0;padding:.5rem 0;border-top:1px solid var(--stroke)}
+    summary{cursor:pointer;font-weight:600}
+    footer{padding-top:0}
+    @media(max-width:580px){header,main,footer{padding-inline:.82rem}li{padding:.8rem}.stats{display:grid;grid-template-columns:1fr 1fr}.stats span{display:block}.stats b{display:block}input{flex-basis:100%}select{flex:1}.context{font-size:1.35rem}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="bar"><a href="https://habib-ibrahim.github.io/ArabicLiterature/dictionary.html">فهرس لسان العرب</a><bdi dir="ltr">L03.4 · OpenITI</bdi></div>
+  <h1>لسان العرب · مراجعة ١٥٨ صيغة</h1>
+  <p>أعدنا فحص ٤٤٩ موضعًا من الدفعة السابقة وأضفنا ٤٬٤٣٥ موضعًا لمئة صيغة جديدة. قارِن القراءة بسياقها أو افتح الشاهد في الكتاب.</p>
+  <div class="stats"><span><b>٤٬٨٨٤</b> موضعًا</span><span><b>٤٬٦٩٠</b> قراءة مرجّحة</span><span><b>١٩٤</b> للمراجعة</span><span><b>١٣٧٬٢٣٤</b> بلا قراءة في الكتاب</span></div>
+  <div class="chips" id="examples">قارن بين الاستعمالات</div>
+  <form id="filters">
+    <select id="rank" aria-label="الصيغة"><option value="">جميع الصيغ</option></select>
+    <input id="q" type="search" aria-label="البحث في الشواهد" placeholder="اللفظ أو السياق أو المادة أو رقم الموضع">
+    <button class="primary">بحث</button><button type="button" id="reset">مسح</button>
+  </form>
+  <div class="nav" id="modes" role="group" aria-label="حالة التحليل"></div>
+  <div id="variants" class="chips"></div>
+</header>
+<main>
+  <div class="bar" id="start"><p id="status" role="status">جارٍ التحقق من الشواهد…</p><div id="p1" class="nav"></div></div>
+  <ol id="results"></ol>
+  <div id="p2" class="nav"></div>
+  <details>
+    <summary>كيف أقرأ هذه النتائج؟</summary>
+    <p>هذه اقتراحات آلية للمراجعة، تراعي السياق وتجمع الاستعمالات المتشابهة. لا تدلّ على اعتماد المحقّق. تحمل الصيغ التي أعدنا فحصها أرقامها الأولى، وتبدأ الصيغ الجديدة بالرقم ٢٠١. بقيت المواضع المعلّقة بلا تحليل جديد، ولم نغيّر النص أو القراءات السابقة.</p>
+    <p>الصيغة المعروضة مدخل معجمي وقد تجمع أوجهًا مختلفة من الضبط. تفصل العلامة @ بين مكوّنات التحليل. يُستعمل الاسم نفسه مفتاحًا للأعلام وأسماء الحروف من غير افتراض أصل اشتقاقي لها. لا يلزم من اشتراك اسمين في النسبة أن يكون المقصود شخصًا واحدًا.</p>
+    <p>يُظهر زرّ «السياق المجاور» طرفًا من الفقرة السابقة أو التالية عند قرب اللفظ من حدّ الفقرة. وقد تكون الفقرة من مادّة أخرى. نُظهر آخر السطر السابق في ملف المصدر إذا بدأ اللفظ فقرةً جديدة. قد يغفل القارئ سطر عنوان، فلا تتّصل آخر كلمات الفقرة السابقة بالشاهد. تشير أرقام الأسطر إلى بداية الفقرة في ملف المصدر، والأرقام بعد علامة # إلى ترتيب الكلمة في الكتاب.</p>
+  </details>
+</main>
+<footer class="fine"><a href="https://github.com/Habib-Ibrahim/ArabicLiterature/tree/main/analysis-lisan/L03.4">المنهج والبيانات</a> · ابن منظور، لسان العرب · <bdi dir="ltr">Shamela0001687 · CC BY-NC-SA 4.0</bdi></footer>
+<script src="./pages-lisan-34.js?v=l03-4"></script>
+</body></html>
