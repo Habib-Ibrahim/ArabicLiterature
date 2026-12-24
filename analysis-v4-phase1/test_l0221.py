@@ -23,8 +23,8 @@ class Review21(unittest.TestCase):
                    for n in ns if cls.patch['changes'][k].get('layer')=='L02.21'}
 
     def test_hashes(self):
-        self.assertEqual(l02.digest(self.raw),self.cfg['sha256'])
-        self.assertEqual(l02.digest(self.packed),self.cfg['compressed_sha256'])
+        self.assertEqual(l02.digest(self.raw),self.cfg['history']['l02-v21.json'])
+        self.assertEqual(l02.digest(self.packed),'f701ff12632db035d9fb33dbdf09dc65e6f7db6ee32848949842d6efa5b5b22e')
         self.assertEqual(l02.digest(self.parent),self.patch['parent_patch_sha256'])
         self.assertEqual(self.patch['engine_revision'],self.old['engine_revision'])
         self.assertEqual(self.patch['context_sha256'],self.old['context_sha256'])
@@ -44,7 +44,7 @@ class Review21(unittest.TestCase):
     def test_sources(self):
         self.assertEqual(Counter(x["origin"] for x in self.edits.values()),{"native":34,"supplement":194})
         self.assertEqual(sum(x["before"] is None for x in self.edits.values()),0)
-        self.assertEqual(self.cfg['effective_annotated_tokens'],27850714)
+        self.assertEqual(json.loads((HERE/'manifest.json').read_bytes())['annotated_tokens']+self.patch['totals']['filled'],27850714)
         for n,r in self.edits.items():
             ref,q,m,slot,verb,alt=self.patch['review21_refs'][str(n)]
             self.assertRegex(ref,r'^\d+:\d+:\d+$')

@@ -2,9 +2,9 @@
 (() => {
     const base = "./analysis-v4-phase1/";
     const cache = new Map();
-    const version = "4.0-phase1+L02.21";
-    const patchSHA = "17255dc741668ce283ee728a3c98dd925d1c3251d1aa21cfe59b1ec3aaadb6ff";
-    const priorSHA = "fa84ab33b807e0ed55f88f5c0b66a9befdb4f0db310d34419c2fb8cb08c2287b";
+    const version = "4.0-phase1+L02.22";
+    const patchSHA = "bf252fa20d39478cbe9c6b22898ad2fb97d50c06171f6172c3d306164e7af4a3";
+    const priorSHA = "17255dc741668ce283ee728a3c98dd925d1c3251d1aa21cfe59b1ec3aaadb6ff";
     // Frozen forms for this edition. The full patch is also verified by digest.
     const tajri = {
         "تجرى|imperfect": ["جَرَى","جري","f3l01"],
@@ -307,6 +307,13 @@
         "mu.8": ["أيها",["أَيْ@ها","أي@ها","hrfcll@DMT"],["أَيُّهَا","أيّ","nida"],"native"],
         "mu.9": ["ذلكم",["ذَلَّلَ@كم","ذلل@كم","f3l02@DMT"],["ذَلِكَ","ذلك","ismdem"],"supplement"],
     };
+    function edition22Evidence(delta, workId, n, role) {
+        const row = delta.review22_refs[n], item = delta.review22_notes[role];
+        if (workId !== mushaf || !row || !item || !/^\d+:\d+:\d+$/.test(row[0]))
+            throw Error("Invalid L02.22 evidence");
+        return {family:"edition22",role,label:item[0],comparison:row[1],verb:row[4],
+                explanation:item[1]+(row[5] ? " Alternative · "+row[5]+"." : "")+(row[2] ? " MASAQ · "+row[2]+"." : ""),matched:false,references:[row[0]]};
+    }
     function edition21Evidence(delta, workId, n, role) {
         const row = delta.review21_refs[n], item = delta.review21_notes[role];
         if (workId !== mushaf || !row || !item || !/^\d+:\d+:\d+$/.test(row[0]))
@@ -392,12 +399,12 @@
     };
     function manifest() {
         if (!manifestPromise) {
-            manifestPromise = fetch(base + "manifest.json?v=l02-21").then(checked).then(r => r.json()).then(m => {
+            manifestPromise = fetch(base + "manifest.json?v=l02-22").then(checked).then(r => r.json()).then(m => {
                 if (m.schema !== "aaw2-selected-context-manifest-v1" ||
                     m.version !== "4.0-phase1" || m.work_count !== 333 ||
                     m.token_count !== 28346234 || m.annotated_tokens !== 27850112 ||
                     m.effective_version !== version || m.selection_patch?.sha256 !== patchSHA ||
-                    m.selection_patch.file !== "l02-v21.json.gz" ||
+                    m.selection_patch.file !== "l02-v22.json.gz" ||
                     !m.works || Object.keys(m.works).length !== m.work_count)
                     throw Error("Unexpected AAW2 v4 release manifest");
                 return m;
@@ -453,7 +460,7 @@
             for (const [index, ordinals] of delta.works[work.id] || []) {
                 const rule = delta.changes[index];
                 if (!rule) throw Error("Missing selection change");
-                if (rule.layer === "L02.17" || rule.layer === "L02.18" || rule.layer === "L02.19" || rule.layer === "L02.20" || rule.layer === "L02.21") {
+                if (rule.layer === "L02.17" || rule.layer === "L02.18" || rule.layer === "L02.19" || rule.layer === "L02.20" || rule.layer === "L02.21" || rule.layer === "L02.22") {
                     if (work.id !== mushaf || rule.after.length !== 3 ||
                         new Set(rule.after.map(item=>item.split("@").length)).size !== 1 ||
                         !["native","supplement"].includes(rule.origin)) throw Error("Invalid L02.17 selection");
@@ -586,7 +593,9 @@
                     if (!Number.isSafeInteger(n) || n < 1 || n > data.token_count || edits.has(n) ||
                         JSON.stringify(rule.before) !== JSON.stringify(before))
                         throw Error("L02 prior reading mismatch");
-                    const evidence = rule.layer === "L02.21"
+                    const evidence = rule.layer === "L02.22"
+                        ? edition22Evidence(delta,work.id,n,rule.form) :
+                        rule.layer === "L02.21"
                         ? edition21Evidence(delta,work.id,n,rule.form) :
                         rule.layer === "L02.20"
                         ? edition20Evidence(delta,work.id,n,rule.form) :
@@ -754,8 +763,9 @@
             const {before,after,origin,form,basis} = change;
             return {state:"selected",version,reading:lexical(after),
                     patch:{id:change.layer || "L02.1",origin,form,basis,
-                           sha256:change.layer === "L02.21" ? patchSHA :
-                               change.layer === "L02.20" ? priorSHA :
+                           sha256:change.layer === "L02.22" ? patchSHA :
+                               change.layer === "L02.21" ? priorSHA :
+                               change.layer === "L02.20" ? "fa84ab33b807e0ed55f88f5c0b66a9befdb4f0db310d34419c2fb8cb08c2287b" :
                                change.layer === "L02.19" ? "0b2c0e2501b48b7ee81d909b93f2db84774c5f72357a7283dbd6ce08dbd7efdf" :
                                change.layer === "L02.18" ? "55e85a201f6152972570d1e960c2ae182bc92951c6cc11c2760a19308284b4d2" :
                                change.layer === "L02.17" ? "643a2cd428c7250c9daf5a44f71ee815ea8caf4db41d4b1e73713585c617e20a" :

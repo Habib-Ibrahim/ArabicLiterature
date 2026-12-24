@@ -6,6 +6,11 @@
     function mainSegment(lemmas, roots, tags, evidence = null) {
         // Treat a particle as the host only for the exact combinations below.
         if (tags.length === lemmas.length && tags.length === roots.length) {
+            if (evidence?.family === "edition22") {
+                const i = tags.findLastIndex(t => !["DMT","particle","nountwk"].includes(t));
+                if (i>=0) return {lemma:lemmas[i],root:roots[i],pos:tags[i]};
+                if (tags.length===1) return {lemma:lemmas[0],root:roots[0],pos:tags[0]};
+            }
             if (evidence?.family === "edition21") {
                 const host = {Kullama:"ismori",AsIf:"hrfinna",Restrict:"hrfinna",AnyTerm:"ismshrt",Because:"hrfgrr"}[evidence.role];
                 const i = host ? tags.indexOf(host) : tags.length-1;
@@ -175,6 +180,30 @@
                 if (tag === "ismori" && ["Welfare","Ear"].includes(role)) return "اسم يدل على الخير مقابل الشر";
                 if (tag === "adjfa3l" && role === "Peace") return "صفة مشبّهة على وزن فَعْل";
                 if (tag === "hrfmas" && ["Kullama","Ability","Until","Duration"].includes(role)) return "ما المصدرية الظرفية";
+            } else if (evidence?.family === "edition22") {
+                const role = evidence.role;
+                if (tag === "particle") {
+                    if (["WhereMa","WhereverMa"].includes(role)) return "ما الزائدة مع اسم الشرط";
+                    if (role === "UrgeFirst") return "الجزء الأول من لَوْمَا التحضيضية";
+                    if (role === "UrgeLast") return "الجزء الثاني من لَوْمَا التحضيضية";
+                    if (role === "Ruin") return "اللام الفارقة";
+                    return "هاء السكت لا محل لها من الإعراب";
+                }
+                if (tag === "DMT" && lemmas.at(-1) === "ني" && tags.some(t=>t.startsWith("f3l")))
+                    return "نون الوقاية وياء المتكلم المحذوفة في محل نصب مفعول به";
+                if (tag === "DMT" && role === "Warning") return "ياء المتكلم المحذوفة في محل جر بالإضافة";
+                if (tag === "noun" && role === "DearSon") return "اسم مصغّر من ابن، منادى مضاف";
+                if (tag === "noun" && role === "Warning") return "اسم بمعنى الإنذار";
+                if (tag === "noun" && role === "Succession") return "مصدر واقع موقع الحال";
+                if (tag === "ismtak" && role === "Companions") return "منادى مضاف مثنّى منصوب بالياء";
+                if (tag === "ismtak" && role === "FatherName") return "اسم مجرور بالياء من الأسماء الخمسة، وهو مضاف";
+                if (tag === "ismorm" && ["Parents","ParentsPrayer"].includes(role)) return "اسم مثنّى مجرور بالياء، وهو مضاف";
+                if (tag === "ismshrt") return "اسم شرط جازم في محل نصب ظرف مكان";
+                if (tag === "hrfmas") return "ما المصدرية الظرفية";
+                if (tag === "hrfinna" && role === "LightAn") return "أنْ المخفّفة من الثقيلة";
+                if (tag === "nida" && role === "Address") return "أيّ منادى والهاء للتنبيه";
+                if (tag === "adjfe33il") return "صيغة مبالغة على وزن فِعِّيل";
+                if (tag === "adjnis" && role === "Samiri") return "نسبة مستعملة عَلَمًا في النداء";
             } else if (evidence?.family !== "dual") return null;
             if (tag.startsWith("f3l")) {
                 const tense = {PERF:"فعل ماضٍ",IMPF:"فعل مضارع",IMPV:"فعل أمر"}[evidence.verb];
