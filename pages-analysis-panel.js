@@ -94,7 +94,8 @@
         "L03.6":"112ee7e364dd600c2772603f0e6536853be6a6ad8c0f28bd3671424a9774b356",
         "L03.7":"76bda4927bc9570bf4d241912c9052b83b8d773907516f70ba6faf6ad4f381f8",
         "L03.8":"dc65706ff1ef71ce7d74701370c5ba6781924d9533cae4a0f6e73eef52de6ffa",
-        "L03.9":"99a238391f4e789ef7aad1a17071b8a811f208a182b86fc8b34d6207a69cb402"
+        "L03.9":"99a238391f4e789ef7aad1a17071b8a811f208a182b86fc8b34d6207a69cb402",
+        "L03.10":"d5159d7d84a8a479fc2856aa44ffa5ddf3360b39ff488750995264fbfc7a9e61"
     };
     async function priority(work,token,legacy,edition) {
         if(work.id!==lisanWork || work.source_sha256!=="34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d" ||
@@ -198,7 +199,7 @@
             const entry=data.lisanHold||data.lisan;
             const [lemma,root,pos]=entry.after||[];
             const title=entry.after?(entry.edition!=="L03.2"?"Provisional reading · contextual":"Provisional reading · rule-based"):"Open question";
-            const key=entry.rule==="Letter"||["139","180","217","267","273l","328","329","329m","356","398","398v","401","423","431m","432w","434","439","443","443f","446","481","485","493n","494","504","507r","523","526","530","542","546p","554","575","575u","575a","576r","250q","621l","626","635","635b","635q","635m","635s","636","676","677","683","690","365k","750","783","783h","787","795","795k"].includes(entry.rule)||/ismprs|ismlqb|ismnsb|ismtrb|ismreg/.test(pos||"");
+            const key=entry.rule==="Letter"||["139","180","217","267","273l","328","329","329m","356","398","398v","401","423","431m","432w","434","439","443","443f","446","481","485","493n","494","504","507r","523","526","530","542","546p","554","575","575u","575a","576r","250q","621l","626","635","635b","635q","635m","635s","636","676","677","683","690","365k","750","783","783h","787","795","795k","833h","846","850w","860","875","892n","893k"].includes(entry.rule)||/ismprs|ismlqb|ismnsb|ismtrb|ismreg/.test(pos||"");
             const box=section("Lisān al-ʿArab · "+entry.edition+" · "+title,entry.after?[{lemma,root,pos,key}]:[],"No new reading assigned.");
             box.className=entry.after?"lisan-analysis":"lisan-review";
             if(key)box.append(document.createTextNode("The root field holds a lookup key for this name or letter."));
