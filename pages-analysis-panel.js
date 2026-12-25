@@ -91,7 +91,8 @@
         "L03.3":"6c29a2e9253de343e3fc3cabe92157d58d5ea1d83b7881dc0399256e91accf80",
         "L03.4":"ceb9d04f0287a6b74a7c898b6d590ec58ad53d9ea22273b1ac4207443ced760a",
         "L03.5":"1cd92d2805903879ddb916594f42b20d2fcb897758b548f675e209cca55ec588",
-        "L03.6":"112ee7e364dd600c2772603f0e6536853be6a6ad8c0f28bd3671424a9774b356"
+        "L03.6":"112ee7e364dd600c2772603f0e6536853be6a6ad8c0f28bd3671424a9774b356",
+        "L03.7":"76bda4927bc9570bf4d241912c9052b83b8d773907516f70ba6faf6ad4f381f8"
     };
     async function priority(work,token,legacy,edition) {
         if(work.id!==lisanWork || work.source_sha256!=="34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d" ||
@@ -195,7 +196,7 @@
             const entry=data.lisanHold||data.lisan;
             const [lemma,root,pos]=entry.after||[];
             const title=entry.after?(entry.edition!=="L03.2"?"Provisional reading · contextual":"Provisional reading · rule-based"):"Open question";
-            const key=entry.rule==="Letter"||["139","180","217","267","273l","328","329","329m","356","398","398v","401","423","431m","432w","434","439","443","443f","446","481","485","493n","494"].includes(entry.rule)||/ismprs|ismlqb|ismnsb|ismtrb|ismreg/.test(pos||"");
+            const key=entry.rule==="Letter"||["139","180","217","267","273l","328","329","329m","356","398","398v","401","423","431m","432w","434","439","443","443f","446","481","485","493n","494","504","507r","523","526","530","542","546p","554","575","575u","575a","576r"].includes(entry.rule)||/ismprs|ismlqb|ismnsb|ismtrb|ismreg/.test(pos||"");
             const box=section("Lisān al-ʿArab · "+entry.edition+" · "+title,entry.after?[{lemma,root,pos,key}]:[],"No new reading assigned.");
             box.className=entry.after?"lisan-analysis":"lisan-review";
             if(key)box.append(document.createTextNode("The root field holds a lookup key for this name or letter."));
