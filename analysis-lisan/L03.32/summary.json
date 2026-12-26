@@ -1,0 +1,55 @@
+{
+  "release": "L03.32",
+  "source_sha256": "34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d",
+  "reader_tokens": 2908903,
+  "source_queue": 1241,
+  "provisional": 651,
+  "held": 590,
+  "previous_blanks": 104481,
+  "remaining_blanks": 103830,
+  "remaining_spellings": 61849,
+  "cumulative_added": 83527,
+  "complete_spellings": 79,
+  "all_top_100": 702,
+  "next_100_new": 700,
+  "selected_by_prior": {
+    "unresolved_candidate": 564,
+    "ambiguous": 87
+  },
+  "reference_review": {
+    "excluded": 15,
+    "gloss": 5,
+    "reading": 5,
+    "L03.1": 4,
+    "short": 7,
+    "fragment": 2
+  },
+  "positions_with_headings": 114,
+  "ledger_comparison": {
+    "Same": 5,
+    "Open": 2,
+    "Different": 6
+  },
+  "bracketed": 36,
+  "internal_links": 2607,
+  "supported_positions": 1165,
+  "variants": 154,
+  "parallel_positions": 13,
+  "queues": {
+    "revisited": {
+      "spellings": 361,
+      "positions": 541,
+      "provisional": 4,
+      "held": 537
+    },
+    "new": {
+      "spellings": 100,
+      "positions": 700,
+      "provisional": 647,
+      "held": 53
+    }
+  },
+  "lookup_sha256": "7567845d1c1e280e8beda73c1c96b6b4b7c8c3ab28c826a769125e623fc0136a",
+  "reader_sha256": "6fc7ca9a9f818113faed40ae7990894b1ebefb739de1d95138e8cf3ee13301f4",
+  "contexts_sha256": "7afceefb8b38246b55b82f146f758ccae0456671a94962dc5ffdf0ced20b785f"
+}
