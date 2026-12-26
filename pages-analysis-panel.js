@@ -105,7 +105,8 @@
         "L03.17":"2019ac25398dc285dbb23cb7bdd0839c5437ef9e619d0e8d3ee04351cf3b998b",
         "L03.18":"b42649b61c9bbc75c1cb0b5cce06efccc1ee84267a17de983f5bd569520d56e9",
         "L03.19":"aef7af44dc564bff436e2e04014c3af13a584d34eeda5e0284fec569b3d2f130",
-        "L03.20":"07be4f76496d4ddcb7d38cbbfad301f83f62e441fd894cbb7bad3c86d8bebab0"
+        "L03.20":"07be4f76496d4ddcb7d38cbbfad301f83f62e441fd894cbb7bad3c86d8bebab0",
+        "L03.21":"b997da59f1b9415cd696754daa4de6483e4ea0fef72da85cabb0599e99dc52cd"
     };
     async function priority(work,token,legacy,edition) {
         if(work.id!==lisanWork || work.source_sha256!=="34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d" ||
@@ -209,7 +210,7 @@
             const entry=data.lisanHold||data.lisan;
             const [lemma,root,pos]=entry.after||[];
             const title=entry.after?(entry.edition!=="L03.2"?"Provisional reading · contextual":"Provisional reading · rule-based"):"Open question";
-            const key=entry.rule==="Letter"||["139","180","217","267","273l","328","329","329m","356","398","398v","401","423","431m","432w","434","439","443","443f","446","481","485","493n","494","504","507r","523","526","530","542","546p","554","575","575u","575a","576r","250q","621l","626","635","635b","635q","635m","635s","636","676","677","683","690","365k","750","783","783h","787","795","795k","833h","846","850w","860","875","892n","893k","958","1001","1031r","1042","1069","1077k","1090","1131n","1158m","1170q","1184","1187p","1232","1307","1326","1334","1336t","1349h","1351","1351g","1351t","1356","1406","1406i","1406b","1411","1411b","1419","1434","1437","1437g","1437t","1466n","1492","1530","1551n","1576d","1580","1593","1598h","1576r","1613k","1653t","1667h","1674h","1703","1744","1746","1813","1814","1839","1839d","1839p","1857h","1881h"].includes(entry.rule)||/ismprs|ismlqb|ismnsb|ismtrb|ismreg/.test(pos||"");
+            const key=entry.rule==="Letter"||["139","180","217","267","273l","328","329","329m","356","398","398v","401","423","431m","432w","434","439","443","443f","446","481","485","493n","494","504","507r","523","526","530","542","546p","554","575","575u","575a","576r","250q","621l","626","635","635b","635q","635m","635s","636","676","677","683","690","365k","750","783","783h","787","795","795k","833h","846","850w","860","875","892n","893k","958","1001","1031r","1042","1069","1077k","1090","1131n","1158m","1170q","1184","1187p","1232","1307","1326","1334","1336t","1349h","1351","1351g","1351t","1356","1406","1406i","1406b","1411","1411b","1419","1434","1437","1437g","1437t","1466n","1492","1530","1551n","1576d","1580","1593","1598h","1576r","1613k","1653t","1667h","1674h","1703","1744","1746","1813","1814","1839","1839d","1839p","1857h","1881h","1898r","1909","1920","1921","1929","1936h","1967","1984"].includes(entry.rule)||/ismprs|ismlqb|ismnsb|ismtrb|ismreg/.test(pos||"");
             const box=section("Lisān al-ʿArab · "+entry.edition+" · "+title,entry.after?[{lemma,root,pos,key}]:[],"No new reading assigned.");
             box.className=entry.after?"lisan-analysis":"lisan-review";
             if(key)box.append(document.createTextNode("The root field holds a lookup key for this name or letter."));
