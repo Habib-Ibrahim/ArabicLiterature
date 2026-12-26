@@ -1,0 +1,249 @@
+"""Build the L03.20 reader data and reproducible review exports. No third-party packages."""
+import argparse
+import csv
+import gzip
+import json
+import lzma
+import hashlib
+from pathlib import Path
+from collections import Counter,defaultdict
+from rules import HERE, VOCAB, NOTES, REASONS, classify
+from collect import QUEUE
+from references import CANDIDATES,reference,comparison
+
+WORK='openiti_360f74a2cb9aafbf822916ff'
+SOURCE='34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d'
+SITE='https://habib-ibrahim.github.io/ArabicLiterature/'
+CONTEXT='5425462d002648ff7dc145ac4823296324f671f7c679bd145826ddfb030e6abe'
+SUPPORT='38c45b2df5641831c4e786fa00f162abc3b0d962f15682a073dba9b24ce79d42'
+LABELS=['rank','surface','prior_status','positions','provisional','held','variants','example','review']
+META=['ordinal','rank','passage','passage_line','page','article','article_line','left','right',
+      'previous_if_initial','next_if_final','preceding_source_line_end','parallel','variant','rule','excerpt','parent_reason','prior_passage_end','following_passage_start','reference_basis','excluded_reference','reference_note','headings_before','headings_after','ledger_lemma','ledger_root','ledger_pos','comparison']
+def check(ok,why):
+    if not ok:
+        raise ValueError(why)
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+def encode(obj):
+    return json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode()
+def packed(p,body):
+    p.write_bytes(gzip.compress(encode(body),compresslevel=7,mtime=0))
+def read(p):
+    with p.open(encoding='utf-8-sig',newline='') as f:
+        return list(csv.DictReader(f))
+def write(path,headers,rows):
+    with path.open('w',encoding='utf-8-sig',newline='') as f:
+        out=csv.writer(f,lineterminator='\n')
+        out.writerow(headers)
+        out.writerows(rows)
+
+# Keep all occurrences for comparison, including the non-citations.
+CITATION_FIELDS='rank ordinal token surface role parallel reference_basis excluded_reference reference_note comparison lemma root_or_key pos ledger_lemma ledger_root ledger_pos variant note excerpt reader audit'.split()
+
+def citation_contexts(rows):
+    counts=dict.fromkeys(["توارت","ثقالا","ائتوني","مآب","يتيما"],9)
+    items=[dict(r,role='quotation' if r['parallel'] else r['reference_basis'] or 'other')
+           for r in rows if r['surface'] in counts]
+    check(Counter(r['surface'] for r in items)==counts,'Citation sample')
+    check(Counter(r['role'] for r in items)=={'quotation':13,'gloss':1,'excluded':6,'other':25},'Citation roles')
+    return [[r[k] for k in CITATION_FIELDS] for r in items]
+
+def assess(rows):
+    results=[]
+    assignments=classify(rows)
+    for r in rows:
+        key,rule=assignments[int(r['ordinal'])]
+        if key:
+            word,lemma,root,pos=VOCAB[key]
+            check(word==r['surface'] and rule in NOTES and lemma and root and pos,'Bad selection '+r['ordinal'])
+        else:
+            check(rule in REASONS,'Bad hold '+r['ordinal'])
+            lemma=root=pos=''
+        loc,basis,excluded,description=reference(int(r['ordinal']),r['parallel'])
+        r=dict(r,parallel=loc,reference_basis=basis,excluded_reference=excluded,reference_note=description)
+        results.append(dict(**r,variant=key,rule=rule,decision='Provisional' if key else 'Hold',
+                      lemma=lemma,root_or_key=root,pos=pos,note=(NOTES if key else REASONS)[rule],
+                      audit=SITE+'lisan-320.html?token='+r['ordinal']))
+        item=results[-1]
+        item['ledger_lemma'],item['ledger_root'],item['ledger_pos'],item['comparison']=comparison(item)
+    return results
+
+def export(rows,dest):
+    dest.mkdir(exist_ok=False,parents=True)
+    order='rank ordinal token surface prior_status decision lemma root_or_key pos variant rule note parent_reason excerpt prior_passage_end following_passage_start headings_before headings_after left right preceding_source_line_end previous_if_initial next_if_final passage passage_line page article article_line parallel reference_basis excluded_reference reference_note ledger_lemma ledger_root ledger_pos comparison reader audit'.split()
+    for name,subset in [('all-1237',rows),('provisional-883',[r for r in rows if r['variant']]),
+                        ('held-354',[r for r in rows if not r['variant']]),
+                        ('revisited-325',[r for r in rows if int(r['rank'])<=1800]),
+                        ('new-912',[r for r in rows if int(r['rank'])>1800])]:
+        write(dest/(name+'.csv'),order,([r[c]for c in order] for r in subset))
+
+def assemble(rows,support_path=HERE/'support.csv'):
+    by=defaultdict(list)
+    variants=defaultdict(list)
+    for r in rows:
+        by[int(r['rank'])].append(r)
+        variants[r['variant'],r['rule']].append(r)
+    check(len(by)==311 and set(range(1801,1901))<=set(by),'Ranks')
+    summary=[]
+    for i,rs in sorted(by.items()):
+        accepted=[r for r in rs if r['variant']]
+        counts=Counter(r['variant'] for r in accepted)
+        summary.append([i,rs[0]['surface'],rs[0]['prior_status'],len(rs),len(accepted),len(rs)-len(accepted),
+                        ' | '.join(k+' × '+str(n) for k,n in counts.most_common()),(accepted or rs)[0]['ordinal'],
+                        SITE+'lisan-320.html?rank='+str(i)])
+    report=[]
+    for (key,rule),rs in sorted(variants.items()):
+        if not key:
+            continue
+        r=rs[0]
+        report.append([r['rank'],key,*VOCAB[key],rule,len(rs),r['ordinal'],r['left'],r['right'],NOTES[rule],r['audit']])
+    report.sort(key=lambda t:(int(t[0]),t[1],t[6]))
+    meta=dict(release='L03.20',work=WORK,source=SOURCE,summary=[x[:6]for x in summary],
+              readings=VOCAB,notes={**NOTES,**REASONS})
+    ids=[[int(r['ordinal']),int(r['rank']),r['variant'],r['rule']] for r in rows]
+    reader=dict(**meta,ids=ids)
+    check(digest(support_path.read_bytes())==SUPPORT,'Different internal evidence')
+    support=defaultdict(list)
+    targets={r['ordinal'] for r in rows}
+    for ref in read(support_path):
+        target=ref.pop('target')
+        check(target in targets and ref['reader']==SITE+f"?work={WORK}&passage={ref['passage']}&token={WORK}.w{int(ref['first_ordinal']):08d}",'Support target')
+        support[target].append(ref)
+    check(len(support)==1040 and sum(map(len,support.values()))==1622,'Internal evidence')
+    full=dict(**meta,support=support,fields=META,rows=[[int(r[c]) if c in ('ordinal','rank','passage','passage_line','article_line') and r[c]
+                                         else r[c] for c in META]for r in rows])
+    return summary,report,reader,full
+
+def build(source_dir,prior,parent,second,third,fourth,fifth,sixth,seventh,eighth,ninth,tenth,eleventh,twelfth,thirteenth,fourteenth,fifteenth,sixteenth,seventeenth,eighteenth,dest,ledger=None):
+    check(digest((source_dir/'contexts.csv').read_bytes())==CONTEXT,'Wrong contexts')
+    check(digest((prior/'next-100.csv').read_bytes())==QUEUE,'Wrong starting queue')
+    check(digest((prior/'checksums.json').read_bytes())=='2ffd6e56862d59c566233a145dd58de5d5e4687d55f5142b34b006584a0bd16f','Different L03.1')
+    check(digest((fourth/'checksums.json').read_bytes())=='df2ff94f5ea913c7f7c48e0b86fc7ab2c3727237cbf93e1a826ac24d28b6444c','Different L03.4')
+    check(digest((fifth/'checksums.json').read_bytes())=='5d74419d8800485ac280afa66ae55a6dc59381189e67a115974ae6a790051ffb','Different L03.5')
+    check(digest((sixth/'checksums.json').read_bytes())=='e1f3160dff1718de72f4d6b77158fe3586744fccdfbad52fb4386c4349cfa51b','Different L03.6')
+    check(digest((seventh/'checksums.json').read_bytes())=='4420956fc2be0f1897a9e447bfe5935251b496e7b03eed1c651e91e16f93b89a','Different L03.7')
+    check(digest((eighth/'checksums.json').read_bytes())=='65a3c62d31dec0d72a589573b0750a9b28dc2838f6bc94e7a557be1afac1da42','Different L03.8')
+    check(digest((ninth/'checksums.json').read_bytes())=='ec97324a86524fb9d17b9b37b9bbf280db7beed193efb346b749eed83cea0ab1','Different L03.9')
+    check(digest((tenth/'checksums.json').read_bytes())=='7251e761f7d8caa19d34d40bfddd602acc280e2d554b6c73c81770f37dfce909','Different L03.10')
+    check(digest((eleventh/'checksums.json').read_bytes())=='1b554aaa03e76f0ab4e5883bab38b050d1dfc961b4b4bc65dbe033b43f77f156','Different L03.11')
+    check(digest((twelfth/'checksums.json').read_bytes())=='8022403e22692267885dd4e28bf028fe9f7de74ec13a87ae906f4ee493335773','Different L03.12')
+    check(digest((thirteenth/'checksums.json').read_bytes())=='a1559e27359f88228a52042f1a2af6e3f0cdce1349649a487d7ee306f61cf2ba','Different L03.13')
+    check(digest((fourteenth/'checksums.json').read_bytes())=='eeb79fdb4ac9ca291fa97f0f02dc4cf73991a167dd1293b2b0beda49e91a8230','Different L03.14')
+    check(digest((fifteenth/'checksums.json').read_bytes())=='1fb1c49e389825c282548994cbc880329480c0863bb9ee408c3797d07c752f08','Different L03.15')
+    check(digest((sixteenth/'checksums.json').read_bytes())=='a2a3962bc09ae08b7d69005bb5631a4ac339f584c55ee62e0edea7854187d513','Different L03.16')
+    check(digest((seventeenth/'checksums.json').read_bytes())=='736eb68fbc1154edd0f3d7e707d8c02f0a0a348d2ce276f8fe11b42a840f2f17','Different L03.17')
+    check(digest((eighteenth/'checksums.json').read_bytes())=='752689b5c7fa388d1becbe83982571fdd952543f3bb4a888e0e537abcf74a465','Different L03.18')
+    check(digest((parent/'checksums.json').read_bytes())=='accc825dd716c51fbfc3deabd9beb1584551e9aa0ec7099db385f2e26e9be6cb','Different L03.19')
+    check(digest((second/'checksums.json').read_bytes())=='e182ea246906706adcd514a3b822d0d7fc6a890acec51d8b548c31f4a0b07873','Different L03.2')
+    check(digest((third/'checksums.json').read_bytes())=='f2b2262715ea18f9fef7d83d4f50f588914e3dd1c6d224a740e0f4970fc9da31','Different L03.3')
+    for folder,files in [(eighteenth,['coverage.csv']),(seventeenth,['coverage.csv']),(sixteenth,['coverage.csv']),(fifteenth,['coverage.csv']),(fourteenth,['coverage.csv']),(thirteenth,['coverage.csv']),(twelfth,['coverage.csv']),(eleventh,['coverage.csv']),(tenth,['coverage.csv']),(ninth,['coverage.csv']),(eighth,['coverage.csv']),(seventh,['coverage.csv']),(sixth,['coverage.csv']),(fifth,['coverage.csv']),(fourth,['coverage.csv']),(third,['coverage.csv']),(second,['coverage.csv']),(prior,['blank-forms.csv.xz']),(parent,['coverage.csv','next-100.csv'])]:
+        checks=json.loads((folder/'checksums.json').read_bytes())
+        for file in files:
+            check(checks[file]==digest((folder/file).read_bytes()),file)
+    ctx=read(source_dir/'contexts.csv')
+    rows=assess(ctx)
+    summary,report,reader,full=assemble(rows,source_dir/'support.csv')
+    dest.mkdir(exist_ok=True,parents=True)
+    if ledger:
+        from references import verify_ledger
+        verify_ledger(ctx,ledger)
+    write(dest/'citation-contexts.csv',CITATION_FIELDS,citation_contexts(rows))
+    total=sum(x[4] for x in summary)
+    check(len(rows)==1237 and total==883,'Unexpected totals')
+    (dest/'support.csv').write_bytes((source_dir/'support.csv').read_bytes())
+    packed(dest/'reader.json.gz',reader)
+    packed(dest/'lookup.json.gz',full)
+    write(dest/'coverage.csv',LABELS,summary)
+    write(dest/'readings.csv','rank variant surface lemma root_or_key pos rule count example left right note audit'.split(),report)
+    for name,selection in [('parallels',[r for r in rows if r['parallel']]),
+                           ('reference-review',[r for r in rows if int(r['ordinal'])in CANDIDATES]),
+                           ('held',[r for r in rows if not r['variant']])]:
+        cols='rank ordinal surface decision variant rule note parent_reason lemma root_or_key pos excerpt prior_passage_end following_passage_start headings_before headings_after preceding_source_line_end parallel reference_basis excluded_reference reference_note ledger_lemma ledger_root ledger_pos comparison passage_line audit'.split()
+        write(dest/(name+'.csv'),cols,[[r[k]for k in cols]for r in selection])
+    changes=Counter({r['surface']:int(r['provisional'])for r in read(second/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(third/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(fourth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(fifth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(sixth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(seventh/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(eighth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(ninth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(tenth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(eleventh/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(twelfth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(thirteenth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(fourteenth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(fifteenth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(sixteenth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(seventeenth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(eighteenth/'coverage.csv')})
+    changes.update({r['surface']:int(r['provisional'])for r in read(parent/'coverage.csv')})
+    changes.update({r['surface']:0 for r in rows})
+    changes.update(r['surface'] for r in rows if r['variant'])
+    holds=defaultdict(list)
+    for r in rows:
+        if not r['variant']:
+            holds[r['surface']].append(r)
+    # Recompute the full queue relative to the original blank census.
+    with lzma.open(prior/'blank-forms.csv.xz','rt',encoding='utf-8-sig',newline='')as f:
+        blanks=list(csv.DictReader(f))
+    updated=[]
+    for r in blanks:
+        w=r['surface']
+        if w in changes:
+            n=int(r['frequency'])-changes[w]-(9466 if w=='حديث' else 0)
+            check(n==len(holds[w]),w)
+            if not n:
+                continue
+            h=holds[w][0]
+            r.update(frequency=str(n),first_ordinal=h['ordinal'],passage=h['passage'],passage_source_line=h['passage_line'],
+                     article=h['article'],article_line=h['article_line'],reader=h['reader'],
+                     example=' '.join((h['left'],'‹'+w+'›',h['right'])).strip())
+        updated.append(r)
+    updated.sort(key=lambda r:(-int(r['frequency']),int(r['first_ordinal'])))
+    new=[r for r in updated if r['surface'] not in changes][:100]
+    for name,items in [('remaining-top-100',updated[:100]),('next-100',new)]:
+        write(dest/(name+'.csv'),list(items[0]),[list(x.values())for x in items])
+    remaining=sum(int(x['frequency'])for x in updated)
+    check(remaining==112986 and len(changes)==1900,'Blank census')
+    stats=dict(release='L03.20',source_sha256=SOURCE,reader_tokens=2908903,source_queue=len(rows),provisional=total,
+               held=len(rows)-total,previous_blanks=113869,remaining_blanks=remaining,remaining_spellings=len(updated),
+               cumulative_added=total+73488,complete_spellings=sum(x[5]==0 for x in summary),
+               all_top_100=sum(int(x['frequency'])for x in updated[:100]),next_100_new=sum(int(x['frequency'])for x in new),
+               selected_by_prior=dict(Counter(r['prior_status']for r in rows if r['variant'])),
+               reference_review=dict(Counter(r['reference_basis']for r in rows if r['reference_basis'])),
+               positions_with_headings=sum(bool(r['headings_before'] or r['headings_after']) for r in rows),
+               ledger_comparison=dict(Counter(r['comparison']for r in rows if r['parallel'])),
+               bracketed=sum('[‹'+r['surface']+'›]' in r['excerpt'] for r in rows),
+               internal_links=1622,supported_positions=len(full["support"]),variants=len(report),parallel_positions=sum(bool(r['parallel']) for r in rows),
+               queues={label:dict(spellings=len(ss),positions=sum(x[3]for x in ss),provisional=sum(x[4]for x in ss),
+                                  held=sum(x[5]for x in ss)) for label,ss in [('revisited',summary[:211]),('new',summary[211:])]},
+               lookup_sha256=digest(encode(full)),reader_sha256=digest(encode(reader)),contexts_sha256=CONTEXT)
+    (dest/'summary.json').write_bytes((json.dumps(stats,indent=2,ensure_ascii=False)+'\n').encode())
+    print(stats)
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('source_dir',type=Path)
+    ap.add_argument('dest',type=Path)
+    ap.add_argument('--prior',type=Path,default=HERE.parent/'L03.1')
+    ap.add_argument('--parent',type=Path,default=HERE.parent/'L03.19')
+    ap.add_argument('--second',type=Path,default=HERE.parent/'L03.2')
+    ap.add_argument('--third',type=Path,default=HERE.parent/'L03.3')
+    ap.add_argument('--fourth',type=Path,default=HERE.parent/'L03.4')
+    ap.add_argument('--fifth',type=Path,default=HERE.parent/'L03.5')
+    ap.add_argument('--sixth',type=Path,default=HERE.parent/'L03.6')
+    ap.add_argument('--seventh',type=Path,default=HERE.parent/'L03.7')
+    ap.add_argument("--eighth",type=Path,default=HERE.parent/"L03.8")
+    ap.add_argument("--ninth",type=Path,default=HERE.parent/"L03.9")
+    ap.add_argument("--tenth",type=Path,default=HERE.parent/"L03.10")
+    ap.add_argument("--ledger",type=Path,help="Replay verse checks against L02.24")
+    ap.add_argument("--eleventh",type=Path,default=HERE.parent/"L03.11")
+    ap.add_argument("--twelfth",type=Path,default=HERE.parent/"L03.12")
+    ap.add_argument("--thirteenth",type=Path,default=HERE.parent/"L03.13")
+    ap.add_argument("--fourteenth",type=Path,default=HERE.parent/"L03.14")
+    ap.add_argument("--fifteenth",type=Path,default=HERE.parent/"L03.15")
+    ap.add_argument("--sixteenth",type=Path,default=HERE.parent/"L03.16")
+    ap.add_argument("--seventeenth",type=Path,default=HERE.parent/"L03.17")
+    ap.add_argument("--eighteenth",type=Path,default=HERE.parent/"L03.18")
+    build(**vars(ap.parse_args()))
