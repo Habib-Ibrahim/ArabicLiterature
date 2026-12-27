@@ -1,7 +1,7 @@
 /* Static adapter included only in Pages exports. */
 "use strict";
 (() => {
-    let catalogue, approved;
+    let catalogue, approved, overview;
     const chunks = new Map();
     const load = async url => {
         const response = await fetch(url);
@@ -38,7 +38,14 @@
                 (!needle || (work.title + " " + work.author + " " + work.source_version)
                     .normalize("NFC").toLowerCase().includes(needle)));
             const offset = Number(query.get("offset") || 0), limit = Number(query.get("limit") || 50);
-            return {works: matching.slice(offset, offset + limit), total: matching.length,
+            // Keep the overview independent of the current search and page.
+            overview ??= {
+                works: config.works.length,
+                passages: config.works.reduce((sum, w) => sum + w.passage_count, 0),
+                tokens: config.works.reduce((sum, w) => sum + w.token_count, 0),
+                centuries: [...new Set(config.works.map(w => w.century_ah).filter(Boolean))].sort((a,b) => a-b)
+            };
+            return {works: matching.slice(offset, offset + limit), total: matching.length, overview,
                 genres: [...new Set(config.works.map(work => work.genre).filter(Boolean))].sort(),
                 analysis_published: config.include_analysis};
         }

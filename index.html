@@ -14,8 +14,38 @@ h1{font:normal 37px Georgia,serif;margin:0 0 7px}
 .reader-tools nav{margin-inline-start:auto}
 .reader-tools .controlrow{margin:0}
 .reader-tools #disagreementStatus{margin:4px 0 0;text-align:end}
-.catalogue{margin-top:12px;max-width:52rem}
-.catalogue .worklist{max-height:34vh}
+.catalogue{margin-top:20px}
+#overview{max-width:1180px;margin:auto}
+#overview .intro{margin:4px 0 16px;color:#425e51}
+#totals{display:flex;flex-wrap:wrap;gap:8px 32px;margin:12px 0 0;color:#526b60;font-size:14px}
+#totals b{font:normal 24px Georgia,serif;color:var(--green);margin-right:5px;font-variant-numeric:tabular-nums}
+#overview details{border:0;margin:12px 0 0;padding:0;color:#466654;font-size:13px}
+#overview details[open] summary{margin-bottom:6px}
+#overview details a{color:var(--green)}
+#overview summary{font-weight:500}
+.catalogue .filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.filters label{flex:1 1 155px;margin:0;font-size:13px}
+.filters label:first-child{flex:3 1 290px}
+.filters input,.filters select{margin-top:4px;font-size:15px;font-weight:400;color:var(--ink);height:44px}
+.catalogue .worklist{max-height:none;overflow:visible}
+.catalogue .work,.workhead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 100px 110px;align-items:baseline;gap:4px 16px;padding:12px;overflow-wrap:anywhere}
+.catalogue .work{color:var(--green);text-decoration:none;font-weight:600;line-height:1.45}
+.catalogue .work:hover,.catalogue .work:focus-visible{background:var(--paper);text-decoration:underline}
+.catalogue .work span:not(:first-child){color:#486154;font-weight:400;font-size:14px}
+.workhead{background:#edf3ed;color:var(--green);font-weight:650;font-size:13px}
+.catalogue .work span:nth-child(n+3),.workhead span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.catalogue .status{font-size:14px;color:#466654}
+.catalogue .controlrow{margin-bottom:0}
+#browseToggle{margin-bottom:12px}
+@media(max-width:680px){
+ #totals{gap:4px 16px;font-size:13px}#totals b{font-size:18px}
+ .catalogue .work{grid-template-columns:minmax(0,1fr) auto;padding:12px 4px;gap:3px 8px}
+ .catalogue .work span:first-child{grid-column:1/-1}
+ .catalogue .work span:nth-child(3),.workhead{display:none}
+ .catalogue .work span:last-child::after{content:" tokens"}
+ .catalogue .work span:not(:first-child){font-size:12px}
+ .catalogue .filters label{flex-basis:100%}
+}
 .paper{width:100%;max-width:68rem;justify-self:center}
 .analysis-header h2{margin:0}
 .analysis-header{margin-bottom:12px}
@@ -76,27 +106,39 @@ summary{cursor:pointer;font-weight:650}
 @media(max-width:700px){.reader-tools nav{margin-inline-start:0}.reading{font-size:var(--arabic-font-size,23px)}.paper{padding:16px;min-height:unset}h1{font-size:30px}}
 .phase1-analysis{border-left:4px solid var(--green);padding-left:12px;margin-bottom:14px}.phase1-analysis small{color:var(--muted)}
 .scholarly-reading{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.scholarly-reading label{display:block;margin-top:8px}.scholarly-reading input{width:100%;box-sizing:border-box;margin:3px 0 8px}.scholarly-reading button.work{margin:3px 0;text-align:start;width:100%}.scholarly-reading summary{cursor:pointer;font-weight:650;margin:8px 0}
-</style><script src="./pages-reader.js?v=l02-24"></script><script defer src="./pages-pos-labels.js?v=l02-24"></script><script defer src="./pages-phase1.js?v=l02-24"></script><script defer src="./pages-analysis-panel.js?v=l03-38"></script><script defer src="./pages-candidate-picker.js?v=l02-24"></script><script defer src="./pages-scholarly-reading.js?v=1"></script><script defer src="./pages-evidence.js"></script></head><body>
+</style><script src="./pages-reader.js?v=catalogue-1"></script><script defer src="./pages-pos-labels.js?v=l02-24"></script><script defer src="./pages-phase1.js?v=l02-24"></script><script defer src="./pages-analysis-panel.js?v=l03-38"></script><script defer src="./pages-candidate-picker.js?v=l02-24"></script><script defer src="./pages-scholarly-reading.js?v=1"></script><script defer src="./pages-evidence.js"></script></head><body>
 <header><a href="index.html">ArabicLiterature · الأدب العربي</a><a href="dictionary.html">Lisān al-ʿArab · لسان العرب</a><a id="searchLink" href="search.html">Corpus search</a><a id="historyLink" href="analysis-versions.html">Analysis history</a></header>
-<main><h1>Scholarly library</h1>
-<p id="libraryIntro" class="intro muted">Read indexed Arabic works continuously, explore provisional AAW2 morphological analyses, and propose scholarly corrections.</p>
-<aside class="panel" id="aaw2-v4-phase1-release" aria-label="AAW2 v4 Phase I release">
-<strong>AAW2 v4 — Phase I · L02.24</strong>
+<main>
+<section id="overview" aria-labelledby="libraryHeading">
+<h1 id="libraryHeading" tabindex="-1">Scholarly library</h1>
+<p id="libraryIntro" class="intro muted">Browse Arabic works from OpenITI by title, author or century. Select a work to read the text and explore its AAW2 analyses.</p>
+<div id="totals" hidden></div>
+<details id="aaw2-v4-phase1-release">
+<summary>Muṣḥaf audit and AAW2 release notes · L02.24</summary>
 <span> The Muṣḥaf audit covers all 114 suras. L02.24 resolves the final 93 queued positions. Review the readings and recorded alternatives, including إل ياسين at Q 37:130. <a href="./mushaf-24.html">Explore the audit · مراجعة المصحف</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.24.md">L02.24</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.23.md">L02.23</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.22.md">L02.22</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.21.md">L02.21</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.20.md">L02.20</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.19.md">L02.19</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.18.md">L02.18</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.17.md">L02.17</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.16.md">L02.16</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.15.md">L02.15</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.14.md">L02.14</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.13.md">L02.13</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.12.md">L02.12</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.11.md">L02.11</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.10.md">L02.10</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.9.md">L02.9</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.8.md">L02.8</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.7.md">L02.7</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.6.md">L02.6</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.5.md">L02.5</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.4.md">L02.4</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.3.md">L02.3</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.2.md">L02.2</a> · <a href="https://github.com/Habib-Ibrahim/ArabicLiterature/blob/main/analysis-v4-phase1/L02.md">L02.1</a> · <a href="./analysis-v4-phase1/l02-v24.json.gz" download>Download the cumulative patch</a>. <a href="https://doi.org/10.5281/zenodo.25202793" rel="noopener">Base release with native candidates, before L02.1 (DOI: 10.5281/zenodo.25202793)</a>. <a href="https://doi.org/10.5281/zenodo.25199255" rel="noopener">Previous selected-reading-only release (DOI: 10.5281/zenodo.25199255)</a>.</span>
-</aside>
+</details>
+<section class="panel catalogue" id="cataloguePanel" aria-label="Browse works">
+<div class="filters">
+<label for="filter">Title or author<input id="filter" type="search" placeholder="Search the catalogue" autocomplete="off"></label>
+<label for="century">Century (AH)<select id="century"><option value="">All centuries</option></select></label>
+<label id="genreField" for="genre" hidden>Genre<select id="genre"><option value="">All genres</option></select></label>
+</div>
+<div class="controlrow">
+<div id="workstatus" class="status" role="status">Loading indexed works…</div>
+<div><button id="prevworks" disabled>Previous</button> <button id="nextworks" disabled>Next</button></div>
+</div>
+<div class="workhead" id="workhead" aria-hidden="true" hidden><span>Work</span><span>Author</span><span>Century AH</span><span>Tokens</span></div>
+<div id="works" class="worklist"></div>
+<div class="controlrow" id="bottomPager" hidden><button id="prevEnd">Previous</button><button id="nextEnd">Next</button></div>
+</section>
+</section>
+<div id="readerView" hidden>
 <div class="reader-tools">
-<button type="button" id="browseToggle" aria-expanded="false" aria-controls="cataloguePanel">Browse works</button>
+<button type="button" id="browseToggle">← All works</button>
 <nav id="disagreements" hidden aria-label="Contextual disagreements">
 <div class="controlrow"><button id="prevDisagreement" type="button" disabled>Previous disagreement</button><button id="nextDisagreement" type="button" disabled>Next disagreement</button></div>
 <p class="muted" id="disagreementStatus" aria-live="polite"></p></nav>
 </div>
-<aside class="panel catalogue" id="cataloguePanel" aria-label="Browse works" hidden>
-<label for="filter">Title or author</label><input id="filter" placeholder="Search entire library">
-<label for="century">Century (AH)</label><select id="century"><option value="">All centuries</option></select>
-<label for="genre">Genre</label><select id="genre"><option value="">All genres</option></select>
-<div id="workstatus" class="status" role="status">Loading indexed works…</div><div id="works" class="worklist"></div>
-<div class="controlrow"><button id="prevworks" disabled>Previous</button><button id="nextworks" disabled>Next</button></div>
-</aside>
 <div class="layout">
 <section class="panel paper" id="readingPanel"><h2 id="title" class="title" tabindex="-1">Choose a work</h2><p id="byline" class="muted byline"></p>
 <div class="controlrow"><span id="locator" class="status">—</span><label for="fontsize">Arabic font <select id="fontsize"><option value="23">Small</option><option value="26" selected>Medium</option><option value="30">Large</option><option value="34">Extra large</option></select></label></div>
@@ -117,13 +159,13 @@ summary{cursor:pointer;font-weight:650}
 <label for="reviewer">Name (optional)</label><input id="reviewer" maxlength="120">
 <div class="controlrow"><button type="submit" class="primary" id="submit" disabled>Submit for review</button></div>
 <div class="status" id="correctionstatus" role="status">Select a word, or choose text/structure for a work-level proposal.</div>
-</form></details></aside></div></main>
+</form></details></aside></div></div></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 let listing=[],catalogTotal=0,offset=0,selectedWork=null,selectedWorkMeta=null,selectedSourceVersion="",nextStart=null,selectedToken=null,loadSerial=0,querySerial=0,debounce=null;
 const pages=window.aawPages;
-let deepLink=pages ? new URLSearchParams(location.search) : null;
+
 if(pages){
  $("searchLink").hidden=$("historyLink").hidden=true;
  $("proposalPolicy").textContent="Suggestions open in GitHub Issues. Their visibility follows the repository access settings.";
@@ -162,12 +204,40 @@ function readablePos(value){
  if(typeof value!=="string"||!value.trim())return "Not established";
  return value.split("@").map(tag=>(posDefinitions[tag]||posDefinitions[posAliases[tag]]) ? tag+": "+(posDefinitions[tag]||posDefinitions[posAliases[tag]])+(posAliases[tag]?" (alias: "+posAliases[tag]+")":"") : "AAW2 tag "+tag+" (definition unavailable)").join(" + ");
 }
-function showCatalogue(open){
- $("cataloguePanel").hidden=!open;
- $("browseToggle").setAttribute("aria-expanded",String(open));
- if(open)$("filter").focus();
+function showCatalogue(){
+ // Ignore late passage responses if the reader has already been closed.
+ loadSerial++;selectedWork=null;selectedWorkMeta=null;nextStart=null;
+ detail(null);
+ $("reading").replaceChildren();
+ $("readerView").hidden=true;
+ $("overview").hidden=false;
+ $("libraryHeading").focus({preventScroll:true});
+ window.scrollTo(0,0);
 }
-$("browseToggle").onclick=()=>showCatalogue($("cataloguePanel").hidden);
+function workURL(id){
+ const url=new URL(location.href);
+ url.hash="";
+ for(const key of ["work","passage","token"])url.searchParams.delete(key);
+ if(id)url.searchParams.set("work",id);
+ return url;
+}
+$("browseToggle").onclick=()=>{
+ if(pages)history.pushState(null,"",workURL(null));
+ showCatalogue();
+};
+async function followLocation(){
+ const params=new URLSearchParams(location.search);
+ const id=params.get("work");
+ if(!id){showCatalogue();return}
+ const start=Number(params.get("passage")||0);
+ await openWork(id,Number.isSafeInteger(start)&&start>=0?start:0);
+ const token=params.get("token");
+ if(selectedWork===id&&token){
+  const node=document.getElementById(token);
+  if(node&&$("reading").contains(node))node.click();
+ }
+}
+if(pages)window.addEventListener("popstate",followLocation);
 function closeAnalysis(){
  const origin=selectedToken && document.getElementById(selectedToken.id);
  $("analysisPanel").hidden=true;
@@ -366,12 +436,47 @@ if(!ambiguous){
 $("correctionstatus").textContent="Token: "+token.id
 }
 function drawWorks(){
-const root=$("works");root.replaceChildren();
-for(const w of listing){const btn=document.createElement("button");btn.className="work";btn.setAttribute("aria-current",String(w.id===selectedWork));
-btn.textContent=w.title;const sub=document.createElement("small");const ambiguity=w.token_count?(100*w.ambiguous_count/w.token_count).toFixed(1):"0.0";
-sub.textContent=w.author+" · "+(w.genre||"Unclassified")+(pages?"":" · "+ambiguity+"% ambiguous");btn.append(sub);btn.onclick=()=>{openWork(w.id);$("title").focus();};root.append(btn)}
-$("workstatus").textContent=catalogTotal.toLocaleString()+" matching works · "+listing.length+" on this page";
-$("prevworks").disabled=offset===0;$("nextworks").disabled=offset+listing.length>=catalogTotal;
+ const root=$("works");root.replaceChildren();
+ for(const w of listing){
+  const row=document.createElement(pages?"a":"button");
+  row.className="work";
+  if(pages)row.href=workURL(w.id);
+  for(const value of [w.title,w.author,w.century_ah||"—",w.token_count.toLocaleString("en")]){
+   const cell=document.createElement("span");cell.textContent=value;row.append(cell);
+  }
+  row.onclick=event=>{
+   if(pages){
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+    event.preventDefault();
+    history.pushState(null,"",row.href);
+   }
+   openWork(w.id);
+   $("title").focus({preventScroll:true});window.scrollTo(0,0);
+  };
+  root.append(row);
+ }
+ const end=offset+listing.length;
+ $("workstatus").textContent=listing.length
+   ? "Showing "+(offset+1).toLocaleString("en")+"–"+end.toLocaleString("en")+" of "+catalogTotal.toLocaleString("en")+(catalogTotal===1?" work":" works")
+   : "No matching works. Try a different title, author or century.";
+ $("workhead").hidden=!listing.length;
+ $("bottomPager").hidden=listing.length<10||catalogTotal===listing.length;
+ $("prevworks").disabled=$("prevEnd").disabled=offset===0;
+ $("nextworks").disabled=$("nextEnd").disabled=end>=catalogTotal;
+}
+function centuryLabel(n){
+ const suffix=(n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th");
+ return n+suffix+" century AH";
+}
+function showOverviewStats(stats){
+ if(!stats||!$("totals").hidden)return;
+ for(const key of ["works","passages","tokens"]){
+  const item=document.createElement("span"),count=document.createElement("b");
+  count.textContent=stats[key].toLocaleString("en");
+  item.append(count," "+key);$("totals").append(item);
+ }
+ $("totals").hidden=false;
+ for(const n of stats.centuries)$("century").add(new Option(centuryLabel(n),String(n)));
 }
 async function loadWorks(newOffset=0){const call=++querySerial;try{
 const params=new URLSearchParams({limit:"50",offset:String(newOffset)});
@@ -380,21 +485,16 @@ if($("century").value)params.set("century",$("century").value);
 if($("genre").value)params.set("genre",$("genre").value);
 const data=await api("/api/works?"+params);
 if(call!==querySerial)return;offset=newOffset;listing=data.works;catalogTotal=data.total;
+showOverviewStats(data.overview);
+$("genreField").hidden=!data.genres?.length;
 if($("genre").options.length===1)for(const g of data.genres||[]){const o=document.createElement("option");o.value=g;o.textContent=g;$("genre").append(o)}
 if(pages&&data.analysis_published===false){
- $("libraryIntro").textContent="Read OpenITI texts, inspect AAW2 analyses, and suggest corrections.";
  $("analysisHeading").textContent="Word analysis";
  $("analysisNotice").hidden=true;
  for(const option of $("field").options) if(["lemma","root","pos"].includes(option.value)) option.disabled=true;
  if($("field").selectedOptions[0]?.disabled)$("field").value="text";
 }
 drawWorks();
-if(!selectedWork&&deepLink?.get("work")){
- const link=deepLink;deepLink=null;
- const start=Number(link.get("passage")||0);
- await openWork(link.get("work"),Number.isSafeInteger(start)&&start>=0?start:0);
- document.getElementById(link.get("token"))?.click();
-}else if(!selectedWork&&listing.length)await openWork(listing[0].id);
 }catch(e){if(call===querySerial)$("workstatus").textContent="Library unavailable: "+e.message}}
 function appendSourceFragment(target,fragment){
     // Show source/editorial numbering separately styled; never delete digits
@@ -453,9 +553,10 @@ nextStart=data.next_start;$("more").hidden=nextStart===null;$("more").disabled=f
 $("locator").textContent="Passages "+$("reading").querySelectorAll(".passage").length+" / "+data.passage_count;
 $("notices").textContent=(data.work.source_license.startsWith("RIGHTS_NOT_REVIEWED")?"PRIVATE RESEARCH PREVIEW — NOT CLEARED FOR PUBLICATION OR REDISTRIBUTION. ":"")+"Source: "+data.work.source_version+" · License: "+data.work.source_license+(data.work.source_attribution?" · "+data.work.source_attribution:"")+(data.analysis_published===false?"":" · Automatic, preliminary AAW2 analysis");
 }catch(e){if(serial===loadSerial){$("notices").textContent="Unable to load: "+e.message;$("more").disabled=false}}}
-async function openWork(id,start=0){showCatalogue(false);$("workCorrection").hidden=true;selectedWork=id;selectedWorkMeta=null;loadSerial++;const serial=loadSerial;selectedToken=null;nextStart=start;
+async function openWork(id,start=0){
+$("overview").hidden=true;$("readerView").hidden=false;$("workCorrection").hidden=true;selectedWork=id;selectedWorkMeta=null;loadSerial++;const serial=loadSerial;selectedToken=null;nextStart=start;
 $("title").textContent="Loading…";$("byline").textContent="";$("reading").replaceChildren();$("more").hidden=true;detail(null);
-$("submit").disabled=false;drawWorks();
+$("submit").disabled=false;
 await readMore();
 if(serial!==loadSerial)return;
 // Fill title/author after first chunk, without requesting the whole text.
@@ -464,8 +565,13 @@ if(item){$("workCorrection").hidden=false;$("title").textContent=item.title;$("b
 else $("title").textContent="Selected work";
 }
 $("more").onclick=readMore;
-$("prevworks").onclick=()=>loadWorks(Math.max(0,offset-50));
-$("nextworks").onclick=()=>loadWorks(offset+50);
+function turnPage(delta){
+ clearTimeout(debounce);
+ loadWorks(Math.max(0,offset+delta));
+ $("cataloguePanel").scrollIntoView({block:"start"});
+}
+$("prevworks").onclick=$("prevEnd").onclick=()=>turnPage(-50);
+$("nextworks").onclick=$("nextEnd").onclick=()=>turnPage(50);
 $("filter").oninput=()=>{clearTimeout(debounce);debounce=setTimeout(()=>loadWorks(0),220)};
 $("century").onchange=()=>loadWorks(0);$("genre").onchange=()=>loadWorks(0);
 $("fontsize").onchange=()=>{$("reading").style.setProperty("--arabic-font-size",$("fontsize").value+"px")};
@@ -483,6 +589,7 @@ suggestion:$("suggestion").value,reason:$("reason").value,reviewer:$("reviewer")
 $("correctionstatus").textContent="Proposal #"+result.proposal_id+" saved privately for review.";
 $("suggestion").value="";$("reason").value="";
 }catch(err){$("correctionstatus").textContent="Not saved: "+err.message}finally{$("submit").disabled=false}};
-for(let i=1;i<=20;i++){const o=document.createElement("option");o.value=String(i);o.textContent=i+"th century AH";$("century").append(o)}
+if(!pages)for(let i=1;i<=20;i++)$("century").add(new Option(centuryLabel(i),String(i)));
 loadWorks();
+if(pages&&new URLSearchParams(location.search).get("work"))followLocation();
 </script></body></html>
