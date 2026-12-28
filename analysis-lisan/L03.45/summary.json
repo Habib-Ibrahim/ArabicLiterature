@@ -1,0 +1,40 @@
+{
+  "release": "L03.45",
+  "positions": 252,
+  "forms": 227,
+  "returning": 252,
+  "new": 0,
+  "provisional": 28,
+  "held": 224,
+  "outside": 8416,
+  "screened": 8668,
+  "methods": {
+    "letter": 17,
+    "space": 8,
+    "contrast": 186,
+    "related": 10,
+    "five": 18,
+    "caution": 13
+  },
+  "comparisons": {
+    "flanked": 125,
+    "edge": 124,
+    "boundary": 13
+  },
+  "comparison_positions": 228,
+  "evidence": 92,
+  "proposed_spellings": 10,
+  "fully_proposed": 10,
+  "original_gaps_proposed": 178582,
+  "cumulative_selected": 178717,
+  "revisions": 135,
+  "remaining_blanks": 8640,
+  "remaining_spellings": 7333,
+  "next_forms": 7333,
+  "next_total": 8640,
+  "unseen": 0,
+  "next_100": 161,
+  "reader_sha256": "047064b4f122b14a9d03423b51cf1811e6ad31246c0f4f4456ddf5868d441b3a",
+  "lookup_sha256": "dc1b5b8012c04e3ae0cadaa40abd873607376744474d07a32ebfb41eebf0191a",
+  "parts": 1
+}
