@@ -25,7 +25,7 @@
   }
   if(bytes[0]===31&&bytes[1]===139)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
-  if(digest!=="316f0922bd704db555155b71c28729e0af3a915fea923a58e7961dcb4d5817b8")throw Error("Edition mismatch");
+  if(digest!=="d3300e20fadbc74903f3460ddad6811e8514ae2e524d928500e1e6f77cb3a5b1")throw Error("Edition mismatch");
   const {summary,work,readings,notes,rows,concordance,openings,pairs,alternatives,edges,boundaries,lexical,cues,spans,related,inflected}=JSON.parse(new TextDecoder().decode(bytes));
   const choicesByID=new Map();
   for(const [key,first] of Object.entries(pairs))choicesByID.set(Number(key),[first,...(alternatives[key]||[])]);

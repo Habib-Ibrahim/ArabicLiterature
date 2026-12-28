@@ -110,6 +110,14 @@ def verify(rebuilt=None,output=None,offline=None):
         check(by[n]['lemma']==lm,n)
     check(by[2749150]['pos']=='WAW@ismmas1'and by[2750154]['pos']=='WAW@ismhayw','Homograph')
     check(Counter(t['earlier_audit'].split('/')[-1].split('?')[0]for t in rows)=={'lisan-342.html':1180,'lisan-343.html':8714},'Previous reviews')
+    for n,lemma,tag in [(1513496,'مُخْفٍ','adj4act'), (2398371,'مُتَّخِذ@ها','adj8act@DMT'),
+                         (2407523,'مُرْسِل@ها','adj4act@DMT'), (1744457,'و@مُنْتَظِر@ك','WAW@adj8act@DMT'),
+                         (1547419,'طَارَقَ@ها','f3l03@DMT'), (1580355,'مُسْتَأْصِل','adj10act'),
+                         (2096025,'و@حَاطِب','WAW@adj1act')]+[(i,'شَاخَسَ','f3l03') for i in (1229977,1437682,2174788)]:
+        check(by[n]['tier']=='specific' and (by[n]['lemma'],by[n]['pos'])==(lemma,tag),n)
+    for n,key in [(1050514,'و@صعصع@ه'),(1053212,'رمرم'),(1178209,'و@دنقش'),(1346725,'سفسف'),
+                  (1750256,'طخطخ'),(2526124,'كعكع@ه')]:
+        check(by[n]['tier']=='specific' and by[n]['root_or_key']==key,n)
     from inflect import nouns, verbs, parts, plain as strip_marks
     inf=book['inflected']
     check(len(inf)==s['inflected_positions']==2964 and table(list(inf.values()))==gzip.decompress((HERE/'inflections.csv.gz').read_bytes()),'Inflections')
@@ -206,7 +214,7 @@ def verify(rebuilt=None,output=None,offline=None):
         site=HERE.parents[1]
         html=(site/'lisan-344.html').read_text('utf8')
         js=(site/'pages-lisan-344.js').read_text('utf8')
-        tag='<script src="./pages-lisan-344.js?v=l03-44"></script>'
+        tag='<script src="./pages-lisan-344.js?v=l03-44b"></script>'
         check(html.count(tag)==1 and s['lookup_sha256']in js,'Browser version')
         inject='<script>window.offline344="'+base64.b64encode(raw).decode()+'";</script>\n<script>'+js+'</script>'
         html=html.replace('./analysis-lisan/L03.44/reference-review.csv','data:text/csv;charset=utf-8;base64,'+base64.b64encode((HERE/'reference-review.csv').read_bytes()).decode())
