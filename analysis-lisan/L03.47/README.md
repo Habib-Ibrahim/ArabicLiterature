@@ -6,6 +6,9 @@ The review covers **227 positions in 159 spellings**. Each position carries an A
 
 ## Reviewing the printed lines
 
+[Review readings and propose corrections](https://habib-ibrahim.github.io/ArabicLiterature/lisan-347-review.html?view=review) opens the six uncertain readings. Use **صور الأسطر** to see all 58 scans. Choose **اقتراح قراءة أخرى** to transcribe a line or propose an editorial correction. You can confirm agreement with the print and propose an emendation at the same time. Notes are optional. **استيراد قراراتي** loads a local L03.47 confirmations or decisions CSV. **تصدير قراراتي** saves your work. The tool keeps decisions in the current browser and does not send them to the repository. The original report and release checksums are unchanged.
+
+
 Open [صور الأسطر](https://habib-ibrahim.github.io/ArabicLiterature/lisan-347.html?view=scans) to compare a highlighted digital occurrence with its printed line. Select the image or **تكبير** to enlarge it. Select **حفظ السطر** to save an individual image with volume, page and ordinal in its name. **صورة الصفحة** opens the full leaf. The standalone reader embeds all 58 images and the comparison CSV for offline review.
 
 | Evidence for the 59 suspects | Positions | Interpretation |
