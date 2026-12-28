@@ -132,7 +132,8 @@
         "L03.44":"29ee4b4852e0bc01dc047281f5a8a5c93ae53860f54e53665a36bf5a3c5860ab",
         "L03.45":"047064b4f122b14a9d03423b51cf1811e6ad31246c0f4f4456ddf5868d441b3a",
         "L03.46":"49228b11a760ad897618ed355b99d42dd71a8045bb7795190baac1925057086e",
-        "L03.47":"0dac3ca66b6a0e575d3177dc53b1ba76e3b59eb2d473c1d769580d6ca654efae"
+        "L03.47":"0dac3ca66b6a0e575d3177dc53b1ba76e3b59eb2d473c1d769580d6ca654efae",
+        "L03.48":"b4d012bccd69f7964879f1314b0f6179ae52ecb9f7a056373cd8e0a4280331fb"
     };
     async function priority(work,token,legacy,edition) {
         if(work.id!==lisanWork || work.source_sha256!=="34fa56710a5b701532a34cb70f8fe440b261e80ae3c40d9667d18b65be7ed86d" ||
