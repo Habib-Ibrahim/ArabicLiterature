@@ -1,0 +1,57 @@
+{
+  "release": "L03.46",
+  "positions": 384,
+  "forms": 316,
+  "returning": 384,
+  "new": 0,
+  "provisional": 205,
+  "held": 179,
+  "outside": 8256,
+  "screened": 8640,
+  "methods": {
+    "letter": 17,
+    "space": 8,
+    "contrast": 186,
+    "priority": 160,
+    "caution": 13
+  },
+  "comparisons": {
+    "flanked": 119,
+    "boundary": 13,
+    "edge": 124
+  },
+  "comparison_positions": 224,
+  "printed": 73,
+  "printed_pages": 55,
+  "printing": {
+    "different": 17,
+    "close": 6,
+    "separate": 8,
+    "agreement": 6,
+    "mnemonic": 1,
+    "vowels": 25,
+    "print-like": 1,
+    "retained": 8,
+    "faint": 1
+  },
+  "new_checks": 59,
+  "priority_positions": 161,
+  "priority_provisional": 131,
+  "overlap": [
+    1533887
+  ],
+  "proposed_spellings": 151,
+  "fully_proposed": 137,
+  "original_gaps_proposed": 178787,
+  "cumulative_selected": 178922,
+  "revisions": 135,
+  "remaining_blanks": 8435,
+  "remaining_spellings": 7196,
+  "next_forms": 7196,
+  "next_total": 8435,
+  "unseen": 0,
+  "next_100": 168,
+  "reader_sha256": "49228b11a760ad897618ed355b99d42dd71a8045bb7795190baac1925057086e",
+  "lookup_sha256": "0b2eca72feaf66ca2747d1be4705808e356fbf6d568ef816430bb3984887a937",
+  "parts": 1
+}
