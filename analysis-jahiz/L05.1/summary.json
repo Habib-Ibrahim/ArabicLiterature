@@ -1,0 +1,46 @@
+{
+  "release": "L05.1",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_c7e612684bcaa4326bb73f45",
+  "words": 6596,
+  "passages": 239,
+  "older_gaps": 155,
+  "phase_gaps": 43,
+  "overlay_changes": 33,
+  "reviewed_positions": 453,
+  "states": {
+    "revise": 346,
+    "keep": 60,
+    "supply": 42,
+    "span": 2,
+    "part": 2,
+    "split": 1
+  },
+  "candidate_matches": {
+    "exact": 154,
+    "outside": 151,
+    "empty": 42,
+    "pos": 36,
+    "marks": 4,
+    "root_pos": 1
+  },
+  "gaps_disposition": {
+    "supply": 42,
+    "split": 1
+  },
+  "new_token_analyses": 388,
+  "qualified": [
+    50,
+    159,
+    164,
+    443,
+    4003
+  ],
+  "legacy_only": 116,
+  "gap_overlap": 39,
+  "lam": {
+    "question": 11,
+    "negation": 48
+  },
+  "simile": 28
+}

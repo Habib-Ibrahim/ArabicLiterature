@@ -1,0 +1,65 @@
+{
+  "parent": "58c84dd7579793ef3d6b63d9ee5a255eb4dc1a09",
+  "work": {
+    "id": "openiti_a89f23c872e41e220a1259be",
+    "title": "JalinusFiMawludLiSabcatAshhur",
+    "author": "0259HunaynIbnIshaq",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown",
+    "source_sha256": "12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown",
+    "token_count": 2874,
+    "passage_count": 25,
+    "passage_routes": [
+      [
+        0,
+        0,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "edition": "R. Walzer, Galens Schrift „Über die Siebenmonatskinder“, Rivista degli Studi Orientali XV/4 (1935), 323–357. Arabic 335–342.",
+  "pdf": "https://sapienzadigitallibrary.uniroma1.it/digital_object-download/02/RMS1L_003/RMS1L_00083131_0cf03223a8abfbcc7dc8d16f31d191ad6e264f07207169b344288e2eda933e792495e43325d7b7bae00d66254707efa9118dc64d3a2427a8cd34f4a428ce4624.pdf",
+  "pdf_sha256": "9fa651aea32510905940b7dd357293014ee75646ed8ca36dbce8cca1281ea8c9",
+  "offset": -271,
+  "openiti_url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0259HunaynIbnIshaq/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown",
+  "reader_uncompressed": "07991de20d399d6cb3d4c7f8c25b920513201bda699f4ec579971780bc6d3e70",
+  "audit_uncompressed": "0cada2a64096903d7402eda5eb9e5afbd0ada8cb021ed9f19f5d1eafb8b30edc",
+  "layer": "4.0-phase1+L02.24",
+  "old_source": {
+    "repo": "OpenITI/0275AH",
+    "ref": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+    "path": "data/0259HunaynIbnIshaq/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown"
+  },
+  "phase": {
+    "source_sha256": "12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b",
+    "token_count": 2874,
+    "selected_count": 2807,
+    "file": "openiti_a89f23c872e41e220a1259be.json.gz",
+    "sha256": "8a6af7cbcbe67a801c9080defd7e1b116fca33c1e4525514a6b3f705807aca04"
+  },
+  "overlay": {
+    "file": "l02-v24.json.gz",
+    "gzip": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+    "sha": "e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"
+  },
+  "base": {
+    "source_sha256": "12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b",
+    "packs": [
+      [
+        1,
+        2874,
+        "ArabicLiterature"
+      ]
+    ],
+    "predictions_sha256": "f86f54f6b3cd3014a9a30df1d8ada0e21722e4f32a7113a40884f2b9f3af432f"
+  },
+  "preceding_release": "analysis-galen/L04.1",
+  "comparison": "https://github.com/OpenITI/0275AH/blob/bcd338b0a4d98cfda90ff189320ddc4142e0f992/data/0259HunaynIbnIshaq/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown",
+  "comparison_sha256": "8fc1a919f69bf07ad9efaef3328ad77299de4517bb64fd010d6674f6c1bf4d87",
+  "comparison_tokens": 2883
+}

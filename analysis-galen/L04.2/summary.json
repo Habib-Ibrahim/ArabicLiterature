@@ -1,0 +1,68 @@
+{
+  "release": "L04.2",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_a89f23c872e41e220a1259be",
+  "words": 2874,
+  "passages": 25,
+  "older_gaps": 72,
+  "phase_gaps": 67,
+  "overlay_changes": 22,
+  "reviewed_positions": 672,
+  "states": {
+    "revise": 553,
+    "supply": 66,
+    "bracket": 24,
+    "keep": 17,
+    "hold": 6,
+    "extra": 1,
+    "span": 2,
+    "part": 3
+  },
+  "candidate_matches": {
+    "exact": 389,
+    "outside": 90,
+    "empty": 66,
+    "root_pos": 24,
+    "marks": 42,
+    "pos": 8
+  },
+  "gaps_disposition": {
+    "supply": 66,
+    "span": 1
+  },
+  "new_token_analyses": 619,
+  "qualified": [
+    1697,
+    1969,
+    2727
+  ],
+  "previous_open": {
+    "revise": 7,
+    "hold": 6,
+    "supply": 5,
+    "keep": 3,
+    "span": 2,
+    "part": 3,
+    "bracket": 1
+  },
+  "previous_outside": {
+    "maintain": 152,
+    "amend": 4,
+    "withdraw": 1,
+    "bracket": 3
+  },
+  "variants": {
+    "E": 3,
+    "R": 53,
+    "V": 13,
+    "U": 3
+  },
+  "open": [
+    548,
+    635,
+    1375,
+    1377,
+    1445,
+    1726
+  ]
+}

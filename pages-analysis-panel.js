@@ -166,30 +166,31 @@
         return entry;
     }
 
-    const galenWork = "openiti_a89f23c872e41e220a1259be";
-    let galenPromise;
-    async function readGalen(work, token, phase) {
-        if(work.source_sha256!=="12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b" || phase.version!=="4.0-phase1+L02.24" ||
-           !["unresolved","selected"].includes(phase.state)) throw Error("Galen source or version mismatch");
-        if(!galenPromise) galenPromise=(async()=>{
-            const resp=await fetch("./analysis-galen/L04.1/reader.json.gz");
-            if(!resp.ok) throw Error("Galen analysis unavailable");
+    const auditWorks = {"openiti_a89f23c872e41e220a1259be":{"path":"./analysis-galen/L04.2/","sha":"07991de20d399d6cb3d4c7f8c25b920513201bda699f4ec579971780bc6d3e70","full":"0cada2a64096903d7402eda5eb9e5afbd0ada8cb021ed9f19f5d1eafb8b30edc","name":"Galen","id":"openiti_a89f23c872e41e220a1259be","source":"12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b","release":"L04.2","file":"galen-402.html"},"openiti_c7e612684bcaa4326bb73f45":{"path":"./analysis-jahiz/L05.1/","sha":"6fc710a5202c9a12516cb6a3116eb9cfec948e576ef8e309706f463d1e591b73","full":"0de9e97618d14e27aba36ea0690eb358cd3207c7085e33a042ff469289993eb4","name":"al-Jāḥiẓ","id":"openiti_c7e612684bcaa4326bb73f45","source":"4862a147860fec1be95f82bc1d1495da6e5d71ef254d2a67ff67651f437a573a","release":"L05.1","file":"jahiz-501.html"}};
+    const audits = new Map();
+    async function readAudit(work, token, phase) {
+        const c = auditWorks[work.id];
+        if(work.source_sha256!==c.source || phase.version!=="4.0-phase1+L02.24" ||
+           !["unresolved","selected"].includes(phase.state)) throw Error("Source or version mismatch");
+        if(!audits.has(work.id)) audits.set(work.id,(async()=>{
+            const resp=await fetch(c.path+"reader.json.gz");
+            if(!resp.ok) throw Error("Audit unavailable");
             const bytes=new Uint8Array(await resp.arrayBuffer());
             const raw=bytes[0]===31 && bytes[1]===139 ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : bytes;
             const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)), x=>x.toString(16).padStart(2,"0")).join("");
-            if(digest!=="c2aed88886a052bfc4eedf39222a528b1251e4e9b087fa95770d776ce0719412")throw Error("Galen analysis mismatch");
+            if(digest!==c.sha)throw Error("Audit mismatch");
             const data=JSON.parse(new TextDecoder().decode(raw));
-            if(data.work!==galenWork || data.source!==work.source_sha256 || data.release!=="L04.1" || data.version!==phase.version) throw Error("Galen release mismatch");
+            if(data.work!==c.id || data.source!==c.source || data.release!==c.release || data.version!==phase.version) throw Error("Release mismatch");
             return new Map(data.rows.map(row=>[row[0],row]));
-        })().catch(error=>{galenPromise=null;throw error});
-        const n=Number(token.id.slice(galenWork.length+2));
-        if(token.id!==galenWork+".w"+String(n).padStart(8,"0"))throw Error("Galen ordinal mismatch");
-        const row=(await galenPromise).get(n);
+        })().catch(error=>{audits.delete(c.id);throw error}));
+        const n=Number(token.id.slice(c.id.length+2));
+        if(token.id!==c.id+".w"+String(n).padStart(8,"0"))throw Error("Ordinal mismatch");
+        const row=(await audits.get(c.id)).get(n);
         if(!row)return null;
-        const [ordinal,surface,before,after,state,focus,note]=row;
+        const [ordinal,surface,before,after,state,focus,note,page,line]=row;
         const base=phase.state==="selected"?[phase.reading.lemma,phase.reading.root,phase.reading.pos]:[];
-        if(surface!==token.surface || JSON.stringify(base)!==JSON.stringify(before))throw Error("Galen baseline mismatch");
-        return {ordinal,surface,after,state,focus,note};
+        if(surface!==token.surface || JSON.stringify(base)!==JSON.stringify(before))throw Error("Baseline mismatch");
+        return {ordinal,surface,after,state,focus,note,page,line,c};
     }
 
     async function read(work, token) {
@@ -200,9 +201,9 @@
         const phase1 = v4.status === "fulfilled" ? v4.value : {state:"unavailable"};
         if (legacy.status === "fulfilled") {
             const result={...legacy.value,phase1};
-            if (work.id===galenWork) {
-                try { result.galen=await readGalen(work,token,phase1); }
-                catch { result.galenUnavailable=true; }
+            if (Object.hasOwn(auditWorks,work.id)) {
+                try { result.audit=await readAudit(work,token,phase1); }
+                catch { result.auditUnavailable=auditWorks[work.id]; }
             }
             if (work.id===lisanWork) {
                 try {
@@ -267,20 +268,20 @@
             panel.append(box);
             return box;
         };
-        if (data.galen) {
-            const {ordinal,surface,after,state,focus,note}=data.galen;
+        if (data.audit) {
+            const {ordinal,surface,after,state,focus,note,page,line,c}=data.audit;
             const [lemma,root,pos]=after, key=focus==="name";
-            const titles={open:"Open question",keep:"Note on the existing analysis",supply:"Provisional analysis of a gap",revise:"Provisional contextual revision"};
-            const box=section("Galen · L04.1 · "+titles[state],after.length?[{lemma,root,pos,key}]:[],"No new analysis assigned.");
+            const titles={hold:"Open question",part:"Part of a joined word",span:"Analysis of the whole span",bracket:"Bracketed by the editor",extra:"Absent from this print",split:"Two words under one ID",keep:"Note on the existing analysis",supply:"Provisional analysis of a gap",revise:"Provisional contextual revision"};
+            const box=section(c.name+" · "+c.release+" · "+titles[state]+" · p. "+page+(line?", l. "+line:""),after.length?[{lemma,root,pos,key}]:[],"No new analysis assigned.");
             box.className=after.length?"lisan-analysis":"lisan-review";
             const p=document.createElement("p"), link=document.createElement("a");
             p.lang="ar";p.dir="rtl";p.textContent=note;
-            link.href="./galen-401.html?token="+ordinal;
+            link.href="./"+c.file+"?token="+ordinal;
             link.textContent="Review in context · "+surface;
             box.append(p,link);
             if(key)box.append(document.createTextNode(" · For foreign names the root field is a lookup key."));
-        } else if (data.galenUnavailable) {
-            section("Galen · L04.1",[],"The contextual layer could not be verified. Earlier records follow.");
+        } else if (data.auditUnavailable) {
+            section(data.auditUnavailable.name+" · "+data.auditUnavailable.release,[],"The contextual layer could not be verified. Earlier records follow.");
         }
         if (data.lisanHold || Object.hasOwn(releases,data.lisan?.edition)) {
             const entry=data.lisanHold||data.lisan;
