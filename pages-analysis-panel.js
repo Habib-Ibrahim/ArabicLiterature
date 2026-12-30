@@ -166,7 +166,7 @@
         return entry;
     }
 
-    const auditWorks = {"openiti_a89f23c872e41e220a1259be":{"path":"./analysis-galen/L04.2/","sha":"07991de20d399d6cb3d4c7f8c25b920513201bda699f4ec579971780bc6d3e70","full":"0cada2a64096903d7402eda5eb9e5afbd0ada8cb021ed9f19f5d1eafb8b30edc","name":"Galen","id":"openiti_a89f23c872e41e220a1259be","source":"12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b","release":"L04.2","file":"galen-402.html"},"openiti_c7e612684bcaa4326bb73f45":{"path":"./analysis-jahiz/L05.2/","sha":"ab76da0d583bea02de1818cea7080e73a2ab5c05f43b571cdf86d26879a15f8a","full":"a2fae7f1402061c725016ea92c69137749507707af2a0702c5f764fd53d7dfcd","name":"al-Jāḥiẓ","id":"openiti_c7e612684bcaa4326bb73f45","source":"4862a147860fec1be95f82bc1d1495da6e5d71ef254d2a67ff67651f437a573a","release":"L05.2","file":"jahiz-502.html"}};
+    const auditWorks = {"openiti_a89f23c872e41e220a1259be":{"path":"./analysis-galen/L04.2/","sha":"07991de20d399d6cb3d4c7f8c25b920513201bda699f4ec579971780bc6d3e70","full":"0cada2a64096903d7402eda5eb9e5afbd0ada8cb021ed9f19f5d1eafb8b30edc","name":"Galen","id":"openiti_a89f23c872e41e220a1259be","source":"12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b","release":"L04.2","file":"galen-402.html"},"openiti_c7e612684bcaa4326bb73f45":{"path":"./analysis-jahiz/L05.3/","sha":"7cd2bb4d6ebb43935ea9f313549e32d3b934a07dd55cc46a90e8fa3e21766b3d","full":"e738f76d0f081bdaf87614ff2f1e6d8d13dec7919ff98109d810659583008212","name":"al-Jāḥiẓ","id":"openiti_c7e612684bcaa4326bb73f45","source":"4862a147860fec1be95f82bc1d1495da6e5d71ef254d2a67ff67651f437a573a","release":"L05.3","file":"jahiz-503.html"}};
     const audits = new Map();
     async function readAudit(work, token, phase) {
         const c = auditWorks[work.id];
