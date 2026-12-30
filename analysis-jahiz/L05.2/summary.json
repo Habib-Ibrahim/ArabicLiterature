@@ -1,0 +1,128 @@
+{
+  "release": "L05.2",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_c7e612684bcaa4326bb73f45",
+  "words": 6596,
+  "passages": 239,
+  "older_gaps": 155,
+  "phase_gaps": 43,
+  "overlay_changes": 33,
+  "reviewed_positions": 1515,
+  "remaining": 5081,
+  "batch_states": {
+    "revise": 587,
+    "keep": 474,
+    "hold": 1
+  },
+  "batch_focus": {
+    "ma": 178,
+    "particles": 254,
+    "man": 247,
+    "degree": 129,
+    "wonder": 26,
+    "syntax": 105,
+    "humor": 123
+  },
+  "batch_qualified": [
+    337,
+    1236,
+    1571,
+    1580,
+    2230,
+    2315,
+    2484,
+    2574,
+    2581,
+    3138,
+    4134,
+    4398,
+    4757,
+    4775,
+    6293
+  ],
+  "open": [
+    6325
+  ],
+  "roles": {
+    "relative": 116,
+    "question": 22,
+    "conditional": 48,
+    "verb": 3,
+    "compound": 11,
+    "preposition": 195,
+    "negation": 19,
+    "duration": 5,
+    "masdar": 31,
+    "emphasis": 2,
+    "when": 3,
+    "restriction": 8,
+    "frequency": 2,
+    "comparison": 7,
+    "exposition": 16,
+    "inna": 28,
+    "anna": 84,
+    "cause": 16,
+    "subjunctive": 47,
+    "contrast": 7,
+    "possibility": 4,
+    "pronoun": 5
+  },
+  "batch_candidate_matches": {
+    "exact": 350,
+    "outside": 214,
+    "marks": 15,
+    "pos": 6,
+    "root_pos": 2
+  },
+  "states": {
+    "revise": 933,
+    "keep": 534,
+    "supply": 42,
+    "span": 2,
+    "part": 2,
+    "split": 1,
+    "hold": 1
+  },
+  "candidate_matches": {
+    "exact": 504,
+    "outside": 365,
+    "empty": 42,
+    "pos": 42,
+    "marks": 19,
+    "root_pos": 3
+  },
+  "gaps_disposition": {
+    "supply": 42,
+    "split": 1
+  },
+  "new_token_analyses": 975,
+  "qualified": [
+    50,
+    159,
+    164,
+    337,
+    443,
+    1236,
+    1571,
+    1580,
+    2230,
+    2315,
+    2484,
+    2574,
+    2581,
+    3138,
+    4003,
+    4134,
+    4398,
+    4757,
+    4775,
+    6293
+  ],
+  "legacy_only": 116,
+  "gap_overlap": 39,
+  "lam": {
+    "question": 11,
+    "negation": 48
+  },
+  "simile": 28
+}
