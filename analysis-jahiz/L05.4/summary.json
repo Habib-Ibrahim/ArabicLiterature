@@ -1,0 +1,147 @@
+{
+  "release": "L05.4",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_c7e612684bcaa4326bb73f45",
+  "words": 6596,
+  "passages": 239,
+  "older_gaps": 155,
+  "phase_gaps": 43,
+  "overlay_changes": 33,
+  "reviewed_positions": 3515,
+  "remaining": 3081,
+  "batch_states": {
+    "revise": 251,
+    "keep": 749
+  },
+  "batch_focus": {
+    "nouns": 238,
+    "links": 277,
+    "verbs": 248,
+    "qualities": 81,
+    "masdars": 148,
+    "witness": 8
+  },
+  "batch_qualified": [
+    1371,
+    1613,
+    1900,
+    2033,
+    2439
+  ],
+  "open": [
+    1222,
+    6325
+  ],
+  "roles": {
+    "clitics": 18,
+    "printed": 7,
+    "passive": 13,
+    "digital": 1
+  },
+  "batch_candidate_matches": {
+    "root_pos": 8,
+    "exact": 167,
+    "outside": 58,
+    "marks": 12,
+    "pos": 6
+  },
+  "prefix_end": 2612,
+  "print_lines": 281,
+  "bracketed": [
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    664,
+    665,
+    684,
+    2222,
+    2277,
+    2355
+  ],
+  "priority": [
+    1362,
+    1371,
+    1613,
+    1621,
+    1758,
+    1900,
+    1928,
+    2033,
+    2061,
+    2168,
+    2332,
+    2358,
+    2425,
+    2439,
+    2474
+  ],
+  "states": {
+    "keep": 2047,
+    "revise": 1419,
+    "supply": 42,
+    "span": 2,
+    "part": 2,
+    "hold": 2,
+    "split": 1
+  },
+  "candidate_matches": {
+    "exact": 828,
+    "outside": 487,
+    "empty": 42,
+    "marks": 38,
+    "root_pos": 16,
+    "pos": 50
+  },
+  "gaps_disposition": {
+    "supply": 42,
+    "split": 1
+  },
+  "new_token_analyses": 1461,
+  "qualified": [
+    50,
+    108,
+    114,
+    159,
+    164,
+    248,
+    337,
+    443,
+    473,
+    1075,
+    1142,
+    1236,
+    1291,
+    1371,
+    1571,
+    1580,
+    1613,
+    1900,
+    2033,
+    2230,
+    2315,
+    2439,
+    2484,
+    2574,
+    2581,
+    3138,
+    4003,
+    4134,
+    4398,
+    4757,
+    4775,
+    6293
+  ],
+  "legacy_only": 116,
+  "gap_overlap": 39,
+  "lam": {
+    "question": 11,
+    "negation": 48
+  },
+  "simile": 28
+}
