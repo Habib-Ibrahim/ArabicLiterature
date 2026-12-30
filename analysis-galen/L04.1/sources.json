@@ -1,0 +1,81 @@
+{
+  "work": {
+    "id": "openiti_a89f23c872e41e220a1259be",
+    "title": "JalinusFiMawludLiSabcatAshhur",
+    "author": "0259HunaynIbnIshaq",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown",
+    "source_sha256": "12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown",
+    "token_count": 2874,
+    "passage_count": 25,
+    "passage_routes": [
+      [
+        0,
+        0,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "version": "4.0-phase1+L02.24",
+  "corpus_commit": "915857953a07c161337236f558a9b5c2b48282b6",
+  "reader_source": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+  "comparison_source": "bcd338b0a4d98cfda90ff189320ddc4142e0f992",
+  "inputs": {
+    "1": {
+      "path": "analysis/openiti_a89f23c872e41e220a1259be/1.json.gz",
+      "url": "https://github.com/Habib-Ibrahim/ArabicLiterature/blob/915857953a07c161337236f558a9b5c2b48282b6/analysis/openiti_a89f23c872e41e220a1259be/1.json.gz",
+      "sha256": "869d8a2f7706c1fc664be471b21699a60a012553b5de67a47b73047ae7100ac0",
+      "git_blob": "cb67c2f94df7113af92f16df44ce67899dd30ee4"
+    },
+    "pack": {
+      "path": "data/openiti_a89f23c872e41e220a1259be/0.json.gz",
+      "url": "https://github.com/Habib-Ibrahim/ArabicLiterature/blob/915857953a07c161337236f558a9b5c2b48282b6/data/openiti_a89f23c872e41e220a1259be/0.json.gz",
+      "sha256": "2aff1c48406a2b6955443d8e788a27453730eb7492077e6896a53d93f6cd5c8d",
+      "git_blob": "0a97713c30d82b96ffeee8986911bb7dc8576e33"
+    },
+    "table": {
+      "path": "analysis/openiti_a89f23c872e41e220a1259be/table.json.gz",
+      "url": "https://github.com/Habib-Ibrahim/ArabicLiterature/blob/915857953a07c161337236f558a9b5c2b48282b6/analysis/openiti_a89f23c872e41e220a1259be/table.json.gz",
+      "sha256": "94f0d2c0327dac7776695eb584cb33c02ec821b69afea3bb4324380c95429e56",
+      "git_blob": "21f451ae5650f9f5f29a9c0dd074d393892d61e7"
+    },
+    "basev4": {
+      "path": "analysis-v4-phase1/openiti_a89f23c872e41e220a1259be.json.gz",
+      "url": "https://github.com/Habib-Ibrahim/ArabicLiterature/blob/915857953a07c161337236f558a9b5c2b48282b6/analysis-v4-phase1/openiti_a89f23c872e41e220a1259be.json.gz",
+      "sha256": "8a6af7cbcbe67a801c9080defd7e1b116fca33c1e4525514a6b3f705807aca04",
+      "git_blob": "bc90323bd41c001d1eaeb60dab26f97e236762dd"
+    },
+    "delta": {
+      "path": "analysis-v4-phase1/l02-v24.json.gz",
+      "url": "https://github.com/Habib-Ibrahim/ArabicLiterature/blob/915857953a07c161337236f558a9b5c2b48282b6/analysis-v4-phase1/l02-v24.json.gz",
+      "sha256": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+      "git_blob": "c631977607eb270e6d6f1c04c621f8639f5b02b3"
+    },
+    "orig1": {
+      "path": "data/0259HunaynIbnIshaq/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown",
+      "url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0259HunaynIbnIshaq/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown",
+      "sha256": "12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b",
+      "git_blob": "864be9af79a8a72aaf30815ac242fdb6edb36f91"
+    },
+    "orig": {
+      "path": "data/0259HunaynIbnIshaq/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown",
+      "url": "https://github.com/OpenITI/0275AH/blob/bcd338b0a4d98cfda90ff189320ddc4142e0f992/data/0259HunaynIbnIshaq/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur/0259HunaynIbnIshaq.JalinusFiMawludLiSabcatAshhur.GRAR000084-ara1.mARkdown",
+      "sha256": "8fc1a919f69bf07ad9efaef3328ad77299de4517bb64fd010d6674f6c1bf4d87",
+      "git_blob": "ec846af730f0f96d43c2191ff00ed258646fedec"
+    },
+    "candidates": {
+      "path": "analysis-candidates-v4/openiti_a89f23c872e41e220a1259be.json.gz",
+      "url": "https://github.com/Habib-Ibrahim/ArabicLiterature/blob/915857953a07c161337236f558a9b5c2b48282b6/analysis-candidates-v4/openiti_a89f23c872e41e220a1259be.json.gz",
+      "sha256": "af479e3148981d81460a26294d610db5ed6f2f626729686aefb7403406afccc3",
+      "git_blob": "3cedde0a87f7a303dda1138d149209d6d03436b6"
+    }
+  },
+  "grar": "https://www.graeco-arabic-studies.org/view/gal.deseptpartu-transl-ar1",
+  "edition": "Richard Walzer (1935), Galens Schrift Über die Siebenmonatskinder, Rivista degli Studi Orientali 15/4, pp. 335–342",
+  "method": "Digital transcriptions. Page numbers inferred from following end markers. No print or manuscript collation."
+}

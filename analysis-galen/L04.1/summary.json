@@ -1,0 +1,66 @@
+{
+  "release": "L04.1",
+  "work": "openiti_a89f23c872e41e220a1259be",
+  "version": "4.0-phase1+L02.24",
+  "tokens": 2874,
+  "forms": 891,
+  "passages": 25,
+  "passages_with_tokens": 24,
+  "prior_edits": 22,
+  "legacy_gaps": 72,
+  "v4_gaps": 67,
+  "shared_gaps": 50,
+  "union_gaps": 89,
+  "gap_review": {
+    "supply": 61,
+    "revise": 16,
+    "keep": 6,
+    "open": 6
+  },
+  "v4_gap_review": {
+    "supply": 61,
+    "open": 6
+  },
+  "notes": 652,
+  "states": {
+    "baseline": 2222,
+    "revise": 549,
+    "supply": 61,
+    "keep": 15,
+    "open": 27
+  },
+  "proposals": 610,
+  "focus": {
+    "verb": 135,
+    "name": 60,
+    "time": 71,
+    "gram": 121,
+    "sense": 97,
+    "num": 106,
+    "text": 31,
+    "noun": 31
+  },
+  "open_with_prior": 21,
+  "comparison_tokens": 2883,
+  "aligned": 2799,
+  "variants": 72,
+  "variant_kinds": {
+    "replace": 66,
+    "insert": 5,
+    "delete": 1
+  },
+  "calculations": 15,
+  "reader_sha256": "c2aed88886a052bfc4eedf39222a528b1251e4e9b087fa95770d776ce0719412",
+  "change_types": {
+    "pos": 482,
+    "root": 37,
+    "gap": 61,
+    "diacritics": 22,
+    "lemma": 8
+  },
+  "candidate_match": {
+    "exact": 389,
+    "outside": 160,
+    "empty": 61
+  }
+}
