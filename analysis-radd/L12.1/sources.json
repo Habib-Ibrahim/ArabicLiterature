@@ -1,0 +1,349 @@
+{
+  "parent": "5842cb0c343918888b4869bac87ef3283c128fd7",
+  "work": {
+    "id": "openiti_a7af071b65e2aa41c7460550",
+    "title": "RaddCalaNasara",
+    "author": "0255Jahiz",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0255Jahiz.RaddCalaNasara.Shamela0010428BK29-ara1.mARkdown",
+    "source_sha256": "da5262f155fb1fb584df2b1f22b153778fe7d713af8f6489f8b9bfa6f427591a",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0255Jahiz.RaddCalaNasara.Shamela0010428BK29-ara1.mARkdown",
+    "token_count": 7214,
+    "passage_count": 198,
+    "passage_routes": [
+      [
+        0,
+        192,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "edition": "رسائل الجاحظ، تحقيق عبد السلام محمد هارون، ج ٣، ص ٣٠٣–٣٥١. العنوان في ص ٣٠١، الرسالة العاشرة.",
+  "pdf": "https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf",
+  "pdf_sha256": "200f954816a9c5a3f45df490526c431530066318e555842fc115069401ec800e",
+  "offset": 0,
+  "openiti_url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0255Jahiz/0255Jahiz.RaddCalaNasara/0255Jahiz.RaddCalaNasara.Shamela0010428BK29-ara1.mARkdown",
+  "layer": "4.0-phase1+L02.24",
+  "old_source": {
+    "file": "n12/m0.md",
+    "repo": "OpenITI/0275AH",
+    "ref": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+    "path": "data/0255Jahiz/0255Jahiz.RaddCalaNasara/0255Jahiz.RaddCalaNasara.Shamela0010428BK29-ara1.mARkdown",
+    "sha": "8aadc762c69d5f49431695ab208ce6d823d0fb03",
+    "len": 75023
+  },
+  "phase": {
+    "source_sha256": "da5262f155fb1fb584df2b1f22b153778fe7d713af8f6489f8b9bfa6f427591a",
+    "token_count": 7214,
+    "selected_count": 7150,
+    "file": "openiti_a7af071b65e2aa41c7460550.json.gz",
+    "sha256": "d770ab2985737d1d3902587cd07577cc62fbcf114307a3ff0d7ffb09431076a7"
+  },
+  "overlay": {
+    "file": "l02-v24.json.gz",
+    "gzip": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+    "sha": "e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"
+  },
+  "overlay_positions": {
+    "61": "L02.1",
+    "6325": "L02.1",
+    "7044": "L02.1",
+    "7171": "L02.1",
+    "1111": "L02.1",
+    "1119": "L02.1",
+    "1114": "L02.1",
+    "1121": "L02.1",
+    "1153": "L02.1",
+    "1160": "L02.1",
+    "1782": "L02.1",
+    "3087": "L02.1",
+    "4379": "L02.1",
+    "5991": "L02.1",
+    "2327": "L02.2",
+    "4750": "L02.2",
+    "4755": "L02.2",
+    "5225": "L02.2",
+    "4766": "L02.2",
+    "356": "L02.3",
+    "1939": "L02.3",
+    "2861": "L02.3",
+    "5977": "L02.3",
+    "6217": "L02.3",
+    "6220": "L02.3",
+    "680": "L02.3",
+    "684": "L02.3",
+    "688": "L02.3",
+    "729": "L02.3",
+    "760": "L02.3",
+    "2505": "L02.3",
+    "5974": "L02.3",
+    "6874": "L02.3",
+    "1524": "L02.3",
+    "1760": "L02.3",
+    "2970": "L02.3",
+    "2426": "L02.3",
+    "2659": "L02.3",
+    "3460": "L02.3",
+    "5412": "L02.3",
+    "3770": "L02.3",
+    "3851": "L02.3",
+    "3862": "L02.3",
+    "5047": "L02.3",
+    "4691": "L02.3",
+    "4938": "L02.3",
+    "5881": "L02.3",
+    "5886": "L02.3",
+    "5889": "L02.3",
+    "2": "L02.4",
+    "297": "L02.4",
+    "3891": "L02.4",
+    "4630": "L02.4",
+    "2986": "L02.5",
+    "6126": "L02.5",
+    "6806": "L02.10"
+  },
+  "base": {
+    "source_sha256": "da5262f155fb1fb584df2b1f22b153778fe7d713af8f6489f8b9bfa6f427591a",
+    "packs": [
+      [
+        1,
+        7214,
+        "ArabicLiterature"
+      ]
+    ],
+    "predictions_sha256": "c82a0783237e9be0843d3860ce1a0289baf0f55d34e92d1dbcea6420215b75b6"
+  },
+  "inputs": [
+    {
+      "file": "n12/0.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "data/openiti_a7af071b65e2aa41c7460550/0.json.gz",
+      "sha": "5d1b43126bae06cea11d79ba172bf6028bc1bd23",
+      "len": 10685
+    },
+    {
+      "file": "n12/32.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "data/openiti_a7af071b65e2aa41c7460550/32.json.gz",
+      "sha": "aab69dc8413d41424e5926b3a30b23bdf9aed2c5",
+      "len": 8889
+    },
+    {
+      "file": "n12/64.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "data/openiti_a7af071b65e2aa41c7460550/64.json.gz",
+      "sha": "f495ec3fb11d2e3b576883832eb03abd83fe2476",
+      "len": 11202
+    },
+    {
+      "file": "n12/96.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "data/openiti_a7af071b65e2aa41c7460550/96.json.gz",
+      "sha": "5f222976573ae370d6f5578406fce893e3e49e0b",
+      "len": 9698
+    },
+    {
+      "file": "n12/128.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "data/openiti_a7af071b65e2aa41c7460550/128.json.gz",
+      "sha": "3cc62707c51e4ebb5ee2aacfd48814869f467be0",
+      "len": 11914
+    },
+    {
+      "file": "n12/160.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "data/openiti_a7af071b65e2aa41c7460550/160.json.gz",
+      "sha": "778611fb3a06e438579d192f58f07d42d85ca004",
+      "len": 12191
+    },
+    {
+      "file": "n12/192.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "data/openiti_a7af071b65e2aa41c7460550/192.json.gz",
+      "sha": "0dd1ffd1f82f74cd549c5374e8e2cf0d5447f839",
+      "len": 1875
+    },
+    {
+      "file": "n12/1.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "analysis/openiti_a7af071b65e2aa41c7460550/1.json.gz",
+      "sha": "f43bbdf66919bea0d62d15bdd8ff2754ccf174bc",
+      "len": 11800
+    },
+    {
+      "file": "n12/table.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "analysis/openiti_a7af071b65e2aa41c7460550/table.json.gz",
+      "sha": "9600d04e6ff5b7ad93c5d39c34c5033a13e2ca90",
+      "len": 41309
+    },
+    {
+      "file": "n12/v4.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "analysis-v4-phase1/openiti_a7af071b65e2aa41c7460550.json.gz",
+      "sha": "25876f565d5a4be1339e884049cade504552aa0b",
+      "len": 44109
+    },
+    {
+      "file": "n12/cand.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5842cb0c343918888b4869bac87ef3283c128fd7",
+      "path": "analysis-candidates-v4/openiti_a7af071b65e2aa41c7460550.json.gz",
+      "sha": "a912350b097430505d54cc011ece50c30c1a442e",
+      "len": 246873
+    }
+  ],
+  "candidates": {
+    "kind": "native-paired",
+    "version": "4.0-phase1",
+    "source_sha256": "da5262f155fb1fb584df2b1f22b153778fe7d713af8f6489f8b9bfa6f427591a",
+    "token_count": 7214,
+    "url": "./analysis-candidates-v4/openiti_a7af071b65e2aa41c7460550.json.gz",
+    "candidate_sha256": "cf814fc72b150c69fdacf2dc3b4e3a587ae2aebc4d2479b79c5432d2760e391f",
+    "provenance": "AAW2 v4 Phase I native token-specific candidates",
+    "counts": {
+      "tokens": 7214,
+      "with_candidates": 7150,
+      "with_alternatives": 6789,
+      "context_selected": 7150
+    }
+  },
+  "evidence": {
+    "batch": [
+      "L12.1"
+    ],
+    "checked_new": 7214,
+    "checked_pages": [
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351
+    ],
+    "printed_positions": 7214,
+    "digital_only": [],
+    "bracket_spans": [
+      [
+        5218,
+        5221
+      ],
+      [
+        5441,
+        5454
+      ],
+      [
+        6305,
+        6305
+      ]
+    ],
+    "printed_line_scope": "Body lines with indexed words. Titles, running heads, footnotes and other material outside the indexed text are excluded.",
+    "reader_text_changed": false,
+    "title_page": 301,
+    "unindexed_passages": [
+      {
+        "index": 197,
+        "source_line": 718,
+        "page_marker": "PageV03P351",
+        "heading": "فصل منه",
+        "text": "ms25"
+      }
+    ],
+    "print_variants": [
+      508,
+      1196,
+      1339,
+      1719,
+      1973,
+      3341,
+      3552,
+      4136,
+      4900,
+      5039,
+      6918,
+      6987
+    ],
+    "bracketed": [
+      5218,
+      5219,
+      5220,
+      5221,
+      5441,
+      5442,
+      5443,
+      5444,
+      5445,
+      5446,
+      5447,
+      5448,
+      5449,
+      5450,
+      5451,
+      5452,
+      5453,
+      5454,
+      6305
+    ],
+    "comparisons": {},
+    "reference_scope": "Count body lines containing indexed words, excluding headers, section titles and notes."
+  },
+  "reader_uncompressed": "7a916219066dd89a23cb8ef0b00b25078c10b648ee94eaba807935fd9717ac8d",
+  "audit_uncompressed": "9bfae233d4dd37edbc49d8666151100e39866496c2874eee7cb4459d62c01883"
+}
