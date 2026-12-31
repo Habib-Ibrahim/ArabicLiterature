@@ -75,7 +75,7 @@ added=[int(t['ordinal'])for t in delta]
 assert added==[n for n in range(1,len(W)+1)if n not in prior][:2000]
 assert added[0]==2613 and added[-1]==stats['prefix_end']==5192 and 5193 not in R
 assert len(set(range(2613,5193))&prior)==580 and W[2612][0]=='لك' and W[5191][0]=='بالتوادد' and W[5192][0]=='والتصافح'
-assert Counter(int(t['page'])for t in delta)==dict(zip(range(76,98),[85,115,93,107,102,93,105,87,102,117,86,89,57,94,89,67,87,88,81,95,89,69]))
+assert Counter(int(t['page'])for t in delta)==dict(zip(range(76,98),[85,115,93,107,102,93,105,87,102,117,86,89,57,94,89,67,87,88,81,98,89,69]))
 assert all(n in R for n in range(1,5193))
 assert Counter(t['state']for t in delta)==stats['batch_states']=={'revise':494,'keep':1506}
 assert Counter(t['focus']for t in delta)==stats['batch_focus']
