@@ -1,0 +1,425 @@
+{
+  "parent": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+  "work": {
+    "id": "openiti_9ec7fde7847e2039baf17241",
+    "title": "ManaqibTurk",
+    "author": "0255Jahiz",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0255Jahiz.ManaqibTurk.Shamela0010428BK26-ara1.mARkdown",
+    "source_sha256": "eb55cc727878d3bc8f56dec375fbba6b3ba91d18bb240a14c7aaf36f795a49f9",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0255Jahiz.ManaqibTurk.Shamela0010428BK26-ara1.mARkdown",
+    "token_count": 7150,
+    "passage_count": 226,
+    "passage_routes": [
+      [
+        0,
+        224,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "edition": "رسائل الجاحظ، تحقيق عبد السلام محمد هارون، ج ٣، ص ١٦٣–٢٢٠، فصل من صدر رسالته إلى الفتح بن خاقان في مناقب الترك وعامة جند الخلافة.",
+  "pdf": "https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf",
+  "pdf_sha256": "200f954816a9c5a3f45df490526c431530066318e555842fc115069401ec800e",
+  "offset": 0,
+  "openiti_url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0255Jahiz/0255Jahiz.ManaqibTurk/0255Jahiz.ManaqibTurk.Shamela0010428BK26-ara1.mARkdown",
+  "layer": "4.0-phase1+L02.24",
+  "old_source": {
+    "file": "n91/m0.md",
+    "path": "data/0255Jahiz/0255Jahiz.ManaqibTurk/0255Jahiz.ManaqibTurk.Shamela0010428BK26-ara1.mARkdown",
+    "repo": "OpenITI/0275AH",
+    "ref": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+    "sha": "71d23a7d041bd93f10efdc3d4e47fc0c93981a2e",
+    "len": 78275
+  },
+  "phase": {
+    "source_sha256": "eb55cc727878d3bc8f56dec375fbba6b3ba91d18bb240a14c7aaf36f795a49f9",
+    "token_count": 7150,
+    "selected_count": 7013,
+    "file": "openiti_9ec7fde7847e2039baf17241.json.gz",
+    "sha256": "922c7f1e671855234ec14cd3835b13fecb4d0913cef01bf8120a3b05af7512e9"
+  },
+  "overlay": {
+    "file": "l02-v24.json.gz",
+    "gzip": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+    "sha": "e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"
+  },
+  "overlay_positions": {
+    "468": "L02.1",
+    "1363": "L02.1",
+    "1381": "L02.1",
+    "1407": "L02.1",
+    "1919": "L02.1",
+    "4435": "L02.1",
+    "6278": "L02.1",
+    "3180": "L02.1",
+    "5247": "L02.1",
+    "6762": "L02.1",
+    "6772": "L02.1",
+    "6780": "L02.1",
+    "6790": "L02.1",
+    "6803": "L02.1",
+    "6811": "L02.1",
+    "6817": "L02.1",
+    "7064": "L02.1",
+    "7053": "L02.1",
+    "144": "L02.3",
+    "154": "L02.3",
+    "1936": "L02.3",
+    "3012": "L02.3",
+    "4278": "L02.3",
+    "4539": "L02.3",
+    "5522": "L02.3",
+    "5644": "L02.3",
+    "5647": "L02.3",
+    "6410": "L02.3",
+    "362": "L02.3",
+    "1280": "L02.3",
+    "3535": "L02.3",
+    "3538": "L02.3",
+    "6573": "L02.3",
+    "1185": "L02.3",
+    "2920": "L02.3",
+    "5035": "L02.3",
+    "5377": "L02.3",
+    "5383": "L02.3",
+    "6012": "L02.3",
+    "6170": "L02.3",
+    "6737": "L02.3",
+    "7098": "L02.3",
+    "2149": "L02.3",
+    "2195": "L02.3",
+    "2826": "L02.3",
+    "6989": "L02.3",
+    "2764": "L02.3",
+    "5602": "L02.3",
+    "6168": "L02.3",
+    "6841": "L02.3",
+    "343": "L02.5",
+    "421": "L02.5",
+    "465": "L02.5",
+    "2522": "L02.5",
+    "3004": "L02.5",
+    "6302": "L02.6"
+  },
+  "base": {
+    "source_sha256": "eb55cc727878d3bc8f56dec375fbba6b3ba91d18bb240a14c7aaf36f795a49f9",
+    "packs": [
+      [
+        1,
+        7150,
+        "ArabicLiterature"
+      ]
+    ],
+    "predictions_sha256": "6b9aa625634b5a6f85ccf7f7379e3231270c0d4eef9afe346060241683ec03d7"
+  },
+  "inputs": [
+    {
+      "file": "n91/0.gz",
+      "path": "data/openiti_9ec7fde7847e2039baf17241/0.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "df82f6a3502aa49de491ceeb4208396841cc50ce",
+      "len": 11484
+    },
+    {
+      "file": "n91/32.gz",
+      "path": "data/openiti_9ec7fde7847e2039baf17241/32.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "772e3e6b26ffbe7e12d754dbb1dc0a00faa311bb",
+      "len": 6509
+    },
+    {
+      "file": "n91/64.gz",
+      "path": "data/openiti_9ec7fde7847e2039baf17241/64.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "3843b10aaa00e81e7fb862e9e6f8c8fc02052146",
+      "len": 9058
+    },
+    {
+      "file": "n91/96.gz",
+      "path": "data/openiti_9ec7fde7847e2039baf17241/96.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "2e85b7f09e499909f817b6ea5fab6def46084629",
+      "len": 9430
+    },
+    {
+      "file": "n91/128.gz",
+      "path": "data/openiti_9ec7fde7847e2039baf17241/128.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "568842fcd94b8b41bc899447bdd460e938218d80",
+      "len": 10109
+    },
+    {
+      "file": "n91/160.gz",
+      "path": "data/openiti_9ec7fde7847e2039baf17241/160.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "47cd27fb79bd34a8b96c1822ad642f15f284513b",
+      "len": 11061
+    },
+    {
+      "file": "n91/192.gz",
+      "path": "data/openiti_9ec7fde7847e2039baf17241/192.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "fceeb8fabddf58e466892ee615e2a0ae6eab2142",
+      "len": 12176
+    },
+    {
+      "file": "n91/224.gz",
+      "path": "data/openiti_9ec7fde7847e2039baf17241/224.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "39ef0ab186e2a23dfb3f812202c6d76d3b073a81",
+      "len": 356
+    },
+    {
+      "file": "n91/1.gz",
+      "path": "analysis/openiti_9ec7fde7847e2039baf17241/1.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "94d6172aa53aafa4ebb872a2a210569718929e04",
+      "len": 12588
+    },
+    {
+      "file": "n91/table.gz",
+      "path": "analysis/openiti_9ec7fde7847e2039baf17241/table.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "db018ee792395983b1d5b023a5d89449c648b6dd",
+      "len": 49994
+    },
+    {
+      "file": "n91/v4.gz",
+      "path": "analysis-v4-phase1/openiti_9ec7fde7847e2039baf17241.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "1b03a8f8718e1119a58e8451399f80dfe3d50731",
+      "len": 52556
+    },
+    {
+      "file": "n91/cand.gz",
+      "path": "analysis-candidates-v4/openiti_9ec7fde7847e2039baf17241.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "17baa0af5878fc460a5f5919757372a6e2aca73a",
+      "sha": "30a7a5fac87ed276f15268bc1873ba12a9a0aa95",
+      "len": 275039
+    }
+  ],
+  "candidates": {
+    "kind": "native-paired",
+    "version": "4.0-phase1",
+    "source_sha256": "eb55cc727878d3bc8f56dec375fbba6b3ba91d18bb240a14c7aaf36f795a49f9",
+    "token_count": 7150,
+    "url": "./analysis-candidates-v4/openiti_9ec7fde7847e2039baf17241.json.gz",
+    "candidate_sha256": "afe64ba140a0af50c5b9727dc2ca4ac4ade0b05b62e9344b967e11f75a4dcae8",
+    "provenance": "AAW2 v4 Phase I native token-specific candidates",
+    "counts": {
+      "tokens": 7150,
+      "with_candidates": 7013,
+      "with_alternatives": 6535,
+      "context_selected": 7013
+    }
+  },
+  "evidence": {
+    "batch": "L09.1",
+    "checked_new": 7150,
+    "checked_pages": [
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220
+    ],
+    "printed_positions": 7150,
+    "bracket_spans": [
+      [
+        403,
+        406
+      ],
+      [
+        868,
+        868
+      ],
+      [
+        1058,
+        1058
+      ],
+      [
+        2064,
+        2064
+      ],
+      [
+        4299,
+        4299
+      ],
+      [
+        5055,
+        5056
+      ],
+      [
+        5102,
+        5102
+      ],
+      [
+        5381,
+        5386
+      ],
+      [
+        6079,
+        6080
+      ],
+      [
+        6638,
+        6651
+      ],
+      [
+        7063,
+        7063
+      ]
+    ],
+    "printed_line_scope": "Body lines with indexed words. Titles, running heads, footnotes and other material outside the indexed text are excluded.",
+    "reader_text_changed": false,
+    "title_page": 161,
+    "unindexed_passages": [
+      {
+        "index": 225,
+        "source_line": 733,
+        "page_marker": "PageV03P220",
+        "heading": "فصل منها",
+        "text": "ms24"
+      }
+    ],
+    "print_variants": [
+      879,
+      915,
+      1345,
+      1546,
+      2036,
+      2054,
+      2110,
+      2296,
+      2360,
+      2703,
+      2779,
+      3141,
+      3543,
+      4053,
+      4062,
+      4146,
+      5156,
+      5262,
+      5461,
+      5570,
+      5927,
+      6196,
+      6197,
+      6357,
+      6482,
+      6660,
+      6975
+    ],
+    "bracketed": [
+      403,
+      404,
+      405,
+      406,
+      868,
+      1058,
+      2064,
+      4299,
+      5055,
+      5056,
+      5102,
+      5381,
+      5382,
+      5383,
+      5384,
+      5385,
+      5386,
+      6079,
+      6080,
+      6638,
+      6639,
+      6640,
+      6641,
+      6642,
+      6643,
+      6644,
+      6645,
+      6646,
+      6647,
+      6648,
+      6649,
+      6650,
+      6651,
+      7063
+    ],
+    "comparisons": {},
+    "reference_scope": "Line references start at the first indexed body line on each printed page. The new basmala on p. 196 is included. The separate section heading on p. 211 is excluded. A line is counted where it contains indexed words. This register preserves the reader order and every word identifier."
+  },
+  "reader_uncompressed": "54afe4436df4aa6b50c75241c92c81eed8e6ebacbcce9a59567926be4cdacbf8",
+  "audit_uncompressed": "491edaf936e75cac15953e5e4ff4e04cd092ebe29b33c63cace0e72702b3acf3"
+}
