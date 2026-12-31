@@ -1,0 +1,1155 @@
+{
+  "parent": "294f5ddd4adb09f43ad1b767da81107712e5ec22",
+  "work": {
+    "id": "openiti_107bffd331d92990c58460ba",
+    "title": "Macrifa",
+    "author": "0255Jahiz",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0255Jahiz.Macrifa.Shamela0010428BK32-ara1.mARkdown",
+    "source_sha256": "89768479f4daee8de395fcf898fcd303be7a905d869ed76c366737530ff8a6e6",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0255Jahiz.Macrifa.Shamela0010428BK32-ara1.mARkdown",
+    "token_count": 2875,
+    "passage_count": 85,
+    "passage_routes": [
+      [
+        0,
+        64,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "edition": "رسائل الجاحظ، تحقيق عبد السلام محمد هارون، ج ٤، ص ٤٧–٦٥. العنوان في ص ٤٥، الرسالة الثالثة عشرة.",
+  "pdf": "https://archive.org/download/2508091123FP/04_RasayilAljahiz.pdf",
+  "pdf_sha256": "0f92c740da772e0a9cc6f4d9abd70b519944b31c2627746a272868ae0499c029",
+  "offset": 0,
+  "openiti_url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0255Jahiz/0255Jahiz.Macrifa/0255Jahiz.Macrifa.Shamela0010428BK32-ara1.mARkdown",
+  "layer": "4.0-phase1+L02.24",
+  "old_source": {
+    "file": "n15/m0.md",
+    "repo": "OpenITI/0275AH",
+    "ref": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+    "path": "data/0255Jahiz/0255Jahiz.Macrifa/0255Jahiz.Macrifa.Shamela0010428BK32-ara1.mARkdown",
+    "sha": "61df41081ee4fdcc5acc99587a016cd7b2042693",
+    "len": 30875
+  },
+  "phase": {
+    "source_sha256": "89768479f4daee8de395fcf898fcd303be7a905d869ed76c366737530ff8a6e6",
+    "token_count": 2875,
+    "selected_count": 2863,
+    "file": "openiti_107bffd331d92990c58460ba.json.gz",
+    "sha256": "8e0aa4047724558c7752bf4b64ada14cf38a6b70a8e1e447b4778fee1755c394"
+  },
+  "overlay": {
+    "file": "l02-v24.json.gz",
+    "gzip": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+    "sha": "e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"
+  },
+  "overlay_positions": {
+    "109": "L02.1",
+    "226": "L02.1",
+    "2399": "L02.1",
+    "23": "L02.3",
+    "47": "L02.3",
+    "247": "L02.3",
+    "2536": "L02.3",
+    "2542": "L02.3",
+    "238": "L02.3",
+    "451": "L02.3",
+    "742": "L02.3",
+    "1017": "L02.3",
+    "1032": "L02.3",
+    "1453": "L02.3",
+    "1684": "L02.3",
+    "2776": "L02.3",
+    "2858": "L02.3",
+    "1012": "L02.5",
+    "1229": "L02.5",
+    "1392": "L02.5",
+    "1506": "L02.5"
+  },
+  "base": {
+    "source_sha256": "89768479f4daee8de395fcf898fcd303be7a905d869ed76c366737530ff8a6e6",
+    "packs": [
+      [
+        1,
+        2875,
+        "ArabicLiterature"
+      ]
+    ],
+    "predictions_sha256": "891183f291f397f1f74a49cbf7c2aa48984263915a3b3a69c935ac22b646aa13"
+  },
+  "inputs": [
+    {
+      "file": "n15/0.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "294f5ddd4adb09f43ad1b767da81107712e5ec22",
+      "path": "data/openiti_107bffd331d92990c58460ba/0.json.gz",
+      "sha": "cbe34a6e059feb11e9a4635f3a93bf835b9e2625",
+      "len": 9794
+    },
+    {
+      "file": "n15/32.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "294f5ddd4adb09f43ad1b767da81107712e5ec22",
+      "path": "data/openiti_107bffd331d92990c58460ba/32.json.gz",
+      "sha": "7ce27f64ce2daa115b00d349ace50ad257d51adc",
+      "len": 8993
+    },
+    {
+      "file": "n15/64.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "294f5ddd4adb09f43ad1b767da81107712e5ec22",
+      "path": "data/openiti_107bffd331d92990c58460ba/64.json.gz",
+      "sha": "d5516cdcb3b84cfedcbabe4313709e46119aecd6",
+      "len": 7157
+    },
+    {
+      "file": "n15/1.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "294f5ddd4adb09f43ad1b767da81107712e5ec22",
+      "path": "analysis/openiti_107bffd331d92990c58460ba/1.json.gz",
+      "sha": "fb51b86703123b9ce11f3776c455ef09ab42b103",
+      "len": 4432
+    },
+    {
+      "file": "n15/table.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "294f5ddd4adb09f43ad1b767da81107712e5ec22",
+      "path": "analysis/openiti_107bffd331d92990c58460ba/table.json.gz",
+      "sha": "fc595f253bd853738c432d213c43b2a0a17c1215",
+      "len": 17721
+    },
+    {
+      "file": "n15/v4.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "294f5ddd4adb09f43ad1b767da81107712e5ec22",
+      "path": "analysis-v4-phase1/openiti_107bffd331d92990c58460ba.json.gz",
+      "sha": "bebc9064ed4a39cc61100c43fe8df1bf985f422e",
+      "len": 19209
+    },
+    {
+      "file": "n15/cand.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "294f5ddd4adb09f43ad1b767da81107712e5ec22",
+      "path": "analysis-candidates-v4/openiti_107bffd331d92990c58460ba.json.gz",
+      "sha": "4b59b2a8bfa8edb4d1b7b06c43018e230722f718",
+      "len": 116929
+    }
+  ],
+  "candidates": {
+    "kind": "native-paired",
+    "version": "4.0-phase1",
+    "source_sha256": "89768479f4daee8de395fcf898fcd303be7a905d869ed76c366737530ff8a6e6",
+    "token_count": 2875,
+    "url": "./analysis-candidates-v4/openiti_107bffd331d92990c58460ba.json.gz",
+    "candidate_sha256": "af41f084f1f882fd2d139f5b8ecfb667a59bb4c726c97e7979b22fa91000316d",
+    "provenance": "AAW2 v4 Phase I native token-specific candidates",
+    "counts": {
+      "tokens": 2875,
+      "with_candidates": 2863,
+      "with_alternatives": 2713,
+      "context_selected": 2863
+    }
+  },
+  "evidence": {
+    "batch": [
+      "L15.1"
+    ],
+    "checked_new": 2875,
+    "checked_pages": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "printed_positions": 2833,
+    "witness_word_count": 2834,
+    "split_positions": [
+      437
+    ],
+    "digital_only": [
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338
+    ],
+    "bracket_spans": [
+      [
+        28,
+        28
+      ],
+      [
+        823,
+        830
+      ],
+      [
+        1030,
+        1044
+      ],
+      [
+        1161,
+        1161
+      ],
+      [
+        2793,
+        2793
+      ]
+    ],
+    "printed_line_scope": "Body lines with indexed words. Titles, running heads, footnotes and other material outside the indexed text are excluded.",
+    "reader_text_changed": false,
+    "title_page": 45,
+    "unindexed_passages": [
+      {
+        "index": 84,
+        "source_line": 318,
+        "page_marker": "PageV04P065",
+        "heading": "فصل منه",
+        "text": "ms10"
+      }
+    ],
+    "print_variants": [
+      297,
+      298,
+      299,
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      437,
+      734,
+      736,
+      1972,
+      2096,
+      2143,
+      2856,
+      2868
+    ],
+    "provisional": [
+      1304,
+      2209,
+      2468,
+      2487
+    ],
+    "insert_after": [],
+    "print_only_words": 0,
+    "bracketed": [
+      28,
+      823,
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1161,
+      2793
+    ],
+    "comparisons": {
+      "188": [
+        [
+          "البشر · ص 64 · 2781",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2781"
+        ],
+        [
+          "البشر · ص 64 · 2796",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2796"
+        ]
+      ],
+      "2781": [
+        [
+          "البشر · ص 48 · 188",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=188"
+        ],
+        [
+          "البشر · ص 64 · 2796",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2796"
+        ]
+      ],
+      "2796": [
+        [
+          "البشر · ص 48 · 188",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=188"
+        ],
+        [
+          "البشر · ص 64 · 2781",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2781"
+        ]
+      ],
+      "1083": [
+        [
+          "شكاكا · ص 55 · 1334",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1334"
+        ],
+        [
+          "شاك · ص 55 · 1372",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1372"
+        ]
+      ],
+      "1334": [
+        [
+          "شاكا · ص 53 · 1083",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1083"
+        ],
+        [
+          "شاك · ص 55 · 1372",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1372"
+        ]
+      ],
+      "1372": [
+        [
+          "شاكا · ص 53 · 1083",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1083"
+        ],
+        [
+          "شكاكا · ص 55 · 1334",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1334"
+        ]
+      ],
+      "1685": [
+        [
+          "الفعل · ص 58 · 1736",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1736"
+        ],
+        [
+          "للعقل · ص 59 · 1900",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1900"
+        ]
+      ],
+      "1736": [
+        [
+          "للفعل · ص 58 · 1685",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1685"
+        ],
+        [
+          "للعقل · ص 59 · 1900",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1900"
+        ]
+      ],
+      "1900": [
+        [
+          "للفعل · ص 58 · 1685",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1685"
+        ],
+        [
+          "الفعل · ص 58 · 1736",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=1736"
+        ]
+      ],
+      "734": [
+        [
+          "ورسوله · ص 53 · 961",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=961"
+        ]
+      ],
+      "961": [
+        [
+          "ورسوله · ص 51 · 734",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=734"
+        ]
+      ],
+      "736": [
+        [
+          "كتبه · ص 53 · 963",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=963"
+        ]
+      ],
+      "963": [
+        [
+          "كتبه · ص 51 · 736",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=736"
+        ]
+      ],
+      "971": [
+        [
+          "أباكتساب · ص 53 · 988",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=988"
+        ],
+        [
+          "أباكتساب · ص 60 · 2043",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2043"
+        ]
+      ],
+      "988": [
+        [
+          "أباكتساب · ص 53 · 971",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=971"
+        ],
+        [
+          "أباكتساب · ص 60 · 2043",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2043"
+        ]
+      ],
+      "2043": [
+        [
+          "أباكتساب · ص 53 · 971",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=971"
+        ],
+        [
+          "أباكتساب · ص 53 · 988",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=988"
+        ]
+      ],
+      "2093": [
+        [
+          "ولم · ص 61 · 2160",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2160"
+        ],
+        [
+          "فلم · ص 62 · 2460",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2460"
+        ]
+      ],
+      "2160": [
+        [
+          "فلم · ص 60 · 2093",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2093"
+        ],
+        [
+          "فلم · ص 62 · 2460",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2460"
+        ]
+      ],
+      "2460": [
+        [
+          "فلم · ص 60 · 2093",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2093"
+        ],
+        [
+          "ولم · ص 61 · 2160",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2160"
+        ]
+      ],
+      "2209": [
+        [
+          "عما · ص 63 · 2487",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2487"
+        ]
+      ],
+      "2487": [
+        [
+          "عما · ص 61 · 2209",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2209"
+        ]
+      ],
+      "412": [
+        [
+          "ومقدمة · ص 65 · 2835",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2835"
+        ]
+      ],
+      "2835": [
+        [
+          "ومقدمة · ص 49 · 412",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=412"
+        ]
+      ],
+      "2577": [
+        [
+          "عظما · ص 63 · 2581",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2581"
+        ]
+      ],
+      "2581": [
+        [
+          "عظمه · ص 63 · 2577",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2577"
+        ]
+      ],
+      "2717": [
+        [
+          "وهيئ · ص 64 · 2719",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2719"
+        ],
+        [
+          "وأورد · ص 64 · 2721",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2721"
+        ],
+        [
+          "أورد · ص 64 · 2765",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2765"
+        ]
+      ],
+      "2719": [
+        [
+          "أدب · ص 64 · 2717",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2717"
+        ],
+        [
+          "وأورد · ص 64 · 2721",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2721"
+        ],
+        [
+          "أورد · ص 64 · 2765",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2765"
+        ]
+      ],
+      "2721": [
+        [
+          "أدب · ص 64 · 2717",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2717"
+        ],
+        [
+          "وهيئ · ص 64 · 2719",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2719"
+        ],
+        [
+          "أورد · ص 64 · 2765",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2765"
+        ]
+      ],
+      "2765": [
+        [
+          "أدب · ص 64 · 2717",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2717"
+        ],
+        [
+          "وهيئ · ص 64 · 2719",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2719"
+        ],
+        [
+          "وأورد · ص 64 · 2721",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2721"
+        ]
+      ],
+      "2096": [
+        [
+          "يفصل · ص 62 · 2468",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2468"
+        ]
+      ],
+      "2468": [
+        [
+          "بينهم · ص 60 · 2096",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=2096"
+        ]
+      ],
+      "819": [
+        [
+          "لأحس · ص 51 · 827",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=827"
+        ]
+      ],
+      "827": [
+        [
+          "لأحس · ص 51 · 819",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=819"
+        ]
+      ],
+      "297": [
+        [
+          "شاهد ص ٤٩ · 339",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=339"
+        ]
+      ],
+      "339": [
+        [
+          "الموضع المكرّر · 297",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=297"
+        ]
+      ],
+      "298": [
+        [
+          "شاهد ص ٤٩ · 340",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=340"
+        ]
+      ],
+      "340": [
+        [
+          "الموضع المكرّر · 298",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=298"
+        ]
+      ],
+      "299": [
+        [
+          "شاهد ص ٤٩ · 341",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=341"
+        ]
+      ],
+      "341": [
+        [
+          "الموضع المكرّر · 299",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=299"
+        ]
+      ],
+      "300": [
+        [
+          "شاهد ص ٤٩ · 342",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=342"
+        ]
+      ],
+      "342": [
+        [
+          "الموضع المكرّر · 300",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=300"
+        ]
+      ],
+      "301": [
+        [
+          "شاهد ص ٤٩ · 343",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=343"
+        ]
+      ],
+      "343": [
+        [
+          "الموضع المكرّر · 301",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=301"
+        ]
+      ],
+      "302": [
+        [
+          "شاهد ص ٤٩ · 344",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=344"
+        ]
+      ],
+      "344": [
+        [
+          "الموضع المكرّر · 302",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=302"
+        ]
+      ],
+      "303": [
+        [
+          "شاهد ص ٤٩ · 345",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=345"
+        ]
+      ],
+      "345": [
+        [
+          "الموضع المكرّر · 303",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=303"
+        ]
+      ],
+      "304": [
+        [
+          "شاهد ص ٤٩ · 346",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=346"
+        ]
+      ],
+      "346": [
+        [
+          "الموضع المكرّر · 304",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=304"
+        ]
+      ],
+      "305": [
+        [
+          "شاهد ص ٤٩ · 347",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=347"
+        ]
+      ],
+      "347": [
+        [
+          "الموضع المكرّر · 305",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=305"
+        ]
+      ],
+      "306": [
+        [
+          "شاهد ص ٤٩ · 348",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=348"
+        ]
+      ],
+      "348": [
+        [
+          "الموضع المكرّر · 306",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=306"
+        ]
+      ],
+      "307": [
+        [
+          "شاهد ص ٤٩ · 349",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=349"
+        ]
+      ],
+      "349": [
+        [
+          "الموضع المكرّر · 307",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=307"
+        ]
+      ],
+      "308": [
+        [
+          "شاهد ص ٤٩ · 350",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=350"
+        ]
+      ],
+      "350": [
+        [
+          "الموضع المكرّر · 308",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=308"
+        ]
+      ],
+      "309": [
+        [
+          "شاهد ص ٤٩ · 351",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=351"
+        ]
+      ],
+      "351": [
+        [
+          "الموضع المكرّر · 309",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=309"
+        ]
+      ],
+      "310": [
+        [
+          "شاهد ص ٤٩ · 352",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=352"
+        ]
+      ],
+      "352": [
+        [
+          "الموضع المكرّر · 310",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=310"
+        ]
+      ],
+      "311": [
+        [
+          "شاهد ص ٤٩ · 353",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=353"
+        ]
+      ],
+      "353": [
+        [
+          "الموضع المكرّر · 311",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=311"
+        ]
+      ],
+      "312": [
+        [
+          "شاهد ص ٤٩ · 354",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=354"
+        ]
+      ],
+      "354": [
+        [
+          "الموضع المكرّر · 312",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=312"
+        ]
+      ],
+      "313": [
+        [
+          "شاهد ص ٤٩ · 355",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=355"
+        ]
+      ],
+      "355": [
+        [
+          "الموضع المكرّر · 313",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=313"
+        ]
+      ],
+      "314": [
+        [
+          "شاهد ص ٤٩ · 356",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=356"
+        ]
+      ],
+      "356": [
+        [
+          "الموضع المكرّر · 314",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=314"
+        ]
+      ],
+      "315": [
+        [
+          "شاهد ص ٤٩ · 357",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=357"
+        ]
+      ],
+      "357": [
+        [
+          "الموضع المكرّر · 315",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=315"
+        ]
+      ],
+      "316": [
+        [
+          "شاهد ص ٤٩ · 358",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=358"
+        ]
+      ],
+      "358": [
+        [
+          "الموضع المكرّر · 316",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=316"
+        ]
+      ],
+      "317": [
+        [
+          "شاهد ص ٤٩ · 359",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=359"
+        ]
+      ],
+      "359": [
+        [
+          "الموضع المكرّر · 317",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=317"
+        ]
+      ],
+      "318": [
+        [
+          "شاهد ص ٤٩ · 360",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=360"
+        ]
+      ],
+      "360": [
+        [
+          "الموضع المكرّر · 318",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=318"
+        ]
+      ],
+      "319": [
+        [
+          "شاهد ص ٤٩ · 361",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=361"
+        ]
+      ],
+      "361": [
+        [
+          "الموضع المكرّر · 319",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=319"
+        ]
+      ],
+      "320": [
+        [
+          "شاهد ص ٤٩ · 362",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=362"
+        ]
+      ],
+      "362": [
+        [
+          "الموضع المكرّر · 320",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=320"
+        ]
+      ],
+      "321": [
+        [
+          "شاهد ص ٤٩ · 363",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=363"
+        ]
+      ],
+      "363": [
+        [
+          "الموضع المكرّر · 321",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=321"
+        ]
+      ],
+      "322": [
+        [
+          "شاهد ص ٤٩ · 364",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=364"
+        ]
+      ],
+      "364": [
+        [
+          "الموضع المكرّر · 322",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=322"
+        ]
+      ],
+      "323": [
+        [
+          "شاهد ص ٤٩ · 365",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=365"
+        ]
+      ],
+      "365": [
+        [
+          "الموضع المكرّر · 323",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=323"
+        ]
+      ],
+      "324": [
+        [
+          "شاهد ص ٤٩ · 366",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=366"
+        ]
+      ],
+      "366": [
+        [
+          "الموضع المكرّر · 324",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=324"
+        ]
+      ],
+      "325": [
+        [
+          "شاهد ص ٤٩ · 367",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=367"
+        ]
+      ],
+      "367": [
+        [
+          "الموضع المكرّر · 325",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=325"
+        ]
+      ],
+      "326": [
+        [
+          "شاهد ص ٤٩ · 368",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=368"
+        ]
+      ],
+      "368": [
+        [
+          "الموضع المكرّر · 326",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=326"
+        ]
+      ],
+      "327": [
+        [
+          "شاهد ص ٤٩ · 369",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=369"
+        ]
+      ],
+      "369": [
+        [
+          "الموضع المكرّر · 327",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=327"
+        ]
+      ],
+      "328": [
+        [
+          "شاهد ص ٤٩ · 370",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=370"
+        ]
+      ],
+      "370": [
+        [
+          "الموضع المكرّر · 328",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=328"
+        ]
+      ],
+      "329": [
+        [
+          "شاهد ص ٤٩ · 371",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=371"
+        ]
+      ],
+      "371": [
+        [
+          "الموضع المكرّر · 329",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=329"
+        ]
+      ],
+      "330": [
+        [
+          "شاهد ص ٤٩ · 372",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=372"
+        ]
+      ],
+      "372": [
+        [
+          "الموضع المكرّر · 330",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=330"
+        ]
+      ],
+      "331": [
+        [
+          "شاهد ص ٤٩ · 373",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=373"
+        ]
+      ],
+      "373": [
+        [
+          "الموضع المكرّر · 331",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=331"
+        ]
+      ],
+      "332": [
+        [
+          "شاهد ص ٤٩ · 374",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=374"
+        ]
+      ],
+      "374": [
+        [
+          "الموضع المكرّر · 332",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=332"
+        ]
+      ],
+      "333": [
+        [
+          "شاهد ص ٤٩ · 375",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=375"
+        ]
+      ],
+      "375": [
+        [
+          "الموضع المكرّر · 333",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=333"
+        ]
+      ],
+      "334": [
+        [
+          "شاهد ص ٤٩ · 376",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=376"
+        ]
+      ],
+      "376": [
+        [
+          "الموضع المكرّر · 334",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=334"
+        ]
+      ],
+      "335": [
+        [
+          "شاهد ص ٤٩ · 377",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=377"
+        ]
+      ],
+      "377": [
+        [
+          "الموضع المكرّر · 335",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=335"
+        ]
+      ],
+      "336": [
+        [
+          "شاهد ص ٤٩ · 378",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=378"
+        ]
+      ],
+      "378": [
+        [
+          "الموضع المكرّر · 336",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=336"
+        ]
+      ],
+      "337": [
+        [
+          "شاهد ص ٤٩ · 379",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=379"
+        ]
+      ],
+      "379": [
+        [
+          "الموضع المكرّر · 337",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=337"
+        ]
+      ],
+      "338": [
+        [
+          "شاهد ص ٤٩ · 380",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=380"
+        ]
+      ],
+      "380": [
+        [
+          "الموضع المكرّر · 338",
+          "https://habib-ibrahim.github.io/ArabicLiterature/marifa-1501.html?token=338"
+        ]
+      ]
+    },
+    "reference_scope": "Count body lines containing indexed words, excluding headers, section titles and notes."
+  },
+  "reader_uncompressed": "60747373249ccf14903502199126ee2ecb1cc3398583412d81dcc3a6efb798c8",
+  "audit_uncompressed": "cf8e75e600e3ab96495fca5f4f694911fa188d8433ac70e938f2eae11b5c172e"
+}

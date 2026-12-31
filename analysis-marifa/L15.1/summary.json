@@ -1,0 +1,295 @@
+{
+  "release": "L15.1",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_107bffd331d92990c58460ba",
+  "words": 2875,
+  "passages": 85,
+  "reader_passages": 84,
+  "older_gaps": 28,
+  "phase_gaps": 12,
+  "overlay_changes": 21,
+  "reviewed_positions": 2875,
+  "remaining": 0,
+  "open": [],
+  "states": {
+    "revise": 762,
+    "keep": 2059,
+    "supply": 11,
+    "extra": 42,
+    "split": 1
+  },
+  "candidate_matches": {
+    "marks": 21,
+    "exact": 486,
+    "outside": 225,
+    "empty": 11,
+    "pos": 14,
+    "root_pos": 16
+  },
+  "gaps_disposition": {
+    "supply": 11,
+    "split": 1
+  },
+  "new_token_analyses": 773,
+  "qualified": [
+    1304,
+    2209,
+    2468,
+    2487
+  ],
+  "bracketed": [
+    28,
+    823,
+    824,
+    825,
+    826,
+    827,
+    828,
+    829,
+    830,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1161,
+    2793
+  ],
+  "priority": [
+    1304,
+    2209,
+    2468,
+    2487
+  ],
+  "legacy_only": 18,
+  "gap_overlap": 10,
+  "lam": {
+    "negation": 36,
+    "question": 3
+  },
+  "simile": 0,
+  "line_end": 2875,
+  "prefix_end": 2875,
+  "print_lines": 293,
+  "scan_checked": 2875,
+  "scan_pending": 0,
+  "priorities_revisited": 0,
+  "revised_positions": [],
+  "earlier_records_updated": 0,
+  "witness_comparisons": 50,
+  "print_references": 2833,
+  "anchor_only": [
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338
+  ],
+  "final_counts": {},
+  "first_reviews": 2875,
+  "contexts": 201,
+  "individual_notes": 203,
+  "print_differences": [
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    437,
+    734,
+    736,
+    1972,
+    2096,
+    2143,
+    2856,
+    2868
+  ],
+  "segment_heads": [],
+  "split_positions": [
+    437
+  ],
+  "joined_positions": [],
+  "insert_after": [],
+  "order_pairs": [],
+  "bracket_spans": [
+    [
+      28,
+      28
+    ],
+    [
+      823,
+      830
+    ],
+    [
+      1030,
+      1044
+    ],
+    [
+      1161,
+      1161
+    ],
+    [
+      2793,
+      2793
+    ]
+  ],
+  "difference_events": 9,
+  "print_kinds": {
+    "duplicate": 1,
+    "split": 1,
+    "word": 7
+  },
+  "substitutions": [
+    734,
+    736,
+    1972,
+    2096,
+    2143,
+    2856,
+    2868
+  ],
+  "print_only_words": 0,
+  "witness_word_count": 2834,
+  "split_word_analyses": 2,
+  "duplicated_spans": [
+    {
+      "start": 297,
+      "end": 338,
+      "corresponding_start": 339,
+      "corresponding_end": 380
+    }
+  ],
+  "revision_types": {
+    "tags": 680,
+    "lexical": 54,
+    "wasl": 28
+  },
+  "batch_states": {
+    "revise": 762,
+    "keep": 2059,
+    "supply": 11,
+    "extra": 42,
+    "split": 1
+  },
+  "batch_focus": {
+    "nouns": 678,
+    "verbs": 536,
+    "links": 989,
+    "masdars": 382,
+    "qualities": 240,
+    "witness": 49,
+    "segment": 1
+  },
+  "roles": {
+    "passive": 37,
+    "clitics": 42,
+    "digital": 42,
+    "printed": 7
+  },
+  "batches": {
+    "L15.1": {
+      "start": 1,
+      "end": 2875,
+      "words": 2875,
+      "states": {
+        "revise": 762,
+        "keep": 2059,
+        "supply": 11,
+        "extra": 42,
+        "split": 1
+      },
+      "gaps": 12,
+      "priorities": 4,
+      "print_events": 9,
+      "print_pages": [
+        47,
+        65
+      ],
+      "anchors": 42
+    }
+  }
+}
