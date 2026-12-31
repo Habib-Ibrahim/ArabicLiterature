@@ -1,0 +1,132 @@
+{
+  "release": "L13.1",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_49b3f584443beae210f102b0",
+  "words": 1671,
+  "passages": 55,
+  "reader_passages": 54,
+  "older_gaps": 24,
+  "phase_gaps": 5,
+  "overlay_changes": 16,
+  "reviewed_positions": 1671,
+  "remaining": 0,
+  "open": [],
+  "states": {
+    "revise": 356,
+    "keep": 1310,
+    "supply": 5
+  },
+  "candidate_matches": {
+    "marks": 11,
+    "exact": 241,
+    "outside": 96,
+    "root_pos": 7,
+    "pos": 1,
+    "empty": 5
+  },
+  "gaps_disposition": {
+    "supply": 5
+  },
+  "new_token_analyses": 361,
+  "qualified": [
+    710
+  ],
+  "bracketed": [
+    274,
+    1179
+  ],
+  "priority": [
+    710
+  ],
+  "legacy_only": 19,
+  "gap_overlap": 5,
+  "lam": {
+    "negation": 15,
+    "question": 4
+  },
+  "simile": 0,
+  "line_end": 1671,
+  "prefix_end": 1671,
+  "print_lines": 169,
+  "scan_checked": 1671,
+  "scan_pending": 0,
+  "priorities_revisited": 0,
+  "revised_positions": [],
+  "earlier_records_updated": 0,
+  "witness_comparisons": 1,
+  "print_references": 1671,
+  "anchor_only": [],
+  "final_counts": {},
+  "first_reviews": 1671,
+  "contexts": 107,
+  "individual_notes": 91,
+  "print_differences": [
+    992
+  ],
+  "segment_heads": [],
+  "split_positions": [],
+  "joined_positions": [],
+  "insert_after": [],
+  "order_pairs": [],
+  "bracket_spans": [
+    [
+      274,
+      274
+    ],
+    [
+      1179,
+      1179
+    ]
+  ],
+  "difference_events": 1,
+  "print_kinds": {
+    "word": 1
+  },
+  "substitutions": [
+    992
+  ],
+  "print_only_words": 0,
+  "revision_types": {
+    "tags": 322,
+    "wasl": 12,
+    "lexical": 22
+  },
+  "batch_states": {
+    "revise": 356,
+    "keep": 1310,
+    "supply": 5
+  },
+  "batch_focus": {
+    "links": 626,
+    "verbs": 420,
+    "nouns": 396,
+    "masdars": 108,
+    "qualities": 120,
+    "witness": 1
+  },
+  "roles": {
+    "clitics": 35,
+    "passive": 24,
+    "printed": 1
+  },
+  "batches": {
+    "L13.1": {
+      "start": 1,
+      "end": 1671,
+      "words": 1671,
+      "states": {
+        "revise": 356,
+        "keep": 1310,
+        "supply": 5
+      },
+      "gaps": 5,
+      "priorities": 1,
+      "print_events": 1,
+      "print_pages": [
+        5,
+        16
+      ],
+      "anchors": 0
+    }
+  }
+}
