@@ -1,0 +1,26 @@
+﻿ordinal,reader,printed,batch,action,comment_ar,page,line,scan,possible_print_analysis
+257,رسول,الرسول,L10.1,join,في الطبع «حجج الرسول» ويقابله في الرقمي «حجج رسول الله».,224,12,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=224,ال@رَسُول | ال@رسل | ART@ismtak
+258,الله,الرسول,L10.1,join,لفظ الجلالة جزء من العبارة الرقميّة ولا يقابله لفظ مستقل في الطبع.,224,12,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=224,ال@رَسُول | ال@رسل | ART@ismtak
+313,أولوهن,أو وَهَن,L10.1,split,فُصل حرف العطف أو عن وَهَن في الطبع.,224,18,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=224,"[[""أَو"",""أو"",""hrfwsl""],[""وَهَن"",""وهن"",""ismmas1""]]"
+1542,بدا,بدل,L10.1,print,في فرض عبد الرحمن مكان زيد.,232,8,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=232,بَدَل | بدل | ismtak
+2090,مئونة,مؤونة,L10.1,print,همزة على واو في الطبع.,236,5,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=236,مَؤُونَة | مأن | ismfemplutak
+2277,علمت,عملت,L10.1,print,المتن عملت، وفي حاشية ٥ «علمت» وهو الموافق للرقمي.,237,7,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=237,عَمِلَ | عمل | f3l01
+2460,تولد,تولّدها,L10.1,print,في الطبع ضمير يعود إلى الخواطر.,238,12,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=238,وَلَّدَ@ها | ولد@ها | f3l02@DMT
+3781,يصرف,يصرف,L10.1,bracket,ضمن تكملة هارون من «يصرف» إلى «فهو» ص ٢٤٧–٢٤٨، حاشية ١ ص ٢٤٨.,247,14,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=247,
+3782,ذلك,ذلك,L10.1,bracket,ضمن تكملة هارون من «يصرف» إلى «فهو» ص ٢٤٧–٢٤٨، حاشية ١ ص ٢٤٨.,247,14,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=247,
+3783,اليوم,اليوم,L10.1,bracket,ضمن تكملة هارون من «يصرف» إلى «فهو» ص ٢٤٧–٢٤٨، حاشية ١ ص ٢٤٨.,247,14,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=247,
+3784,سفاتجه,سفاتجه,L10.1,bracket,سفاتج جمع سفتجة. اللفظ بين المعقوفين، حاشية ٦.,247,14,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=247,
+3785,وكتب,وكتب,L10.1,bracket,ضمن تكملة هارون من «يصرف» إلى «فهو» ص ٢٤٧–٢٤٨، حاشية ١ ص ٢٤٨.,247,14,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=247,
+3786,أصحابه,أصحابه,L10.1,bracket,ضمن تكملة هارون من «يصرف» إلى «فهو» ص ٢٤٧–٢٤٨، حاشية ١ ص ٢٤٨.,248,1,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=248,
+3787,ومن,ومن,L10.1,bracket,ضمن تكملة هارون من «يصرف» إلى «فهو» ص ٢٤٧–٢٤٨، حاشية ١ ص ٢٤٨.,248,1,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=248,
+3788,جندي,جندي,L10.1,bracket,ضمن تكملة هارون من «يصرف» إلى «فهو» ص ٢٤٧–٢٤٨، حاشية ١ ص ٢٤٨.,248,1,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=248,
+3789,فهو,فهو,L10.1,bracket,ضمن تكملة هارون من «يصرف» إلى «فهو» ص ٢٤٧–٢٤٨، حاشية ١ ص ٢٤٨.,248,1,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=248,
+3980,بينهم,بينهما,L10.1,print,الضمير مثنّى يعود على صاحب السلعة وصاحب الدرهم.,249,5,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=249,بَيْن@هما | بين@هما | zrfmak@DMT
+3982,أبدا,ولا بيع أبدًا,L10.1,insert,بعد «شراء أبدًا» زاد الطبع «ولا بيع أبدًا» في السطرين ٥ و٦.,249,5,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=249,
+4379,الأنصاري,النصارى,L10.1,print,قراءة الطبع جمع، وتؤيّدها عبارة سألت النصارى في السطر التالي.,251,12,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=251,ال@نَصَارَى | ال@نصر | ART@ismtrb
+5303,فى,∅,L10.2,digital,زيادة في صدر الرقمي لا يقابلها لفظ في الطبع، قارن آخر الصفحة.,258,1,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=258,
+5304,جنب,∅,L10.2,digital,من الزيادة الرقميّة.,258,1,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=258,
+5305,ثانى,∅,L10.2,digital,من الزيادة الرقميّة.,258,1,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=258,
+6656,والعيد,والوعيد,L10.2,print,يقابل الوعد في سلسلة الأضداد.,265,13,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=265,و@ال@وَعِيد | و@ال@وعد | WAW@ART@ismori
+6979,الله,اللهم,L10.2,print,صيغة الدعاء في المتن.,267,15,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=267,اللَّهُمَّ | أله | ismAll
+7200,إلى,إليّ,L10.2,print,إليّ بضمير المتكلّم في خطاب كسرى.,269,2,https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf#page=269,إِلَى@ي | إلى@ي | hrfgrr@DMT
