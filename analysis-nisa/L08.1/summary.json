@@ -1,0 +1,152 @@
+{
+  "release": "L08.1",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_86b2dadffd39ce699f87b478",
+  "words": 2757,
+  "passages": 89,
+  "reader_passages": 88,
+  "older_gaps": 59,
+  "phase_gaps": 23,
+  "overlay_changes": 9,
+  "reviewed_positions": 2757,
+  "remaining": 0,
+  "open": [],
+  "states": {
+    "revise": 849,
+    "keep": 1885,
+    "supply": 22,
+    "split": 1
+  },
+  "candidate_matches": {
+    "outside": 265,
+    "marks": 43,
+    "exact": 441,
+    "empty": 22,
+    "pos": 37,
+    "root_pos": 63
+  },
+  "gaps_disposition": {
+    "supply": 22,
+    "split": 1
+  },
+  "new_token_analyses": 871,
+  "qualified": [
+    108,
+    326,
+    905,
+    1529,
+    1951,
+    2134
+  ],
+  "bracketed": [
+    54,
+    55,
+    56,
+    57,
+    58,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    2116
+  ],
+  "priority": [
+    108,
+    326,
+    905,
+    1529,
+    1951,
+    2134
+  ],
+  "legacy_only": 38,
+  "gap_overlap": 21,
+  "lam": {
+    "negation": 24
+  },
+  "simile": 0,
+  "line_end": 2757,
+  "prefix_end": 2757,
+  "print_lines": 297,
+  "scan_checked": 2757,
+  "scan_pending": 0,
+  "priorities_revisited": 0,
+  "revised_positions": [],
+  "earlier_records_updated": 0,
+  "witness_comparisons": 25,
+  "print_references": 2757,
+  "anchor_only": [],
+  "final_counts": {},
+  "first_reviews": 2757,
+  "contexts": 277,
+  "individual_notes": 889,
+  "print_differences": [
+    442,
+    814,
+    815,
+    917,
+    940,
+    947,
+    1655,
+    1699,
+    1852,
+    1949,
+    2204,
+    2678
+  ],
+  "segment_heads": [
+    1699
+  ],
+  "insert_after": [
+    2678
+  ],
+  "order_pairs": [
+    [
+      814,
+      815
+    ]
+  ],
+  "difference_events": 11,
+  "print_kinds": {
+    "orthography": 3,
+    "order": 1,
+    "word": 5,
+    "split": 1,
+    "insert": 1
+  },
+  "substitutions": [
+    442,
+    814,
+    815,
+    917,
+    940,
+    947,
+    1655,
+    1852,
+    1949,
+    2204
+  ],
+  "print_only_words": 1,
+  "batch_states": {
+    "revise": 849,
+    "keep": 1885,
+    "supply": 22,
+    "split": 1
+  },
+  "batch_focus": {
+    "links": 874,
+    "verbs": 464,
+    "nouns": 788,
+    "masdars": 287,
+    "qualities": 333,
+    "witness": 10,
+    "segment": 1
+  },
+  "roles": {
+    "clitics": 76,
+    "passive": 36,
+    "printed": 10
+  }
+}

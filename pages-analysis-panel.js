@@ -166,7 +166,7 @@
         return entry;
     }
 
-    const auditWorks = {"openiti_a89f23c872e41e220a1259be":{"path":"./analysis-galen/L04.2/","sha":"07991de20d399d6cb3d4c7f8c25b920513201bda699f4ec579971780bc6d3e70","full":"0cada2a64096903d7402eda5eb9e5afbd0ada8cb021ed9f19f5d1eafb8b30edc","name":"Galen","id":"openiti_a89f23c872e41e220a1259be","source":"12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b","release":"L04.2","file":"galen-402.html"},"openiti_c7e612684bcaa4326bb73f45":{"path":"./analysis-jahiz/L05.7/","sha":"ff0a841ec3baa4c4021983c9a5555eaa1b83f067ccf182df005b093696684333","full":"a8ccc5de0eed9fc1e3b8b4f93f45b0db06907b5cd5b7a45621900a1eec128c48","name":"al-Jāḥiẓ","id":"openiti_c7e612684bcaa4326bb73f45","source":"4862a147860fec1be95f82bc1d1495da6e5d71ef254d2a67ff67651f437a573a","release":"L05.7","file":"jahiz-507.html"},"openiti_54f6feff22f084f239402d60":{"path":"./analysis-nabidh/L06.2/","sha":"ca334ca3154c8c477e9b7350a5ed119acb10289cef45be490b3c7afcb96db0d4","full":"ba068fbbc3da4a018517d92e1efb5581bf181f59772cf2f32ec7a823d0d1b38b","name":"al-Jāḥiẓ","id":"openiti_54f6feff22f084f239402d60","source":"eeafa2f937dcd362b3494835a65ffb51b2d4f07601decb962948d5aab917ca2d","release":"L06.2","file":"nabidh-602.html"},"openiti_d169632c7908e4d097de6236":{"path":"./analysis-mughannin/L07.1/","sha":"a756d989ae6067994e318a184f6d3f4598cdca418820eb9a65aec60aaa98af3f","full":"520518569d60ac0fadd4e747aebcaae2f2a24d0b2e3232868aa220547c6f86d3","name":"al-Jāḥiẓ","id":"openiti_d169632c7908e4d097de6236","source":"c290d65dc913e0db80551f149ce2c0fcbcd1667627757b86b9cf1f536f95fd2a","release":"L07.1","file":"mughannin-701.html"}};
+    const auditWorks = {"openiti_a89f23c872e41e220a1259be":{"path":"./analysis-galen/L04.2/","sha":"07991de20d399d6cb3d4c7f8c25b920513201bda699f4ec579971780bc6d3e70","full":"0cada2a64096903d7402eda5eb9e5afbd0ada8cb021ed9f19f5d1eafb8b30edc","name":"Galen","id":"openiti_a89f23c872e41e220a1259be","source":"12d12f2a96d09d17b3deef3bc01ef7cf949f799532047edecb3d840af0575f2b","release":"L04.2","file":"galen-402.html"},"openiti_c7e612684bcaa4326bb73f45":{"path":"./analysis-jahiz/L05.7/","sha":"ff0a841ec3baa4c4021983c9a5555eaa1b83f067ccf182df005b093696684333","full":"a8ccc5de0eed9fc1e3b8b4f93f45b0db06907b5cd5b7a45621900a1eec128c48","name":"al-Jāḥiẓ","id":"openiti_c7e612684bcaa4326bb73f45","source":"4862a147860fec1be95f82bc1d1495da6e5d71ef254d2a67ff67651f437a573a","release":"L05.7","file":"jahiz-507.html"},"openiti_54f6feff22f084f239402d60":{"path":"./analysis-nabidh/L06.2/","sha":"ca334ca3154c8c477e9b7350a5ed119acb10289cef45be490b3c7afcb96db0d4","full":"ba068fbbc3da4a018517d92e1efb5581bf181f59772cf2f32ec7a823d0d1b38b","name":"al-Jāḥiẓ","id":"openiti_54f6feff22f084f239402d60","source":"eeafa2f937dcd362b3494835a65ffb51b2d4f07601decb962948d5aab917ca2d","release":"L06.2","file":"nabidh-602.html"},"openiti_d169632c7908e4d097de6236":{"path":"./analysis-mughannin/L07.1/","sha":"a756d989ae6067994e318a184f6d3f4598cdca418820eb9a65aec60aaa98af3f","full":"520518569d60ac0fadd4e747aebcaae2f2a24d0b2e3232868aa220547c6f86d3","name":"al-Jāḥiẓ","id":"openiti_d169632c7908e4d097de6236","source":"c290d65dc913e0db80551f149ce2c0fcbcd1667627757b86b9cf1f536f95fd2a","release":"L07.1","file":"mughannin-701.html"},"openiti_86b2dadffd39ce699f87b478":{"path":"./analysis-nisa/L08.1/","sha":"1236e6850a0f3246ae1e9b59e38c7ac47aa80de0b6a48309ddc7e9e93e549df7","full":"f838033753ea8f6e66aa080d8d812b18f12c34e9df602c26d083b3a7ec989fe1","name":"al-Jāḥiẓ","id":"openiti_86b2dadffd39ce699f87b478","source":"06534c9c74ae2b5844c21b1c5455905831e7e127fb6e8b57567ae5047be56baa","release":"L08.1","file":"nisa-801.html"}};
     const audits = new Map();
     async function readAudit(work, token, phase) {
         const c = auditWorks[work.id];
@@ -187,10 +187,10 @@
         if(token.id!==c.id+".w"+String(n).padStart(8,"0"))throw Error("Ordinal mismatch");
         const row=(await audits.get(c.id)).get(n);
         if(!row)return null;
-        const [ordinal,surface,before,after,state,focus,note,page,line]=row;
+        const [ordinal,surface,before,after,state,focus,note,page,line,parts]=row;
         const base=phase.state==="selected"?[phase.reading.lemma,phase.reading.root,phase.reading.pos]:[];
         if(surface!==token.surface || JSON.stringify(base)!==JSON.stringify(before))throw Error("Baseline mismatch");
-        return {ordinal,surface,after,state,focus,note,page,line,c};
+        return {ordinal,surface,after,state,focus,note,page,line,c,parts};
     }
 
     async function read(work, token) {
@@ -269,11 +269,14 @@
             return box;
         };
         if (data.audit) {
-            const {ordinal,surface,after,state,focus,note,page,line,c}=data.audit;
+            const {ordinal,surface,after,state,focus,note,page,line,c,parts}=data.audit;
             const [lemma,root,pos]=after, key=focus==="name";
             const titles={hold:"Open question",part:"Part of a joined word",span:"Analysis of the whole span",bracket:"Bracketed by the editor",extra:"Absent from this print",split:"Two words under one ID",keep:"Note on the existing analysis",supply:"Provisional analysis of a gap",revise:"Provisional contextual revision"};
-            const box=section(c.name+" · "+c.release+" · "+titles[state]+" · p. "+page+(line?", l. "+line:""),after.length?[{lemma,root,pos,key}]:[],"No new analysis assigned.");
-            box.className=after.length?"lisan-analysis":"lisan-review";
+            const readings = state==="split" && Array.isArray(parts)
+                ? parts.map(([lemma,root,pos])=>({lemma,root,pos}))
+                : after.length ? [{lemma,root,pos,key}] : [];
+            const box=section(c.name+" · "+c.release+" · "+titles[state]+" · p. "+page+(line?", l. "+line:""),readings,"No new analysis assigned.");
+            box.className=readings.length?"lisan-analysis":"lisan-review";
             const p=document.createElement("p"), link=document.createElement("a");
             p.lang="ar";p.dir="rtl";p.textContent=note;
             link.href="./"+c.file+"?token="+ordinal;
