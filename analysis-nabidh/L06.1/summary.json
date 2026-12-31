@@ -1,0 +1,135 @@
+{
+  "release": "L06.1",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_54f6feff22f084f239402d60",
+  "words": 2022,
+  "passages": 66,
+  "reader_passages": 65,
+  "older_gaps": 40,
+  "phase_gaps": 17,
+  "overlay_changes": 13,
+  "reviewed_positions": 2022,
+  "remaining": 0,
+  "open": [],
+  "states": {
+    "keep": 1396,
+    "revise": 607,
+    "supply": 15,
+    "split": 2,
+    "span": 1,
+    "part": 1
+  },
+  "candidate_matches": {
+    "exact": 383,
+    "outside": 180,
+    "marks": 16,
+    "pos": 22,
+    "root_pos": 6,
+    "empty": 15
+  },
+  "gaps_disposition": {
+    "supply": 15,
+    "split": 2
+  },
+  "new_token_analyses": 622,
+  "qualified": [
+    15,
+    184,
+    513,
+    673,
+    727,
+    789,
+    820,
+    907,
+    947,
+    961,
+    1093,
+    1241,
+    1417,
+    1659,
+    1847
+  ],
+  "bracketed": [
+    149,
+    1205
+  ],
+  "priority": [
+    15,
+    184,
+    513,
+    673,
+    727,
+    789,
+    820,
+    907,
+    947,
+    961,
+    1093,
+    1241,
+    1417,
+    1522,
+    1659,
+    1847
+  ],
+  "legacy_only": 31,
+  "gap_overlap": 9,
+  "lam": {
+    "negation": 21,
+    "question": 4
+  },
+  "simile": 0,
+  "line_end": 2022,
+  "prefix_end": 2022,
+  "print_lines": 219,
+  "scan_checked": 2022,
+  "scan_pending": 0,
+  "priorities_revisited": 0,
+  "revised_positions": [],
+  "earlier_records_updated": 0,
+  "witness_comparisons": 10,
+  "print_references": 2022,
+  "anchor_only": [],
+  "final_counts": {},
+  "first_reviews": 2022,
+  "contexts": 210,
+  "individual_notes": 633,
+  "print_differences": [
+    361,
+    458,
+    608,
+    1175,
+    1998
+  ],
+  "segment_heads": [
+    1514,
+    1522,
+    1683
+  ],
+  "batch_states": {
+    "keep": 1396,
+    "revise": 607,
+    "supply": 15,
+    "split": 2,
+    "span": 1,
+    "part": 1
+  },
+  "batch_focus": {
+    "links": 663,
+    "verbs": 423,
+    "nouns": 457,
+    "qualities": 202,
+    "masdars": 268,
+    "witness": 5,
+    "segment": 4
+  },
+  "roles": {
+    "clitics": 50,
+    "passive": 17,
+    "printed": 5,
+    "proposed_join": 1
+  },
+  "provisional_join": [
+    1522,
+    1523
+  ]
+}

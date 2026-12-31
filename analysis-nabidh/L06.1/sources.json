@@ -1,0 +1,259 @@
+{
+  "parent": "5afe986084e4babba96042424867481b55f2692d",
+  "work": {
+    "id": "openiti_54f6feff22f084f239402d60",
+    "title": "MadhNabidh",
+    "author": "0255Jahiz",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0255Jahiz.MadhNabidh.Shamela0010428BK23-ara1.mARkdown",
+    "source_sha256": "eeafa2f937dcd362b3494835a65ffb51b2d4f07601decb962948d5aab917ca2d",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0255Jahiz.MadhNabidh.Shamela0010428BK23-ara1.mARkdown",
+    "token_count": 2022,
+    "passage_count": 66,
+    "passage_routes": [
+      [
+        0,
+        64,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "edition": "رسائل الجاحظ، تحقيق عبد السلام محمد هارون، ج ٣، ص ١١٣–١٢٨، مدح النبيذ وصفة أصحابه إلى الحسن بن وهب.",
+  "pdf": "https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf",
+  "pdf_sha256": "200f954816a9c5a3f45df490526c431530066318e555842fc115069401ec800e",
+  "offset": 0,
+  "openiti_url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0255Jahiz/0255Jahiz.MadhNabidh/0255Jahiz.MadhNabidh.Shamela0010428BK23-ara1.mARkdown",
+  "layer": "4.0-phase1+L02.24",
+  "old_source": {
+    "file": "m60/m0.md",
+    "path": "data/0255Jahiz/0255Jahiz.MadhNabidh/0255Jahiz.MadhNabidh.Shamela0010428BK23-ara1.mARkdown",
+    "repo": "OpenITI/0275AH",
+    "ref": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+    "sha": "8e319ff1be9a646cd7cd259b0377e459b73e4e93",
+    "len": 22159
+  },
+  "phase": {
+    "source_sha256": "eeafa2f937dcd362b3494835a65ffb51b2d4f07601decb962948d5aab917ca2d",
+    "token_count": 2022,
+    "selected_count": 2005,
+    "file": "openiti_54f6feff22f084f239402d60.json.gz",
+    "sha256": "e90ee655234ae1f74852441eda1b45d0de27966685b9ab042074ba2b8b68f2be"
+  },
+  "overlay": {
+    "file": "l02-v24.json.gz",
+    "gzip": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+    "sha": "e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"
+  },
+  "overlay_positions": {
+    "127": "L02.2",
+    "197": "L02.3",
+    "1185": "L02.3",
+    "1605": "L02.3",
+    "1609": "L02.3",
+    "1788": "L02.3",
+    "1954": "L02.3",
+    "636": "L02.3",
+    "929": "L02.3",
+    "1406": "L02.3",
+    "1050": "L02.3",
+    "1187": "L02.3",
+    "1692": "L02.4"
+  },
+  "base": {
+    "source_sha256": "eeafa2f937dcd362b3494835a65ffb51b2d4f07601decb962948d5aab917ca2d",
+    "packs": [
+      [
+        1,
+        2022,
+        "ArabicLiterature"
+      ]
+    ],
+    "predictions_sha256": "d1ef6392f6e2b917e19ed5318774a78770ad6df4789b7b6c8c79d5dd37fcc811"
+  },
+  "inputs": [
+    {
+      "file": "m60/0.gz",
+      "path": "data/openiti_54f6feff22f084f239402d60/0.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5afe986084e4babba96042424867481b55f2692d",
+      "sha": "19420db84782860b74a708b8d4d2859b954c944d",
+      "len": 8892
+    },
+    {
+      "file": "m60/32.gz",
+      "path": "data/openiti_54f6feff22f084f239402d60/32.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5afe986084e4babba96042424867481b55f2692d",
+      "sha": "83b6c714fa6756cd4ee347bc60b5f2ef84be94af",
+      "len": 10472
+    },
+    {
+      "file": "m60/64.gz",
+      "path": "data/openiti_54f6feff22f084f239402d60/64.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5afe986084e4babba96042424867481b55f2692d",
+      "sha": "1aec2f9e42afad0b8b138cc4f2f101a5cc070019",
+      "len": 658
+    },
+    {
+      "file": "m60/1.gz",
+      "path": "analysis/openiti_54f6feff22f084f239402d60/1.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5afe986084e4babba96042424867481b55f2692d",
+      "sha": "fbfaa3ca4348f103dddb9e539270f8fb936115ac",
+      "len": 3445
+    },
+    {
+      "file": "m60/table.gz",
+      "path": "analysis/openiti_54f6feff22f084f239402d60/table.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5afe986084e4babba96042424867481b55f2692d",
+      "sha": "7c125a6a3bfa9d6b3b0e94cad0f7eb68597fd7c2",
+      "len": 18289
+    },
+    {
+      "file": "m60/v4.gz",
+      "path": "analysis-v4-phase1/openiti_54f6feff22f084f239402d60.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5afe986084e4babba96042424867481b55f2692d",
+      "sha": "bbd6b5b150449b2723228caf7e364acb905a7abb",
+      "len": 18788
+    },
+    {
+      "file": "m60/cand.gz",
+      "path": "analysis-candidates-v4/openiti_54f6feff22f084f239402d60.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "5afe986084e4babba96042424867481b55f2692d",
+      "sha": "cef37d58a03a69e50a7406b9dde12269f2284c4e",
+      "len": 110539
+    }
+  ],
+  "candidates": {
+    "kind": "native-paired",
+    "version": "4.0-phase1",
+    "source_sha256": "eeafa2f937dcd362b3494835a65ffb51b2d4f07601decb962948d5aab917ca2d",
+    "token_count": 2022,
+    "url": "./analysis-candidates-v4/openiti_54f6feff22f084f239402d60.json.gz",
+    "candidate_sha256": "a3e85b5fb330989f46cf5fc14b0f8c219d68f49bd4f4ca1e567ccfa36b53af28",
+    "provenance": "AAW2 v4 Phase I native token-specific candidates",
+    "counts": {
+      "tokens": 2022,
+      "with_candidates": 2005,
+      "with_alternatives": 1889,
+      "context_selected": 2005
+    }
+  },
+  "evidence": {
+    "batch": "L06.1",
+    "checked_new": 2022,
+    "checked_pages": [
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128
+    ],
+    "printed_positions": 2022,
+    "printed_line_scope": "Body lines with indexed words. Titles, running heads, footnotes and the invocation outside the indexed text are excluded.",
+    "reader_text_changed": false,
+    "comparisons": {
+      "269": [
+        [
+          "لسان العرب · دوأ",
+          "https://www.islamweb.net/ar/library/content/122/2827/دوأ"
+        ]
+      ],
+      "450": [
+        [
+          "شرح «يراح» في الأمالي",
+          "https://download.almohsinlibrary.com/ARAB/ARAB085.pdf#page=22"
+        ]
+      ],
+      "789": [
+        [
+          "نيويورك · نصّ مستخرج للمقارنة",
+          "https://mc.dlib.nyu.edu/files/books/nyu_aco000285/nyu_aco000285_hi.pdf#page=81"
+        ]
+      ],
+      "820": [
+        [
+          "نيويورك · نصّ مستخرج للمقارنة",
+          "https://mc.dlib.nyu.edu/files/books/nyu_aco000285/nyu_aco000285_hi.pdf#page=81"
+        ]
+      ],
+      "907": [
+        [
+          "نيويورك · نصّ مستخرج للمقارنة",
+          "https://mc.dlib.nyu.edu/files/books/nyu_aco000285/nyu_aco000285_hi.pdf#page=82"
+        ]
+      ],
+      "961": [
+        [
+          "نيويورك · نصّ مستخرج للمقارنة",
+          "https://mc.dlib.nyu.edu/files/books/nyu_aco000285/nyu_aco000285_hi.pdf#page=82"
+        ]
+      ],
+      "1016": [
+        [
+          "لسان العرب · بول",
+          "https://islamweb.net/ar/library/content/122/739/بول"
+        ]
+      ],
+      "1040": [
+        [
+          "لسان العرب · مأن",
+          "https://www.islamweb.net/ar/library/content/122/7698/مأن"
+        ]
+      ],
+      "1093": [
+        [
+          "لسان العرب · ألا",
+          "https://islamweb.net/ar/library/content/122/214/ألا"
+        ]
+      ],
+      "1237": [
+        [
+          "لسان العرب · دوأ",
+          "https://www.islamweb.net/ar/library/content/122/2827/دوأ"
+        ]
+      ],
+      "1522": [
+        [
+          "نيويورك · نصّ مستخرج للمقارنة",
+          "https://mc.dlib.nyu.edu/files/books/nyu_aco000285/nyu_aco000285_hi.pdf#page=85"
+        ]
+      ],
+      "1879": [
+        [
+          "لسان العرب · بول",
+          "https://islamweb.net/ar/library/content/122/739/بول"
+        ]
+      ]
+    },
+    "provisional_join": [
+      1522,
+      1523
+    ],
+    "paired_analyses": [
+      1514,
+      1683
+    ]
+  },
+  "reader_uncompressed": "cce278f48eea1125cae2ef44064545253dc20230fc7ff969e860d81734d08653",
+  "audit_uncompressed": "4ac16586a739a90766881516c1a00cba71cbf751c0553ebd3c65b68e9544e1ab"
+}
