@@ -24,7 +24,7 @@
 </div><div class="row spread"><p class="muted" id="roll" role="status"></p><button id="back">العودة إلى القائمة</button></div>
 <div class="row" id="paging"></div><div id="records"></div><div class="row" id="bottom"></div>
 <footer><p id="ref"></p><p id="route"></p><p>القراءات الصرفية مقترحات مستقلة عن النص. دلالة النقط والتصويب الاجتهادي تُذكر في الملاحظات. في الأعلام والمُعرّبات قد يحلّ مفتاح الفهرسة محلّ الجذر.</p>
-<p>OpenITI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · AAW2 v4 Phase I + L02.24</p></footer>
+<p>OpenITI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p><p>تحليل الرسالة · <bdi dir="ltr">AAW2-legacy</bdi> · مقابلات المصحف · <bdi dir="ltr">AAW2 v4 Phase I + L02.24</bdi></p></footer>
 </main><script>const offline=false;
 async function getAudit(){
  const r=await fetch('./analysis-awtan/L19.1/audit.json.gz');if(!r.ok)throw Error('fetch');
@@ -256,7 +256,7 @@ function init(d){
   const ln=D.line_map[n];if(!byPage.has(pg))byPage.set(pg,new Map());
   const m=byPage.get(pg);if(!m.has(ln))m.set(ln,[]);m.get(ln).push(n)
  });
- const common={gaps:'فراغات التحليل · '+num(st.baseline_gaps),lam:'لم وولم وفلم · '+num(D.lam.length),notes:'القراءات',changes:'تعديلات التحليل',text:'النص الكامل',mine:'قراراتي'};
+ const common={gaps:'فراغات التحليل · '+num(st.baseline_gaps),lam:'لَمْ، وَلَمْ، فَلَمْ · '+num(D.lam.length),notes:'القراءات',changes:'تعديلات التحليل',text:'النص الكامل',mine:'قراراتي'};
  const list={priority:'للنظر · '+num(st.priority.length),print:'فروق النصّ · '+num(st.difference_events),parallels:'الشواهد القرآنية · '+num(st.parallel_examples),qwords:'ألفاظ الشواهد · '+num(st.quran_words),bracketed:'استدراكات المحقّق',lines:'أسطر الطبعة'};
  fields={review:'السجل الكامل',...list,...common,...freshTopics};
  if(Object.hasOwn(fields,params.get('view')))view=params.get('view');if(['all','prefix'].includes(params.get('view')))view='review';
