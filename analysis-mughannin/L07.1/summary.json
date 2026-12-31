@@ -1,0 +1,86 @@
+{
+  "release": "L07.1",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_d169632c7908e4d097de6236",
+  "words": 866,
+  "passages": 26,
+  "reader_passages": 25,
+  "older_gaps": 14,
+  "phase_gaps": 1,
+  "overlay_changes": 9,
+  "reviewed_positions": 866,
+  "remaining": 0,
+  "open": [],
+  "states": {
+    "keep": 594,
+    "revise": 271,
+    "supply": 1
+  },
+  "candidate_matches": {
+    "outside": 71,
+    "exact": 174,
+    "root_pos": 7,
+    "marks": 11,
+    "pos": 8,
+    "empty": 1
+  },
+  "gaps_disposition": {
+    "supply": 1
+  },
+  "new_token_analyses": 272,
+  "qualified": [
+    365,
+    536
+  ],
+  "bracketed": [],
+  "priority": [
+    365,
+    536
+  ],
+  "legacy_only": 13,
+  "gap_overlap": 1,
+  "lam": {
+    "negation": 12
+  },
+  "simile": 0,
+  "line_end": 866,
+  "prefix_end": 866,
+  "print_lines": 94,
+  "scan_checked": 866,
+  "scan_pending": 0,
+  "priorities_revisited": 0,
+  "revised_positions": [],
+  "earlier_records_updated": 0,
+  "witness_comparisons": 4,
+  "print_references": 866,
+  "anchor_only": [],
+  "final_counts": {},
+  "first_reviews": 866,
+  "contexts": 113,
+  "individual_notes": 290,
+  "print_differences": [
+    287,
+    454,
+    558,
+    649
+  ],
+  "segment_heads": [],
+  "batch_states": {
+    "keep": 594,
+    "revise": 271,
+    "supply": 1
+  },
+  "batch_focus": {
+    "links": 294,
+    "verbs": 172,
+    "nouns": 231,
+    "qualities": 56,
+    "masdars": 109,
+    "witness": 4
+  },
+  "roles": {
+    "clitics": 34,
+    "passive": 8,
+    "printed": 4
+  }
+}

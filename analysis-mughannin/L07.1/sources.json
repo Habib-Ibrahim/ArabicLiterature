@@ -1,0 +1,233 @@
+{
+  "parent": "1c0e7bcee218d204ddc477bccd46bb5cdc6bbd5f",
+  "work": {
+    "id": "openiti_d169632c7908e4d097de6236",
+    "title": "TabaqatMughannin",
+    "author": "0255Jahiz",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0255Jahiz.TabaqatMughannin.Shamela0010428BK24-ara1.mARkdown",
+    "source_sha256": "c290d65dc913e0db80551f149ce2c0fcbcd1667627757b86b9cf1f536f95fd2a",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0255Jahiz.TabaqatMughannin.Shamela0010428BK24-ara1.mARkdown",
+    "token_count": 866,
+    "passage_count": 26,
+    "passage_routes": [
+      [
+        0,
+        0,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "edition": "رسائل الجاحظ، تحقيق عبد السلام محمد هارون، ج ٣، ص ١٣١–١٣٦، فصل من صدر كتابه في طبقات المغنّين.",
+  "pdf": "https://archive.org/download/2508091123FP/03_RasayilAljahiz.pdf",
+  "pdf_sha256": "200f954816a9c5a3f45df490526c431530066318e555842fc115069401ec800e",
+  "offset": 0,
+  "openiti_url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0255Jahiz/0255Jahiz.TabaqatMughannin/0255Jahiz.TabaqatMughannin.Shamela0010428BK24-ara1.mARkdown",
+  "layer": "4.0-phase1+L02.24",
+  "old_source": {
+    "file": "m70/m0.md",
+    "path": "data/0255Jahiz/0255Jahiz.TabaqatMughannin/0255Jahiz.TabaqatMughannin.Shamela0010428BK24-ara1.mARkdown",
+    "repo": "OpenITI/0275AH",
+    "ref": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+    "sha": "b9377cdf14cd57010567775a55055d1e229ac0e2",
+    "len": 10613
+  },
+  "phase": {
+    "source_sha256": "c290d65dc913e0db80551f149ce2c0fcbcd1667627757b86b9cf1f536f95fd2a",
+    "token_count": 866,
+    "selected_count": 865,
+    "file": "openiti_d169632c7908e4d097de6236.json.gz",
+    "sha256": "561e328fdb7f5af9378c255ed52f4b71f4167589b6b081a285b1081526c71f78"
+  },
+  "overlay": {
+    "file": "l02-v24.json.gz",
+    "gzip": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+    "sha": "e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"
+  },
+  "overlay_positions": {
+    "51": "L02.1",
+    "773": "L02.1",
+    "512": "L02.2",
+    "696": "L02.2",
+    "105": "L02.3",
+    "432": "L02.3",
+    "342": "L02.3",
+    "577": "L02.3",
+    "721": "L02.3"
+  },
+  "base": {
+    "source_sha256": "c290d65dc913e0db80551f149ce2c0fcbcd1667627757b86b9cf1f536f95fd2a",
+    "packs": [
+      [
+        1,
+        866,
+        "ArabicLiterature"
+      ]
+    ],
+    "predictions_sha256": "27ea85fd8fb46dbe63b04af98f320ef58fc98f1f424eb939113ef820164059e2"
+  },
+  "inputs": [
+    {
+      "file": "m70/0.gz",
+      "path": "data/openiti_d169632c7908e4d097de6236/0.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "1c0e7bcee218d204ddc477bccd46bb5cdc6bbd5f",
+      "sha": "1010b57a632d112156eb7a6bec3cdb6f20be91a4",
+      "len": 8456
+    },
+    {
+      "file": "m70/1.gz",
+      "path": "analysis/openiti_d169632c7908e4d097de6236/1.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "1c0e7bcee218d204ddc477bccd46bb5cdc6bbd5f",
+      "sha": "73733d2222cf618cab6eadacb55fa9c546d0f15a",
+      "len": 1453
+    },
+    {
+      "file": "m70/table.gz",
+      "path": "analysis/openiti_d169632c7908e4d097de6236/table.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "1c0e7bcee218d204ddc477bccd46bb5cdc6bbd5f",
+      "sha": "8188d958ee5427cd647d3164424a05aad2530714",
+      "len": 9010
+    },
+    {
+      "file": "m70/v4.gz",
+      "path": "analysis-v4-phase1/openiti_d169632c7908e4d097de6236.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "1c0e7bcee218d204ddc477bccd46bb5cdc6bbd5f",
+      "sha": "f42c0fb0e6eea33606968b03a97f4a36baf2baf5",
+      "len": 9236
+    },
+    {
+      "file": "m70/cand.gz",
+      "path": "analysis-candidates-v4/openiti_d169632c7908e4d097de6236.json.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "1c0e7bcee218d204ddc477bccd46bb5cdc6bbd5f",
+      "sha": "36c6d4266b70e6f9bb1563f0b7e804fbadc1dfd7",
+      "len": 55658
+    }
+  ],
+  "candidates": {
+    "kind": "native-paired",
+    "version": "4.0-phase1",
+    "source_sha256": "c290d65dc913e0db80551f149ce2c0fcbcd1667627757b86b9cf1f536f95fd2a",
+    "token_count": 866,
+    "url": "./analysis-candidates-v4/openiti_d169632c7908e4d097de6236.json.gz",
+    "candidate_sha256": "3e3bb0c66f0ddbdbbf11e9fa95fae2ece240233ae8d9544e4ad5793894bc8980",
+    "provenance": "AAW2 v4 Phase I native token-specific candidates",
+    "counts": {
+      "tokens": 866,
+      "with_candidates": 865,
+      "with_alternatives": 816,
+      "context_selected": 865
+    }
+  },
+  "evidence": {
+    "batch": "L07.1",
+    "checked_new": 866,
+    "checked_pages": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      136
+    ],
+    "printed_positions": 866,
+    "printed_line_scope": "Body lines with indexed words. Titles, running heads, footnotes and other material outside the indexed text are excluded.",
+    "reader_text_changed": false,
+    "title_page": 129,
+    "print_variants": [
+      287,
+      454,
+      558,
+      649
+    ],
+    "comparisons": {
+      "27": [
+        [
+          "خليل مردم · نصوص من كلام الجاحظ",
+          "https://www.safahat.org/books/35168479/12/"
+        ]
+      ],
+      "70": [
+        [
+          "خليل مردم · نصوص من كلام الجاحظ",
+          "https://www.safahat.org/books/35168479/12/"
+        ]
+      ],
+      "122": [
+        [
+          "تاج العروس · غني",
+          "https://www.ihyaussunnah.co.uk/kutub/taj-al-arus/5112"
+        ]
+      ],
+      "129": [
+        [
+          "خليل مردم · نصوص من كلام الجاحظ",
+          "https://www.safahat.org/books/35168479/12/"
+        ]
+      ],
+      "203": [
+        [
+          "لسان العرب · نغم",
+          "https://islamweb.net/ar/library/content/122/8322/نغم"
+        ]
+      ],
+      "243": [
+        [
+          "تاج العروس · غني",
+          "https://www.ihyaussunnah.co.uk/kutub/taj-al-arus/5112"
+        ]
+      ],
+      "274": [
+        [
+          "تاج العروس · غني",
+          "https://www.ihyaussunnah.co.uk/kutub/taj-al-arus/5112"
+        ]
+      ],
+      "331": [
+        [
+          "تاج العروس · غني",
+          "https://www.ihyaussunnah.co.uk/kutub/taj-al-arus/5112"
+        ]
+      ],
+      "349": [
+        [
+          "تاج العروس · غني",
+          "https://www.ihyaussunnah.co.uk/kutub/taj-al-arus/5112"
+        ]
+      ],
+      "360": [
+        [
+          "لسان العرب · حسن",
+          "https://www.islamweb.net/amp/ar/library/index.php?ID=1747&bk_no=122&idfrom=1747&idto=1747&page=bookcontents"
+        ]
+      ],
+      "365": [
+        [
+          "لسان العرب · روي",
+          "https://www.islamweb.net/amp/ar/library/content/122/3349/%D8%B1%D9%88%D9%8A"
+        ],
+        [
+          "لسان العرب · رأي",
+          "https://qurangallery.com/maktabah/book/1687/7400"
+        ]
+      ],
+      "374": [
+        [
+          "تاج العروس · غني",
+          "https://www.ihyaussunnah.co.uk/kutub/taj-al-arus/5112"
+        ]
+      ]
+    },
+    "reference_scope": "Parallel selections support the vocalization at 27 and give a plural variant at 70. Dictionary entries support lexical choices. Only the printed lines in Hārūn count as the print witness."
+  },
+  "reader_uncompressed": "a756d989ae6067994e318a184f6d3f4598cdca418820eb9a65aec60aaa98af3f",
+  "audit_uncompressed": "520518569d60ac0fadd4e747aebcaae2f2a24d0b2e3232868aa220547c6f86d3"
+}
