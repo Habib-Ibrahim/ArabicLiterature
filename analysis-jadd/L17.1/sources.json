@@ -1,0 +1,1308 @@
+{
+  "parent": "eee9ba9f80d70091b002c67f2f56e5bba2ee5082",
+  "work": {
+    "id": "openiti_ac441288a6297ccd543af87e",
+    "title": "JaddWaHazl",
+    "author": "0255Jahiz",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0255Jahiz.JaddWaHazl.Shamela0010428BK34-ara1.mARkdown",
+    "source_sha256": "d271d17f22a4f12d2b8db1e5dc5d3e47103f569958deee30301e6285bf824733",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0255Jahiz.JaddWaHazl.Shamela0010428BK34-ara1.mARkdown",
+    "token_count": 960,
+    "passage_count": 31,
+    "passage_routes": [
+      [
+        0,
+        0,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "edition": "رسائل الجاحظ، تحقيق عبد السلام محمد هارون، ج ٤، ص ٨٣–٩١. العنوان في ص ٨١، الرسالة الخامسة عشرة.",
+  "pdf": "https://archive.org/download/2508091123FP/04_RasayilAljahiz.pdf",
+  "pdf_sha256": "0f92c740da772e0a9cc6f4d9abd70b519944b31c2627746a272868ae0499c029",
+  "offset": 0,
+  "openiti_url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0255Jahiz/0255Jahiz.JaddWaHazl/0255Jahiz.JaddWaHazl.Shamela0010428BK34-ara1.mARkdown",
+  "layer": "4.0-phase1+L02.24",
+  "old_source": {
+    "file": "n17/m0.md",
+    "repo": "OpenITI/0275AH",
+    "ref": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+    "path": "data/0255Jahiz/0255Jahiz.JaddWaHazl/0255Jahiz.JaddWaHazl.Shamela0010428BK34-ara1.mARkdown",
+    "sha": "769bae9ffc2333863bc8f6b2a6ea73c1e4845c4c",
+    "len": 11793
+  },
+  "phase": {
+    "source_sha256": "d271d17f22a4f12d2b8db1e5dc5d3e47103f569958deee30301e6285bf824733",
+    "token_count": 960,
+    "selected_count": 950,
+    "file": "openiti_ac441288a6297ccd543af87e.json.gz",
+    "sha256": "ee14e5f63f2c23d466072c2747f7db67e730cf279dcd40226bca62afaf35ffe5"
+  },
+  "overlay": {
+    "file": "l02-v24.json.gz",
+    "gzip": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+    "sha": "e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"
+  },
+  "overlay_positions": {
+    "466": "L02.2",
+    "496": "L02.3"
+  },
+  "base": {
+    "source_sha256": "d271d17f22a4f12d2b8db1e5dc5d3e47103f569958deee30301e6285bf824733",
+    "packs": [
+      [
+        1,
+        960,
+        "ArabicLiterature"
+      ]
+    ],
+    "predictions_sha256": "52d039406e03c22a68509b736db591157ef9a73f42671cfa7e27b91104c59cde"
+  },
+  "inputs": [
+    {
+      "file": "n17/0.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "eee9ba9f80d70091b002c67f2f56e5bba2ee5082",
+      "path": "data/openiti_ac441288a6297ccd543af87e/0.json.gz",
+      "sha": "5b63f0a407f1df3ebff24d8b0fd1f88d50b49878",
+      "len": 9436
+    },
+    {
+      "file": "n17/1.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "eee9ba9f80d70091b002c67f2f56e5bba2ee5082",
+      "path": "analysis/openiti_ac441288a6297ccd543af87e/1.json.gz",
+      "sha": "983f3f9670d732d0185bbd1638a8894a119ec7be",
+      "len": 1581
+    },
+    {
+      "file": "n17/table.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "eee9ba9f80d70091b002c67f2f56e5bba2ee5082",
+      "path": "analysis/openiti_ac441288a6297ccd543af87e/table.json.gz",
+      "sha": "dbd6b116c13251213f688a98ae9ad10cafd248b8",
+      "len": 10152
+    },
+    {
+      "file": "n17/v4.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "eee9ba9f80d70091b002c67f2f56e5bba2ee5082",
+      "path": "analysis-v4-phase1/openiti_ac441288a6297ccd543af87e.json.gz",
+      "sha": "3d6007e1ca13fbecb10c5af954448063f287ae49",
+      "len": 10573
+    },
+    {
+      "file": "n17/cand.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "eee9ba9f80d70091b002c67f2f56e5bba2ee5082",
+      "path": "analysis-candidates-v4/openiti_ac441288a6297ccd543af87e.json.gz",
+      "sha": "2e808fa083dc43bf3580799378c40a056b16fff0",
+      "len": 58180
+    }
+  ],
+  "candidates": {
+    "kind": "native-paired",
+    "version": "4.0-phase1",
+    "source_sha256": "d271d17f22a4f12d2b8db1e5dc5d3e47103f569958deee30301e6285bf824733",
+    "token_count": 960,
+    "url": "./analysis-candidates-v4/openiti_ac441288a6297ccd543af87e.json.gz",
+    "candidate_sha256": "c055501ef45015039820f4e4d12000a46d1397592b31a77d8d377c8130f444e6",
+    "provenance": "AAW2 v4 Phase I native token-specific candidates",
+    "counts": {
+      "tokens": 960,
+      "with_candidates": 950,
+      "with_alternatives": 889,
+      "context_selected": 950
+    }
+  },
+  "evidence": {
+    "batch": [
+      "L17.1"
+    ],
+    "checked_new": 960,
+    "checked_pages": [
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+    ],
+    "printed_positions": 960,
+    "witness_word_count": 960,
+    "joined_positions": [],
+    "split_positions": [],
+    "digital_only": [],
+    "bracket_spans": [
+      [
+        289,
+        289
+      ],
+      [
+        335,
+        335
+      ],
+      [
+        866,
+        866
+      ],
+      [
+        958,
+        958
+      ]
+    ],
+    "printed_line_scope": "Body lines with indexed words. Titles, running heads, footnotes and other material outside the indexed text are excluded.",
+    "reader_text_changed": false,
+    "title_page": 81,
+    "sections": [
+      [
+        1,
+        103
+      ],
+      [
+        104,
+        312
+      ],
+      [
+        313,
+        430
+      ],
+      [
+        431,
+        566
+      ],
+      [
+        567,
+        749
+      ],
+      [
+        750,
+        863
+      ],
+      [
+        864,
+        960
+      ]
+    ],
+    "headings": [
+      {
+        "section": 2,
+        "page": 84,
+        "openiti_line": 51,
+        "digital": "فصل منه",
+        "printed": "فصل منها",
+        "scan": "https://archive.org/download/2508091123FP/04_RasayilAljahiz.pdf#page=84",
+        "openiti": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0255Jahiz/0255Jahiz.JaddWaHazl/0255Jahiz.JaddWaHazl.Shamela0010428BK34-ara1.mARkdown#L51",
+        "note_ar": "عنوان الفصل الثاني خارج المتن المفهرس. في الطبع «فصل منها»، وفي العنوان الرقمي «فصل منه»."
+      }
+    ],
+    "unindexed_passages": [
+      {
+        "index": 30,
+        "source_line": 141,
+        "page_marker": "PageV04P091",
+        "heading": "فصل منها",
+        "text": "ms4"
+      }
+    ],
+    "print_variants": [],
+    "provisional": [
+      600,
+      788
+    ],
+    "insert_after": [],
+    "print_only_words": 0,
+    "bracketed": [
+      289,
+      335,
+      866,
+      958
+    ],
+    "comparisons": {
+      "1": [
+        [
+          "جعلت · ص 86 · 396",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=396"
+        ]
+      ],
+      "396": [
+        [
+          "جعلت · ص 83 · 1",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=1"
+        ]
+      ],
+      "9": [
+        [
+          "عاقبتني · ص 83 · 18",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=18"
+        ],
+        [
+          "حرمتني · ص 83 · 25",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=25"
+        ]
+      ],
+      "18": [
+        [
+          "أقصيتني · ص 83 · 9",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=9"
+        ],
+        [
+          "حرمتني · ص 83 · 25",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=25"
+        ]
+      ],
+      "25": [
+        [
+          "أقصيتني · ص 83 · 9",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=9"
+        ],
+        [
+          "عاقبتني · ص 83 · 18",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=18"
+        ]
+      ],
+      "28": [
+        [
+          "ولم · ص 83 · 40",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=40"
+        ],
+        [
+          "لم · ص 84 · 135",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=135"
+        ]
+      ],
+      "40": [
+        [
+          "لم · ص 83 · 28",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=28"
+        ],
+        [
+          "لم · ص 84 · 135",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=135"
+        ]
+      ],
+      "135": [
+        [
+          "لم · ص 83 · 28",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=28"
+        ],
+        [
+          "ولم · ص 83 · 40",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=40"
+        ]
+      ],
+      "31": [
+        [
+          "يهوى · ص 88 · 591",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=591"
+        ]
+      ],
+      "591": [
+        [
+          "وهويت · ص 83 · 31",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=31"
+        ]
+      ],
+      "32": [
+        [
+          "وبعد · ص 84 · 189",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=189"
+        ],
+        [
+          "وبعد · ص 84 · 205",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=205"
+        ]
+      ],
+      "189": [
+        [
+          "بعدي · ص 83 · 32",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=32"
+        ],
+        [
+          "وبعد · ص 84 · 205",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=205"
+        ]
+      ],
+      "205": [
+        [
+          "بعدي · ص 83 · 32",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=32"
+        ],
+        [
+          "وبعد · ص 84 · 189",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=189"
+        ]
+      ],
+      "41": [
+        [
+          "سرك · ص 83 · 54",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=54"
+        ]
+      ],
+      "54": [
+        [
+          "سرتك · ص 83 · 41",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=41"
+        ]
+      ],
+      "60": [
+        [
+          "خطائي · ص 83 · 63",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=63"
+        ],
+        [
+          "الخطأ · ص 84 · 126",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=126"
+        ],
+        [
+          "الخطاء · ص 88 · 656",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=656"
+        ]
+      ],
+      "63": [
+        [
+          "أخطىء · ص 83 · 60",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=60"
+        ],
+        [
+          "الخطأ · ص 84 · 126",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=126"
+        ],
+        [
+          "الخطاء · ص 88 · 656",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=656"
+        ],
+        [
+          "الجزء الأوّل · ص 231",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=231"
+        ]
+      ],
+      "126": [
+        [
+          "أخطىء · ص 83 · 60",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=60"
+        ],
+        [
+          "خطائي · ص 83 · 63",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=63"
+        ],
+        [
+          "الخطاء · ص 88 · 656",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=656"
+        ]
+      ],
+      "656": [
+        [
+          "أخطىء · ص 83 · 60",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=60"
+        ],
+        [
+          "خطائي · ص 83 · 63",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=63"
+        ],
+        [
+          "الخطأ · ص 84 · 126",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=126"
+        ]
+      ],
+      "96": [
+        [
+          "الذنب · ص 84 · 200",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=200"
+        ],
+        [
+          "بالذنب · ص 88 · 658",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=658"
+        ]
+      ],
+      "200": [
+        [
+          "الذنب · ص 83 · 96",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=96"
+        ],
+        [
+          "بالذنب · ص 88 · 658",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=658"
+        ]
+      ],
+      "658": [
+        [
+          "الذنب · ص 83 · 96",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=96"
+        ],
+        [
+          "الذنب · ص 84 · 200",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=200"
+        ],
+        [
+          "الجزء الأوّل · ص 246",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=246"
+        ]
+      ],
+      "106": [
+        [
+          "وللموافق · ص 84 · 109",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=109"
+        ]
+      ],
+      "109": [
+        [
+          "أبقيت · ص 84 · 106",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=106"
+        ],
+        [
+          "الجزء الأوّل · ص 232",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=232"
+        ]
+      ],
+      "115": [
+        [
+          "ومن · ص 84 · 134",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=134"
+        ],
+        [
+          "ومن · ص 84 · 152",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=152"
+        ],
+        [
+          "ومن · ص 84 · 165",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=165"
+        ]
+      ],
+      "134": [
+        [
+          "ومن · ص 84 · 115",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=115"
+        ],
+        [
+          "ومن · ص 84 · 152",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=152"
+        ],
+        [
+          "ومن · ص 84 · 165",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=165"
+        ]
+      ],
+      "152": [
+        [
+          "ومن · ص 84 · 115",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=115"
+        ],
+        [
+          "ومن · ص 84 · 134",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=134"
+        ],
+        [
+          "ومن · ص 84 · 165",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=165"
+        ]
+      ],
+      "165": [
+        [
+          "ومن · ص 84 · 115",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=115"
+        ],
+        [
+          "ومن · ص 84 · 134",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=134"
+        ],
+        [
+          "ومن · ص 84 · 152",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=152"
+        ]
+      ],
+      "147": [
+        [
+          "القتل · ص 84 · 149",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=149"
+        ],
+        [
+          "الجزء الأوّل · ص 232",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=232"
+        ]
+      ],
+      "149": [
+        [
+          "السرقة · ص 84 · 147",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=147"
+        ]
+      ],
+      "220": [
+        [
+          "أعلم · ص 85 · 249",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=249"
+        ]
+      ],
+      "249": [
+        [
+          "أعلم · ص 84 · 220",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=220"
+        ]
+      ],
+      "275": [
+        [
+          "ما · ص 85 · 281",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=281"
+        ]
+      ],
+      "281": [
+        [
+          "ما · ص 85 · 275",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=275"
+        ]
+      ],
+      "289": [
+        [
+          "إهمال · ص 85 · 335",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=335"
+        ],
+        [
+          "جلد · ص 90 · 866",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=866"
+        ],
+        [
+          "نعمة · ص 91 · 958",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=958"
+        ],
+        [
+          "الجزء الأوّل · ص 233",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=233"
+        ]
+      ],
+      "335": [
+        [
+          "إلى · ص 85 · 289",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=289"
+        ],
+        [
+          "جلد · ص 90 · 866",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=866"
+        ],
+        [
+          "نعمة · ص 91 · 958",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=958"
+        ],
+        [
+          "الجزء الأوّل · ص 234",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=234"
+        ]
+      ],
+      "866": [
+        [
+          "إلى · ص 85 · 289",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=289"
+        ],
+        [
+          "إهمال · ص 85 · 335",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=335"
+        ],
+        [
+          "نعمة · ص 91 · 958",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=958"
+        ],
+        [
+          "الجزء الأوّل · ص 274",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=274"
+        ]
+      ],
+      "958": [
+        [
+          "إلى · ص 85 · 289",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=289"
+        ],
+        [
+          "إهمال · ص 85 · 335",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=335"
+        ],
+        [
+          "جلد · ص 90 · 866",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=866"
+        ],
+        [
+          "الجزء الأوّل · ص 274",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=274"
+        ]
+      ],
+      "299": [
+        [
+          "الإخراج · ص 85 · 301",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=301"
+        ],
+        [
+          "الجزء الأوّل · ص 233",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=233"
+        ]
+      ],
+      "301": [
+        [
+          "يتيحها · ص 85 · 299",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=299"
+        ]
+      ],
+      "318": [
+        [
+          "سرف · ص 85 · 323",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=323"
+        ],
+        [
+          "بسرف · ص 85 · 327",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=327"
+        ]
+      ],
+      "323": [
+        [
+          "سرف · ص 85 · 318",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=318"
+        ],
+        [
+          "بسرف · ص 85 · 327",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=327"
+        ]
+      ],
+      "327": [
+        [
+          "سرف · ص 85 · 318",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=318"
+        ],
+        [
+          "سرف · ص 85 · 323",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=323"
+        ]
+      ],
+      "338": [
+        [
+          "يعرفها · ص 85 · 341",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=341"
+        ]
+      ],
+      "341": [
+        [
+          "يعودها · ص 85 · 338",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=338"
+        ]
+      ],
+      "386": [
+        [
+          "المعجزة · ص 87 · 527",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=527"
+        ]
+      ],
+      "527": [
+        [
+          "المعجزة · ص 86 · 386",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=386"
+        ]
+      ],
+      "398": [
+        [
+          "وإن · ص 86 · 401",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=401"
+        ]
+      ],
+      "401": [
+        [
+          "إن · ص 86 · 398",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=398"
+        ]
+      ],
+      "431": [
+        [
+          "ورب · ص 87 · 466",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=466"
+        ]
+      ],
+      "466": [
+        [
+          "وربت · ص 86 · 431",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=431"
+        ],
+        [
+          "الجزء الأوّل · ص 243",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=243"
+        ]
+      ],
+      "448": [
+        [
+          "والعزم · ص 87 · 489",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=489"
+        ],
+        [
+          "الجزء الأوّل · ص 243",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=243"
+        ]
+      ],
+      "489": [
+        [
+          "كالعزم · ص 86 · 448",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=448"
+        ]
+      ],
+      "479": [
+        [
+          "وتلاقي · ص 87 · 482",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=482"
+        ]
+      ],
+      "482": [
+        [
+          "تقابل · ص 87 · 479",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=479"
+        ]
+      ],
+      "493": [
+        [
+          "والفتور · ص 87 · 494",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=494"
+        ]
+      ],
+      "494": [
+        [
+          "والجد · ص 87 · 493",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=493"
+        ]
+      ],
+      "516": [
+        [
+          "ظفر · ص 87 · 536",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=536"
+        ],
+        [
+          "حرم · ص 87 · 552",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=552"
+        ]
+      ],
+      "536": [
+        [
+          "ظفر · ص 87 · 516",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=516"
+        ],
+        [
+          "حرم · ص 87 · 552",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=552"
+        ]
+      ],
+      "552": [
+        [
+          "ظفر · ص 87 · 516",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=516"
+        ],
+        [
+          "ظفر · ص 87 · 536",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=536"
+        ]
+      ],
+      "539": [
+        [
+          "غنمه · ص 90 · 883",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=883"
+        ],
+        [
+          "غرمه · ص 90 · 885",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=885"
+        ]
+      ],
+      "883": [
+        [
+          "بالغنم · ص 87 · 539",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=539"
+        ],
+        [
+          "غرمه · ص 90 · 885",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=885"
+        ],
+        [
+          "وعلي · ص 90 · 884",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=884"
+        ]
+      ],
+      "885": [
+        [
+          "بالغنم · ص 87 · 539",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=539"
+        ],
+        [
+          "غنمه · ص 90 · 883",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=883"
+        ]
+      ],
+      "575": [
+        [
+          "رائده · ص 88 · 576",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=576"
+        ]
+      ],
+      "576": [
+        [
+          "هواه · ص 88 · 575",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=575"
+        ]
+      ],
+      "594": [
+        [
+          "الطارف · ص 88 · 597",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=597"
+        ]
+      ],
+      "597": [
+        [
+          "تالد · ص 88 · 594",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=594"
+        ]
+      ],
+      "600": [
+        [
+          "المستطرف · ص 88 · 603",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=603"
+        ],
+        [
+          "المقرب · ص 88 · 604",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=604"
+        ],
+        [
+          "الجزء الأوّل · ص 246",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=246"
+        ]
+      ],
+      "603": [
+        [
+          "الملول · ص 88 · 600",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=600"
+        ],
+        [
+          "المقرب · ص 88 · 604",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=604"
+        ]
+      ],
+      "604": [
+        [
+          "الملول · ص 88 · 600",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=600"
+        ],
+        [
+          "المستطرف · ص 88 · 603",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=603"
+        ]
+      ],
+      "624": [
+        [
+          "يعرضها · ص 88 · 688",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=688"
+        ]
+      ],
+      "688": [
+        [
+          "يعرضهما · ص 88 · 624",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=624"
+        ]
+      ],
+      "645": [
+        [
+          "دواؤه · ص 88 · 647",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=647"
+        ]
+      ],
+      "647": [
+        [
+          "داؤه · ص 88 · 645",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=645"
+        ]
+      ],
+      "668": [
+        [
+          "وعلي · ص 90 · 884",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=884"
+        ],
+        [
+          "الجزء الأوّل · ص 246",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=246"
+        ]
+      ],
+      "884": [
+        [
+          "علي · ص 88 · 668",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=668"
+        ],
+        [
+          "غنمه · ص 90 · 883",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=883"
+        ]
+      ],
+      "678": [
+        [
+          "الدفتر · ص 89 · 697",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=697"
+        ]
+      ],
+      "697": [
+        [
+          "دفاتر · ص 88 · 678",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=678"
+        ],
+        [
+          "الجزء الأوّل · ص 246",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=246"
+        ]
+      ],
+      "689": [
+        [
+          "التخرق · ص 89 · 694",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=694"
+        ],
+        [
+          "وتخرمت · ص 89 · 703",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=703"
+        ],
+        [
+          "الجزء الأوّل · ص 246",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=246"
+        ]
+      ],
+      "694": [
+        [
+          "للتخرم · ص 89 · 689",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=689"
+        ],
+        [
+          "وتخرمت · ص 89 · 703",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=703"
+        ]
+      ],
+      "703": [
+        [
+          "للتخرم · ص 89 · 689",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=689"
+        ],
+        [
+          "التخرق · ص 89 · 694",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=694"
+        ]
+      ],
+      "700": [
+        [
+          "شداده · ص 89 · 702",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=702"
+        ],
+        [
+          "ربطه · ص 89 · 704",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=704"
+        ]
+      ],
+      "702": [
+        [
+          "حزامته · ص 89 · 700",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=700"
+        ],
+        [
+          "ربطه · ص 89 · 704",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=704"
+        ]
+      ],
+      "704": [
+        [
+          "حزامته · ص 89 · 700",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=700"
+        ],
+        [
+          "شداده · ص 89 · 702",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=702"
+        ]
+      ],
+      "712": [
+        [
+          "جمعه · ص 89 · 715",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=715"
+        ],
+        [
+          "نظمه · ص 89 · 717",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=717"
+        ],
+        [
+          "تأليفه · ص 89 · 719",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=719"
+        ]
+      ],
+      "715": [
+        [
+          "تفرق · ص 89 · 712",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=712"
+        ],
+        [
+          "نظمه · ص 89 · 717",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=717"
+        ],
+        [
+          "تأليفه · ص 89 · 719",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=719"
+        ]
+      ],
+      "717": [
+        [
+          "تفرق · ص 89 · 712",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=712"
+        ],
+        [
+          "جمعه · ص 89 · 715",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=715"
+        ],
+        [
+          "تأليفه · ص 89 · 719",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=719"
+        ]
+      ],
+      "719": [
+        [
+          "تفرق · ص 89 · 712",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=712"
+        ],
+        [
+          "جمعه · ص 89 · 715",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=715"
+        ],
+        [
+          "نظمه · ص 89 · 717",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=717"
+        ]
+      ],
+      "761": [
+        [
+          "أنزع · ص 89 · 763",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=763"
+        ]
+      ],
+      "763": [
+        [
+          "أصلع · ص 89 · 761",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=761"
+        ]
+      ],
+      "766": [
+        [
+          "حمير · ص 89 · 769",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=769"
+        ]
+      ],
+      "769": [
+        [
+          "براذين · ص 89 · 766",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=766"
+        ]
+      ],
+      "786": [
+        [
+          "أمتي · ص 90 · 793",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=793"
+        ]
+      ],
+      "793": [
+        [
+          "الأمة · ص 90 · 786",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=786"
+        ],
+        [
+          "الجزء الأوّل · ص 266",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=266"
+        ]
+      ],
+      "788": [
+        [
+          "تدبيري · ص 90 · 790",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=790"
+        ],
+        [
+          "الجزء الأوّل · ص 266",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=266"
+        ]
+      ],
+      "790": [
+        [
+          "أعجز · ص 90 · 788",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=788"
+        ]
+      ],
+      "831": [
+        [
+          "كان · ص 90 · 837",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=837"
+        ],
+        [
+          "الجزء الأوّل · ص 266",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=266"
+        ]
+      ],
+      "837": [
+        [
+          "لكان · ص 90 · 831",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=831"
+        ]
+      ],
+      "862": [
+        [
+          "أبدعت · ص 90 · 863",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=863"
+        ]
+      ],
+      "863": [
+        [
+          "جاريت · ص 90 · 862",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=862"
+        ]
+      ],
+      "887": [
+        [
+          "وعند · ص 91 · 892",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=892"
+        ]
+      ],
+      "892": [
+        [
+          "عند · ص 91 · 887",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=887"
+        ]
+      ],
+      "903": [
+        [
+          "وأفضل · ص 91 · 913",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=913"
+        ],
+        [
+          "وأكرم · ص 91 · 925",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=925"
+        ],
+        [
+          "وأشكر · ص 91 · 927",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=927"
+        ]
+      ],
+      "913": [
+        [
+          "وخير · ص 91 · 903",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=903"
+        ],
+        [
+          "وأكرم · ص 91 · 925",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=925"
+        ],
+        [
+          "وأشكر · ص 91 · 927",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=927"
+        ]
+      ],
+      "925": [
+        [
+          "وخير · ص 91 · 903",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=903"
+        ],
+        [
+          "وأفضل · ص 91 · 913",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=913"
+        ],
+        [
+          "وأشكر · ص 91 · 927",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=927"
+        ]
+      ],
+      "927": [
+        [
+          "وخير · ص 91 · 903",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=903"
+        ],
+        [
+          "وأفضل · ص 91 · 913",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=913"
+        ],
+        [
+          "وأكرم · ص 91 · 925",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=925"
+        ]
+      ],
+      "917": [
+        [
+          "معونته · ص 91 · 919",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=919"
+        ]
+      ],
+      "919": [
+        [
+          "مؤونته · ص 91 · 917",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=917"
+        ]
+      ],
+      "938": [
+        [
+          "ومؤانستك · ص 91 · 939",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=939"
+        ]
+      ],
+      "939": [
+        [
+          "بذلك · ص 91 · 938",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=938"
+        ],
+        [
+          "الجزء الأوّل · ص 274",
+          "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf#page=274"
+        ]
+      ],
+      "955": [
+        [
+          "المغني · ص 91 · 960",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=960"
+        ]
+      ],
+      "960": [
+        [
+          "الواد · ص 91 · 955",
+          "https://habib-ibrahim.github.io/ArabicLiterature/jadd-1701.html?token=955"
+        ]
+      ]
+    },
+    "reference_scope": "Count body lines containing indexed words, excluding headers, section titles and notes."
+  },
+  "parallel_edition": {
+    "pdf": "https://archive.org/download/2508091123FP/01_RasayilAljahiz.pdf",
+    "pdf_sha256": "3397ef23acdc21b79c9a8b985409549d48c7061aee9eda2c790ebebaa3d14d9c",
+    "volume": 1,
+    "pages": [
+      231,
+      232,
+      233,
+      234,
+      243,
+      246,
+      265,
+      266,
+      274
+    ],
+    "reference_scope": "Selected comparisons of the extended version in volume I. BK7 and BK16 link to parallel digital transcriptions. Their readings can differ from the printed page.",
+    "openiti": [
+      {
+        "path": "data/0255Jahiz/0255Jahiz.JaddWaHazl/0255Jahiz.JaddWaHazl.Shamela0010428BK7-ara1.mARkdown",
+        "sha": "c760b5b11a12e9c7d4e7467a4d5ab5a44b3ba86f",
+        "ref": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+        "repo": "OpenITI/0275AH",
+        "name": "Shamela0010428BK7-ara1",
+        "sha256": "236c0a4ad2d1b712a2bce51e6c29a802b6d8c0977c7868f70222970ef6337276",
+        "url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0255Jahiz/0255Jahiz.JaddWaHazl/0255Jahiz.JaddWaHazl.Shamela0010428BK7-ara1.mARkdown"
+      },
+      {
+        "path": "data/0255Jahiz/0255Jahiz.JaddWaHazl/0255Jahiz.JaddWaHazl.Shamela0010670BK16-ara2.mARkdown",
+        "sha": "fa5d6be70e3732678e59afac74fdad88e98f5916",
+        "ref": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+        "repo": "OpenITI/0275AH",
+        "name": "Shamela0010670BK16-ara2",
+        "sha256": "dc2a96f94d79aea00756a621498abda1b243b9e1e73d16bace9565116245b3b0",
+        "url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0255Jahiz/0255Jahiz.JaddWaHazl/0255Jahiz.JaddWaHazl.Shamela0010670BK16-ara2.mARkdown"
+      }
+    ]
+  },
+  "reader_uncompressed": "a30f8229c7475230e16a70101d7fbca659fe7bfadba188f86218c05ad5a6f90a",
+  "audit_uncompressed": "9878c835f6eaa7decfb09907bb3752e3890a2cf32a3c4eccbafa471a724fc026"
+}
