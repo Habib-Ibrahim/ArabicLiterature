@@ -1,0 +1,207 @@
+{
+  "release": "L19.1",
+  "layer": "AAW2-legacy",
+  "work": "openiti_09106f4123176601632b9832",
+  "words": 5403,
+  "passages": 186,
+  "reader_passages": 185,
+  "baseline_gaps": 147,
+  "baseline_sources": {
+    "preference": 1911,
+    "form": 3345,
+    "gap": 147
+  },
+  "reviewed_positions": 5403,
+  "remaining": 0,
+  "open": [
+    4601
+  ],
+  "states": {
+    "revise": 1896,
+    "keep": 3359,
+    "supply": 147,
+    "hold": 1
+  },
+  "gaps_disposition": {
+    "supply": 147
+  },
+  "new_token_analyses": 2043,
+  "qualified": [
+    235,
+    547,
+    1126,
+    1341,
+    2027,
+    3391,
+    3455,
+    3955,
+    4161,
+    4601,
+    5317,
+    5319,
+    5367
+  ],
+  "bracketed": [
+    238,
+    912,
+    1316,
+    2114,
+    2945,
+    2946
+  ],
+  "priority": [
+    235,
+    547,
+    1126,
+    1341,
+    2027,
+    3391,
+    3455,
+    3955,
+    4161,
+    4601,
+    5317,
+    5319,
+    5367
+  ],
+  "lam": {
+    "negation": 40
+  },
+  "simile": 0,
+  "line_end": 5403,
+  "prefix_end": 5403,
+  "print_lines": 568,
+  "scan_checked": 5403,
+  "scan_pending": 0,
+  "priorities_revisited": 0,
+  "revised_positions": [],
+  "earlier_records_updated": 0,
+  "witness_comparisons": 10,
+  "print_references": 5403,
+  "anchor_only": [],
+  "final_counts": {},
+  "first_reviews": 5403,
+  "contexts": 314,
+  "individual_notes": 139,
+  "print_differences": [
+    76,
+    398,
+    657,
+    1301,
+    1435,
+    2976,
+    3100,
+    3140,
+    3319,
+    3449
+  ],
+  "segment_heads": [],
+  "split_positions": [],
+  "joined_positions": [],
+  "insert_after": [
+    3140
+  ],
+  "order_pairs": [],
+  "bracket_spans": [
+    [
+      238,
+      238
+    ],
+    [
+      912,
+      912
+    ],
+    [
+      1316,
+      1316
+    ],
+    [
+      2114,
+      2114
+    ],
+    [
+      2945,
+      2946
+    ]
+  ],
+  "difference_events": 10,
+  "print_kinds": {
+    "orthography": 1,
+    "dotting": 3,
+    "substitution": 5,
+    "insertion": 1
+  },
+  "substitutions": [
+    76,
+    398,
+    657,
+    1301,
+    1435,
+    2976,
+    3100,
+    3319,
+    3449
+  ],
+  "print_only_words": 3,
+  "parallel_examples": 22,
+  "parallel_sections": 19,
+  "witness_word_count": 5406,
+  "joined_words": 0,
+  "split_word_analyses": 0,
+  "duplicated_spans": [],
+  "uncertain_extent": [],
+  "heading_differences": 0,
+  "revision_types": {
+    "tags": 1654,
+    "lexical": 128,
+    "wasl": 114
+  },
+  "batch_states": {
+    "revise": 1896,
+    "keep": 3359,
+    "supply": 147,
+    "hold": 1
+  },
+  "batch_focus": {
+    "verbs": 891,
+    "nouns": 2119,
+    "qualities": 372,
+    "links": 1636,
+    "masdars": 375,
+    "witness": 10
+  },
+  "roles": {
+    "clitics": 323,
+    "printed": 9,
+    "passive": 70
+  },
+  "quran_verses": 20,
+  "quran_words": 193,
+  "quran_matches": {
+    "exact": 163,
+    "different_tag": 22,
+    "same_tag": 8
+  },
+  "word_analyses": 5402,
+  "batches": {
+    "L19.1": {
+      "start": 1,
+      "end": 5403,
+      "words": 5403,
+      "states": {
+        "revise": 1896,
+        "keep": 3359,
+        "supply": 147,
+        "hold": 1
+      },
+      "gaps": 147,
+      "priorities": 13,
+      "print_events": 10,
+      "print_pages": [
+        109,
+        147
+      ],
+      "anchors": 0
+    }
+  }
+}
