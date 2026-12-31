@@ -1,0 +1,1953 @@
+{
+  "parent": "cd11acf2c5a4511b30382ef5b7035e11a8e9714e",
+  "work": {
+    "id": "openiti_52a3f1a5fdf0720c48bc0e40",
+    "title": "Wukala",
+    "author": "0255Jahiz",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0255Jahiz.Wukala.Shamela0010428BK35-ara1.mARkdown",
+    "source_sha256": "9ccffb708e3c8f066bfc3b20846d44b3779149f2df3a9ed9b0bad718c6a4222c",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0255Jahiz.Wukala.Shamela0010428BK35-ara1.mARkdown",
+    "token_count": 1151,
+    "passage_count": 49,
+    "passage_routes": [
+      [
+        0,
+        32,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "edition": "رسائل الجاحظ، تحقيق عبد السلام محمد هارون، ج ٤، ص ٩٥–١٠٥. العنوان في ص ٩٣، الرسالة السادسة عشرة.",
+  "pdf": "https://archive.org/download/2508091123FP/04_RasayilAljahiz.pdf",
+  "pdf_sha256": "0f92c740da772e0a9cc6f4d9abd70b519944b31c2627746a272868ae0499c029",
+  "offset": 0,
+  "openiti_url": "https://github.com/OpenITI/0275AH/blob/47dfd28db9e158c7101c7df1162d4dc99bb70303/data/0255Jahiz/0255Jahiz.Wukala/0255Jahiz.Wukala.Shamela0010428BK35-ara1.mARkdown",
+  "layer": "4.0-phase1+L02.24",
+  "old_source": {
+    "file": "n18/m0.md",
+    "repo": "OpenITI/0275AH",
+    "ref": "47dfd28db9e158c7101c7df1162d4dc99bb70303",
+    "path": "data/0255Jahiz/0255Jahiz.Wukala/0255Jahiz.Wukala.Shamela0010428BK35-ara1.mARkdown",
+    "sha": "b38f1e0ac88ce81c184e15da1f89169e694bc657",
+    "len": 13698
+  },
+  "phase": {
+    "source_sha256": "9ccffb708e3c8f066bfc3b20846d44b3779149f2df3a9ed9b0bad718c6a4222c",
+    "token_count": 1151,
+    "selected_count": 1132,
+    "file": "openiti_52a3f1a5fdf0720c48bc0e40.json.gz",
+    "sha256": "7c893ec03bfe444ad7afd137d50e92aeeb041ab5386875dd81f3cf3f7e95bb1a"
+  },
+  "overlay": {
+    "file": "l02-v24.json.gz",
+    "gzip": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+    "sha": "e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"
+  },
+  "overlay_positions": {
+    "356": "L02.1",
+    "718": "L02.1",
+    "725": "L02.1",
+    "905": "L02.1",
+    "468": "L02.2",
+    "969": "L02.3",
+    "281": "L02.5"
+  },
+  "base": {
+    "source_sha256": "9ccffb708e3c8f066bfc3b20846d44b3779149f2df3a9ed9b0bad718c6a4222c",
+    "packs": [
+      [
+        1,
+        1151,
+        "ArabicLiterature"
+      ]
+    ],
+    "predictions_sha256": "e3d25df71ed1408d72418fe8931f29857af2b9afb62c9e89ba1dcf7739710dd0"
+  },
+  "inputs": [
+    {
+      "file": "n18/0.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "cd11acf2c5a4511b30382ef5b7035e11a8e9714e",
+      "path": "data/openiti_52a3f1a5fdf0720c48bc0e40/0.json.gz",
+      "sha": "3176669e42fd3ca6adb1b46a6336f064b2805e80",
+      "len": 7893
+    },
+    {
+      "file": "n18/32.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "cd11acf2c5a4511b30382ef5b7035e11a8e9714e",
+      "path": "data/openiti_52a3f1a5fdf0720c48bc0e40/32.json.gz",
+      "sha": "11b2f3f9eabe087d747df65eb4c376e64abb0def",
+      "len": 3830
+    },
+    {
+      "file": "n18/1.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "cd11acf2c5a4511b30382ef5b7035e11a8e9714e",
+      "path": "analysis/openiti_52a3f1a5fdf0720c48bc0e40/1.json.gz",
+      "sha": "ab5d8a33f7d8bb92f8502c45c05318165ddce316",
+      "len": 1924
+    },
+    {
+      "file": "n18/table.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "cd11acf2c5a4511b30382ef5b7035e11a8e9714e",
+      "path": "analysis/openiti_52a3f1a5fdf0720c48bc0e40/table.json.gz",
+      "sha": "225c03c5f3970d93a84dae0f8874cc6cf57f0ddc",
+      "len": 11302
+    },
+    {
+      "file": "n18/v4.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "cd11acf2c5a4511b30382ef5b7035e11a8e9714e",
+      "path": "analysis-v4-phase1/openiti_52a3f1a5fdf0720c48bc0e40.json.gz",
+      "sha": "3ee3776e66b40e297922a29ea5ce251ee3a1aa79",
+      "len": 11689
+    },
+    {
+      "file": "n18/cand.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "cd11acf2c5a4511b30382ef5b7035e11a8e9714e",
+      "path": "analysis-candidates-v4/openiti_52a3f1a5fdf0720c48bc0e40.json.gz",
+      "sha": "52216146659e33f5b2a0baaadf6009caf3ec4c2a",
+      "len": 69065
+    }
+  ],
+  "candidates": {
+    "kind": "native-paired",
+    "version": "4.0-phase1",
+    "source_sha256": "9ccffb708e3c8f066bfc3b20846d44b3779149f2df3a9ed9b0bad718c6a4222c",
+    "token_count": 1151,
+    "url": "./analysis-candidates-v4/openiti_52a3f1a5fdf0720c48bc0e40.json.gz",
+    "candidate_sha256": "ce94d6a8136dd1ed0db973f04f0c062f6c8fe587a95e2e76d0c1080bf7a562eb",
+    "provenance": "AAW2 v4 Phase I native token-specific candidates",
+    "counts": {
+      "tokens": 1151,
+      "with_candidates": 1132,
+      "with_alternatives": 1067,
+      "context_selected": 1132
+    }
+  },
+  "evidence": {
+    "batch": [
+      "L18.1"
+    ],
+    "checked_new": 1151,
+    "checked_pages": [
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "printed_positions": 1151,
+    "witness_word_count": 1152,
+    "joined_positions": [],
+    "split_positions": [
+      1137
+    ],
+    "digital_only": [],
+    "bracket_spans": [
+      [
+        477,
+        494
+      ],
+      [
+        828,
+        828
+      ]
+    ],
+    "printed_line_scope": "Body lines with indexed words. Titles, running heads, footnotes and other material outside the indexed text are excluded.",
+    "reader_text_changed": false,
+    "title_page": 93,
+    "sections": [
+      [
+        1,
+        136
+      ],
+      [
+        137,
+        537
+      ],
+      [
+        538,
+        626
+      ],
+      [
+        627,
+        831
+      ],
+      [
+        832,
+        869
+      ],
+      [
+        870,
+        908
+      ],
+      [
+        909,
+        1151
+      ]
+    ],
+    "headings": [],
+    "unindexed_passages": [
+      {
+        "index": 48,
+        "source_line": 162,
+        "page_marker": "PageV04P105",
+        "heading": "فصل منه",
+        "text": "ms4"
+      }
+    ],
+    "print_variants": [
+      148,
+      345,
+      404,
+      1137
+    ],
+    "provisional": [
+      449,
+      1013,
+      1114
+    ],
+    "insert_after": [],
+    "print_only_words": 0,
+    "bracketed": [
+      477,
+      478,
+      479,
+      480,
+      481,
+      482,
+      483,
+      484,
+      485,
+      486,
+      487,
+      488,
+      489,
+      490,
+      491,
+      492,
+      493,
+      494,
+      828
+    ],
+    "comparisons": {
+      "1": [
+        [
+          "أصلحك · ص 95 · 13",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=13"
+        ],
+        [
+          "حفظك · ص 97 · 245",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=245"
+        ]
+      ],
+      "13": [
+        [
+          "وفقك · ص 95 · 1",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1"
+        ],
+        [
+          "حفظك · ص 97 · 245",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=245"
+        ]
+      ],
+      "245": [
+        [
+          "وفقك · ص 95 · 1",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1"
+        ],
+        [
+          "أصلحك · ص 95 · 13",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=13"
+        ]
+      ],
+      "20": [
+        [
+          "يخرج · ص 95 · 26",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=26"
+        ]
+      ],
+      "26": [
+        [
+          "يمضي · ص 95 · 20",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=20"
+        ]
+      ],
+      "38": [
+        [
+          "التفريط · ص 95 · 41",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=41"
+        ]
+      ],
+      "41": [
+        [
+          "تميل · ص 95 · 38",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=38"
+        ]
+      ],
+      "48": [
+        [
+          "لما · ص 95 · 56",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=56"
+        ],
+        [
+          "لما · ص 95 · 63",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=63"
+        ],
+        [
+          "ولما · ص 98 · 469",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=469"
+        ]
+      ],
+      "56": [
+        [
+          "لما · ص 95 · 48",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=48"
+        ],
+        [
+          "لما · ص 95 · 63",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=63"
+        ],
+        [
+          "ولما · ص 98 · 469",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=469"
+        ]
+      ],
+      "63": [
+        [
+          "لما · ص 95 · 48",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=48"
+        ],
+        [
+          "لما · ص 95 · 56",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=56"
+        ],
+        [
+          "ولما · ص 98 · 469",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=469"
+        ]
+      ],
+      "469": [
+        [
+          "لما · ص 95 · 48",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=48"
+        ],
+        [
+          "لما · ص 95 · 56",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=56"
+        ],
+        [
+          "لما · ص 95 · 63",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=63"
+        ],
+        [
+          "لأدب · ص 98 · 467",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=467"
+        ]
+      ],
+      "69": [
+        [
+          "يهور · ص 95 · 71",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=71"
+        ],
+        [
+          "الغضبان · ص 96 · 110",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=110"
+        ]
+      ],
+      "71": [
+        [
+          "واعترام · ص 95 · 69",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=69"
+        ],
+        [
+          "الغضبان · ص 96 · 110",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=110"
+        ]
+      ],
+      "110": [
+        [
+          "واعترام · ص 95 · 69",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=69"
+        ],
+        [
+          "يهور · ص 95 · 71",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=71"
+        ]
+      ],
+      "82": [
+        [
+          "لكانت · ص 96 · 108",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=108"
+        ]
+      ],
+      "108": [
+        [
+          "أن · ص 96 · 82",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=82"
+        ]
+      ],
+      "114": [
+        [
+          "ألزم · ص 96 · 119",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=119"
+        ],
+        [
+          "ألوم · ص 96 · 122",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=122"
+        ]
+      ],
+      "119": [
+        [
+          "أوبى · ص 96 · 114",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=114"
+        ],
+        [
+          "ألوم · ص 96 · 122",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=122"
+        ]
+      ],
+      "122": [
+        [
+          "أوبى · ص 96 · 114",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=114"
+        ],
+        [
+          "ألزم · ص 96 · 119",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=119"
+        ]
+      ],
+      "123": [
+        [
+          "ما · ص 96 · 125",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=125"
+        ]
+      ],
+      "125": [
+        [
+          "وما · ص 96 · 123",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=123"
+        ]
+      ],
+      "148": [
+        [
+          "رشدا · ص 101 · 646",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=646"
+        ]
+      ],
+      "646": [
+        [
+          "رشدأ · ص 96 · 148",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=148"
+        ],
+        [
+          "آنستم · ص 101 · 644",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=644"
+        ],
+        [
+          "المصحف · النساء 6 · 9783",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=498&token=openiti_7aa5668ae4b76417864ba51f.w00009783"
+        ]
+      ],
+      "164": [
+        [
+          "خلدته · ص 96 · 168",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=168"
+        ]
+      ],
+      "168": [
+        [
+          "تخلده · ص 96 · 164",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=164"
+        ]
+      ],
+      "203": [
+        [
+          "وأحر · ص 96 · 208",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=208"
+        ]
+      ],
+      "208": [
+        [
+          "وأخلق · ص 96 · 203",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=203"
+        ]
+      ],
+      "216": [
+        [
+          "تشحنه · ص 96 · 218",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=218"
+        ]
+      ],
+      "218": [
+        [
+          "تسرعه · ص 96 · 216",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=216"
+        ]
+      ],
+      "247": [
+        [
+          "وخونا · ص 100 · 571",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=571"
+        ]
+      ],
+      "571": [
+        [
+          "خونت · ص 97 · 247",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=247"
+        ]
+      ],
+      "261": [
+        [
+          "محاسنهم · ص 97 · 263",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=263"
+        ]
+      ],
+      "263": [
+        [
+          "مساويهم · ص 97 · 261",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=261"
+        ]
+      ],
+      "276": [
+        [
+          "كتابك · ص 97 · 277",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=277"
+        ]
+      ],
+      "277": [
+        [
+          "والقارىء · ص 97 · 276",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=276"
+        ]
+      ],
+      "292": [
+        [
+          "تركه · ص 97 · 298",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=298"
+        ]
+      ],
+      "298": [
+        [
+          "تركه · ص 97 · 292",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=292"
+        ]
+      ],
+      "301": [
+        [
+          "لطوع · ص 97 · 303",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=303"
+        ]
+      ],
+      "303": [
+        [
+          "إن · ص 97 · 301",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=301"
+        ]
+      ],
+      "307": [
+        [
+          "نواجم · ص 97 · 344",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=344"
+        ],
+        [
+          "خطرك · ص 97 · 345",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=345"
+        ]
+      ],
+      "344": [
+        [
+          "خواطرك · ص 97 · 307",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=307"
+        ],
+        [
+          "خطرك · ص 97 · 345",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=345"
+        ]
+      ],
+      "345": [
+        [
+          "خواطرك · ص 97 · 307",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=307"
+        ],
+        [
+          "نواجم · ص 97 · 344",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=344"
+        ]
+      ],
+      "329": [
+        [
+          "الملا · ص 97 · 332",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=332"
+        ],
+        [
+          "الخلا · ص 97 · 363",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=363"
+        ],
+        [
+          "الملا · ص 97 · 366",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=366"
+        ]
+      ],
+      "332": [
+        [
+          "الخلا · ص 97 · 329",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=329"
+        ],
+        [
+          "الخلا · ص 97 · 363",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=363"
+        ],
+        [
+          "الملا · ص 97 · 366",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=366"
+        ]
+      ],
+      "363": [
+        [
+          "الخلا · ص 97 · 329",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=329"
+        ],
+        [
+          "الملا · ص 97 · 332",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=332"
+        ],
+        [
+          "الملا · ص 97 · 366",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=366"
+        ]
+      ],
+      "366": [
+        [
+          "الخلا · ص 97 · 329",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=329"
+        ],
+        [
+          "الملا · ص 97 · 332",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=332"
+        ],
+        [
+          "الخلا · ص 97 · 363",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=363"
+        ]
+      ],
+      "335": [
+        [
+          "ومتى · ص 97 · 340",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=340"
+        ],
+        [
+          "ومتى · ص 98 · 406",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=406"
+        ]
+      ],
+      "340": [
+        [
+          "متى · ص 97 · 335",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=335"
+        ],
+        [
+          "ومتى · ص 98 · 406",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=406"
+        ]
+      ],
+      "406": [
+        [
+          "متى · ص 97 · 335",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=335"
+        ],
+        [
+          "ومتى · ص 97 · 340",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=340"
+        ]
+      ],
+      "347": [
+        [
+          "مكنته · ص 98 · 430",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=430"
+        ]
+      ],
+      "430": [
+        [
+          "أمكنت · ص 97 · 347",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=347"
+        ]
+      ],
+      "367": [
+        [
+          "واتهم · ص 97 · 370",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=370"
+        ]
+      ],
+      "370": [
+        [
+          "فتوقف · ص 97 · 367",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=367"
+        ]
+      ],
+      "377": [
+        [
+          "إن · ص 98 · 378",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=378"
+        ],
+        [
+          "تغر · ص 98 · 380",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=380"
+        ]
+      ],
+      "378": [
+        [
+          "هرمة · ص 97 · 377",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=377"
+        ],
+        [
+          "تغر · ص 98 · 380",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=380"
+        ]
+      ],
+      "380": [
+        [
+          "هرمة · ص 97 · 377",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=377"
+        ],
+        [
+          "إن · ص 98 · 378",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=378"
+        ]
+      ],
+      "404": [
+        [
+          "الخصم · ص 98 · 405",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=405"
+        ]
+      ],
+      "405": [
+        [
+          "وتهزة · ص 98 · 404",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=404"
+        ]
+      ],
+      "443": [
+        [
+          "يحصن · ص 98 · 446",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=446"
+        ],
+        [
+          "يغب · ص 98 · 449",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=449"
+        ],
+        [
+          "يقلب · ص 98 · 453",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=453"
+        ]
+      ],
+      "446": [
+        [
+          "يحرس · ص 98 · 443",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=443"
+        ],
+        [
+          "يغب · ص 98 · 449",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=449"
+        ],
+        [
+          "يقلب · ص 98 · 453",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=453"
+        ]
+      ],
+      "449": [
+        [
+          "يحرس · ص 98 · 443",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=443"
+        ],
+        [
+          "يحصن · ص 98 · 446",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=446"
+        ],
+        [
+          "يقلب · ص 98 · 453",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=453"
+        ]
+      ],
+      "453": [
+        [
+          "يحرس · ص 98 · 443",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=443"
+        ],
+        [
+          "يحصن · ص 98 · 446",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=446"
+        ],
+        [
+          "يغب · ص 98 · 449",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=449"
+        ]
+      ],
+      "467": [
+        [
+          "ولما · ص 98 · 469",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=469"
+        ]
+      ],
+      "477": [
+        [
+          "وسلم · ص 98 · 494",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=494"
+        ],
+        [
+          "أبل · ص 98 · 495",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=495"
+        ]
+      ],
+      "494": [
+        [
+          "حين · ص 98 · 477",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=477"
+        ],
+        [
+          "أبل · ص 98 · 495",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=495"
+        ]
+      ],
+      "495": [
+        [
+          "حين · ص 98 · 477",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=477"
+        ],
+        [
+          "وسلم · ص 98 · 494",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=494"
+        ]
+      ],
+      "479": [
+        [
+          "رجلا · ص 98 · 482",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=482"
+        ],
+        [
+          "الرجل · ص 105 · 1124",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1124"
+        ]
+      ],
+      "482": [
+        [
+          "لرجل · ص 98 · 479",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=479"
+        ],
+        [
+          "الرجل · ص 105 · 1124",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1124"
+        ]
+      ],
+      "1124": [
+        [
+          "لرجل · ص 98 · 479",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=479"
+        ],
+        [
+          "رجلا · ص 98 · 482",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=482"
+        ]
+      ],
+      "487": [
+        [
+          "حسبي · ص 98 · 504",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=504"
+        ]
+      ],
+      "504": [
+        [
+          "حسبي · ص 98 · 487",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=487"
+        ]
+      ],
+      "527": [
+        [
+          "وكيل · ص 99 · 528",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=528"
+        ]
+      ],
+      "528": [
+        [
+          "كبد · ص 99 · 527",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=527"
+        ]
+      ],
+      "559": [
+        [
+          "أي · ص 99 · 523",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=523"
+        ],
+        [
+          "شيء · ص 99 · 524",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=524"
+        ]
+      ],
+      "523": [
+        [
+          "فأيش · ص 100 · 559",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=559"
+        ],
+        [
+          "شيء · ص 99 · 524",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=524"
+        ]
+      ],
+      "524": [
+        [
+          "فأيش · ص 100 · 559",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=559"
+        ],
+        [
+          "أي · ص 99 · 523",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=523"
+        ]
+      ],
+      "565": [
+        [
+          "بهرجنا · ص 100 · 568",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=568"
+        ]
+      ],
+      "568": [
+        [
+          "بإساءة · ص 100 · 565",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=565"
+        ]
+      ],
+      "574": [
+        [
+          "وأسقطناهم · ص 100 · 577",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=577"
+        ],
+        [
+          "ومنعنا · ص 100 · 578",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=578"
+        ]
+      ],
+      "577": [
+        [
+          "واتهمنا · ص 100 · 574",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=574"
+        ],
+        [
+          "ومنعنا · ص 100 · 578",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=578"
+        ]
+      ],
+      "578": [
+        [
+          "واتهمنا · ص 100 · 574",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=574"
+        ],
+        [
+          "وأسقطناهم · ص 100 · 577",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=577"
+        ]
+      ],
+      "582": [
+        [
+          "لفقدوا · ص 103 · 947",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=947"
+        ]
+      ],
+      "947": [
+        [
+          "لظهرت · ص 100 · 582",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=582"
+        ],
+        [
+          "ما · ص 103 · 925",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=925"
+        ],
+        [
+          "ترك · ص 103 · 926",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=926"
+        ],
+        [
+          "يتعاطوا · ص 103 · 940",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=940"
+        ]
+      ],
+      "605": [
+        [
+          "الجهاز · ص 101 · 626",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=626"
+        ]
+      ],
+      "626": [
+        [
+          "الجهاز · ص 100 · 605",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=605"
+        ]
+      ],
+      "607": [
+        [
+          "والمكارين · ص 100 · 608",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=608"
+        ],
+        [
+          "والملاحين · ص 101 · 609",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=609"
+        ]
+      ],
+      "608": [
+        [
+          "الجمالين · ص 100 · 607",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=607"
+        ],
+        [
+          "والملاحين · ص 101 · 609",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=609"
+        ]
+      ],
+      "609": [
+        [
+          "الجمالين · ص 100 · 607",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=607"
+        ],
+        [
+          "والمكارين · ص 100 · 608",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=608"
+        ]
+      ],
+      "633": [
+        [
+          "بما · ص 101 · 636",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=636"
+        ],
+        [
+          "فضل · ص 101 · 637",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=637"
+        ],
+        [
+          "المصحف · النساء 34 · 10506",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=526&token=openiti_7aa5668ae4b76417864ba51f.w00010506"
+        ]
+      ],
+      "636": [
+        [
+          "قوامون · ص 101 · 633",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=633"
+        ],
+        [
+          "فضل · ص 101 · 637",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=637"
+        ],
+        [
+          "المصحف · النساء 34 · 10509",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=526&token=openiti_7aa5668ae4b76417864ba51f.w00010509"
+        ]
+      ],
+      "637": [
+        [
+          "قوامون · ص 101 · 633",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=633"
+        ],
+        [
+          "بما · ص 101 · 636",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=636"
+        ],
+        [
+          "المصحف · النساء 34 · 10510",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=526&token=openiti_7aa5668ae4b76417864ba51f.w00010510"
+        ]
+      ],
+      "644": [
+        [
+          "رشدا · ص 101 · 646",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=646"
+        ],
+        [
+          "المصحف · النساء 6 · 9781",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=498&token=openiti_7aa5668ae4b76417864ba51f.w00009781"
+        ]
+      ],
+      "651": [
+        [
+          "ومن · ص 101 · 655",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=655"
+        ],
+        [
+          "من · ص 101 · 689",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=689"
+        ],
+        [
+          "المصحف · النساء 6 · 9793",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=498&token=openiti_7aa5668ae4b76417864ba51f.w00009793"
+        ]
+      ],
+      "655": [
+        [
+          "ومن · ص 101 · 651",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=651"
+        ],
+        [
+          "من · ص 101 · 689",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=689"
+        ],
+        [
+          "المصحف · النساء 6 · 9797",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=498&token=openiti_7aa5668ae4b76417864ba51f.w00009797"
+        ]
+      ],
+      "689": [
+        [
+          "ومن · ص 101 · 651",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=651"
+        ],
+        [
+          "ومن · ص 101 · 655",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=655"
+        ],
+        [
+          "المصحف · القصص 26 · 50247",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3277&token=openiti_7aa5668ae4b76417864ba51f.w00050247"
+        ]
+      ],
+      "654": [
+        [
+          "فليأكل · ص 101 · 658",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=658"
+        ],
+        [
+          "المصحف · النساء 6 · 9796",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=498&token=openiti_7aa5668ae4b76417864ba51f.w00009796"
+        ]
+      ],
+      "658": [
+        [
+          "فليستعفف · ص 101 · 654",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=654"
+        ],
+        [
+          "المصحف · النساء 6 · 9800",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=498&token=openiti_7aa5668ae4b76417864ba51f.w00009800"
+        ]
+      ],
+      "675": [
+        [
+          "عليم · ص 101 · 676",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=676"
+        ],
+        [
+          "المصحف · يوسف 55 · 31090",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1650&token=openiti_7aa5668ae4b76417864ba51f.w00031090"
+        ]
+      ],
+      "676": [
+        [
+          "حفيظ · ص 101 · 675",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=675"
+        ],
+        [
+          "المصحف · يوسف 55 · 31091",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=1650&token=openiti_7aa5668ae4b76417864ba51f.w00031091"
+        ]
+      ],
+      "679": [
+        [
+          "شعيب · ص 103 · 892",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=892"
+        ]
+      ],
+      "892": [
+        [
+          "شعيب · ص 101 · 679",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=679"
+        ]
+      ],
+      "685": [
+        [
+          "استأجره · ص 101 · 686",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=686"
+        ],
+        [
+          "المصحف · القصص 26 · 50243",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3277&token=openiti_7aa5668ae4b76417864ba51f.w00050243"
+        ]
+      ],
+      "686": [
+        [
+          "أبت · ص 101 · 685",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=685"
+        ],
+        [
+          "المصحف · القصص 26 · 50244",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3277&token=openiti_7aa5668ae4b76417864ba51f.w00050244"
+        ]
+      ],
+      "691": [
+        [
+          "الأمين · ص 101 · 692",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=692"
+        ],
+        [
+          "بالأمانة · ص 103 · 901",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=901"
+        ],
+        [
+          "والقوة · ص 103 · 902",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=902"
+        ],
+        [
+          "المصحف · القصص 26 · 50249",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3277&token=openiti_7aa5668ae4b76417864ba51f.w00050249"
+        ]
+      ],
+      "692": [
+        [
+          "القوي · ص 101 · 691",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=691"
+        ],
+        [
+          "بالأمانة · ص 103 · 901",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=901"
+        ],
+        [
+          "والقوة · ص 103 · 902",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=902"
+        ],
+        [
+          "المصحف · القصص 26 · 50250",
+          "https://habib-ibrahim.github.io/ArabicLiterature/?work=openiti_7aa5668ae4b76417864ba51f&passage=3277&token=openiti_7aa5668ae4b76417864ba51f.w00050250"
+        ]
+      ],
+      "901": [
+        [
+          "القوي · ص 101 · 691",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=691"
+        ],
+        [
+          "الأمين · ص 101 · 692",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=692"
+        ],
+        [
+          "والقوة · ص 103 · 902",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=902"
+        ]
+      ],
+      "902": [
+        [
+          "القوي · ص 101 · 691",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=691"
+        ],
+        [
+          "الأمين · ص 101 · 692",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=692"
+        ],
+        [
+          "بالأمانة · ص 103 · 901",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=901"
+        ]
+      ],
+      "711": [
+        [
+          "لمصالحنا · ص 101 · 715",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=715"
+        ],
+        [
+          "مراشد · ص 103 · 975",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=975"
+        ],
+        [
+          "مصالح · ص 103 · 978",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=978"
+        ]
+      ],
+      "715": [
+        [
+          "لمراشدنا · ص 101 · 711",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=711"
+        ],
+        [
+          "مراشد · ص 103 · 975",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=975"
+        ],
+        [
+          "مصالح · ص 103 · 978",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=978"
+        ]
+      ],
+      "975": [
+        [
+          "لمراشدنا · ص 101 · 711",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=711"
+        ],
+        [
+          "لمصالحنا · ص 101 · 715",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=715"
+        ],
+        [
+          "مصالح · ص 103 · 978",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=978"
+        ]
+      ],
+      "978": [
+        [
+          "لمراشدنا · ص 101 · 711",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=711"
+        ],
+        [
+          "لمصالحنا · ص 101 · 715",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=715"
+        ],
+        [
+          "مراشد · ص 103 · 975",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=975"
+        ]
+      ],
+      "723": [
+        [
+          "تعمهم · ص 101 · 729",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=729"
+        ],
+        [
+          "نعمهم · ص 102 · 818",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=818"
+        ]
+      ],
+      "729": [
+        [
+          "أعمهم · ص 101 · 723",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=723"
+        ],
+        [
+          "نعمهم · ص 102 · 818",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=818"
+        ]
+      ],
+      "818": [
+        [
+          "أعمهم · ص 101 · 723",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=723"
+        ],
+        [
+          "تعمهم · ص 101 · 729",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=729"
+        ]
+      ],
+      "739": [
+        [
+          "مثل · ص 101 · 742",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=742"
+        ]
+      ],
+      "742": [
+        [
+          "مثل · ص 101 · 739",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=739"
+        ]
+      ],
+      "766": [
+        [
+          "الأكرة · ص 102 · 811",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=811"
+        ]
+      ],
+      "811": [
+        [
+          "الأكرة · ص 102 · 766",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=766"
+        ]
+      ],
+      "805": [
+        [
+          "أكثر · ص 102 · 809",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=809"
+        ]
+      ],
+      "809": [
+        [
+          "أعم · ص 102 · 805",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=805"
+        ]
+      ],
+      "828": [
+        [
+          "الخلق · ص 102 · 829",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=829"
+        ]
+      ],
+      "829": [
+        [
+          "وهذا · ص 102 · 828",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=828"
+        ]
+      ],
+      "835": [
+        [
+          "وكلائك · ص 102 · 839",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=839"
+        ]
+      ],
+      "839": [
+        [
+          "الذنب · ص 102 · 835",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=835"
+        ]
+      ],
+      "848": [
+        [
+          "الفراسة · ص 102 · 851",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=851"
+        ],
+        [
+          "الفراسة · ص 103 · 882",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=882"
+        ]
+      ],
+      "851": [
+        [
+          "أتيت · ص 102 · 848",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=848"
+        ],
+        [
+          "الفراسة · ص 103 · 882",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=882"
+        ]
+      ],
+      "882": [
+        [
+          "أتيت · ص 102 · 848",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=848"
+        ],
+        [
+          "الفراسة · ص 102 · 851",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=851"
+        ]
+      ],
+      "906": [
+        [
+          "الوكالة · ص 103 · 908",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=908"
+        ]
+      ],
+      "908": [
+        [
+          "تبنى · ص 103 · 906",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=906"
+        ]
+      ],
+      "925": [
+        [
+          "ترك · ص 103 · 926",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=926"
+        ],
+        [
+          "يتعاطوا · ص 103 · 940",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=940"
+        ],
+        [
+          "لفقدوا · ص 103 · 947",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=947"
+        ]
+      ],
+      "926": [
+        [
+          "ما · ص 103 · 925",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=925"
+        ],
+        [
+          "يتعاطوا · ص 103 · 940",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=940"
+        ],
+        [
+          "لفقدوا · ص 103 · 947",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=947"
+        ]
+      ],
+      "940": [
+        [
+          "ما · ص 103 · 925",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=925"
+        ],
+        [
+          "ترك · ص 103 · 926",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=926"
+        ],
+        [
+          "لفقدوا · ص 103 · 947",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=947"
+        ]
+      ],
+      "968": [
+        [
+          "أمة · ص 103 · 970",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=970"
+        ]
+      ],
+      "970": [
+        [
+          "قرن · ص 103 · 968",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=968"
+        ]
+      ],
+      "985": [
+        [
+          "الدجلة · ص 103 · 986",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=986"
+        ],
+        [
+          "الصراة · ص 103 · 989",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=989"
+        ]
+      ],
+      "986": [
+        [
+          "شاطىء · ص 103 · 985",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=985"
+        ],
+        [
+          "الصراة · ص 103 · 989",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=989"
+        ]
+      ],
+      "989": [
+        [
+          "شاطىء · ص 103 · 985",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=985"
+        ],
+        [
+          "الدجلة · ص 103 · 986",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=986"
+        ]
+      ],
+      "1004": [
+        [
+          "بابك · ص 104 · 1006",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1006"
+        ],
+        [
+          "فيروز · ص 104 · 1008",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1008"
+        ],
+        [
+          "يزدجرد · ص 104 · 1010",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1010"
+        ]
+      ],
+      "1006": [
+        [
+          "أزدشير · ص 104 · 1004",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1004"
+        ],
+        [
+          "فيروز · ص 104 · 1008",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1008"
+        ],
+        [
+          "يزدجرد · ص 104 · 1010",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1010"
+        ]
+      ],
+      "1008": [
+        [
+          "أزدشير · ص 104 · 1004",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1004"
+        ],
+        [
+          "بابك · ص 104 · 1006",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1006"
+        ],
+        [
+          "يزدجرد · ص 104 · 1010",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1010"
+        ]
+      ],
+      "1010": [
+        [
+          "أزدشير · ص 104 · 1004",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1004"
+        ],
+        [
+          "بابك · ص 104 · 1006",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1006"
+        ],
+        [
+          "فيروز · ص 104 · 1008",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1008"
+        ]
+      ],
+      "1013": [
+        [
+          "الأشكان · ص 104 · 1016",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1016"
+        ],
+        [
+          "الأردوان · ص 104 · 1019",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1019"
+        ]
+      ],
+      "1016": [
+        [
+          "ما · ص 104 · 1013",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1013"
+        ],
+        [
+          "الأردوان · ص 104 · 1019",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1019"
+        ]
+      ],
+      "1019": [
+        [
+          "ما · ص 104 · 1013",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1013"
+        ],
+        [
+          "الأشكان · ص 104 · 1016",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1016"
+        ]
+      ],
+      "1024": [
+        [
+          "زلالة · ص 104 · 1026",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1026"
+        ],
+        [
+          "قاربا · ص 104 · 1028",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1028"
+        ],
+        [
+          "البوارج · ص 105 · 1089",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1089"
+        ]
+      ],
+      "1026": [
+        [
+          "حراقة · ص 104 · 1024",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1024"
+        ],
+        [
+          "قاربا · ص 104 · 1028",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1028"
+        ],
+        [
+          "البوارج · ص 105 · 1089",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1089"
+        ]
+      ],
+      "1028": [
+        [
+          "حراقة · ص 104 · 1024",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1024"
+        ],
+        [
+          "زلالة · ص 104 · 1026",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1026"
+        ],
+        [
+          "البوارج · ص 105 · 1089",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1089"
+        ]
+      ],
+      "1089": [
+        [
+          "حراقة · ص 104 · 1024",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1024"
+        ],
+        [
+          "زلالة · ص 104 · 1026",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1026"
+        ],
+        [
+          "قاربا · ص 104 · 1028",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1028"
+        ]
+      ],
+      "1039": [
+        [
+          "ومنتزهاتهم · ص 104 · 1041",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1041"
+        ]
+      ],
+      "1041": [
+        [
+          "الجمازات · ص 104 · 1039",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1039"
+        ]
+      ],
+      "1046": [
+        [
+          "الكردات · ص 105 · 1050",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1050"
+        ],
+        [
+          "المسطرة · ص 105 · 1051",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1051"
+        ]
+      ],
+      "1050": [
+        [
+          "المطعمة · ص 105 · 1046",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1046"
+        ],
+        [
+          "المسطرة · ص 105 · 1051",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1051"
+        ]
+      ],
+      "1051": [
+        [
+          "المطعمة · ص 105 · 1046",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1046"
+        ],
+        [
+          "الكردات · ص 105 · 1050",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1050"
+        ]
+      ],
+      "1067": [
+        [
+          "الروس · ص 105 · 1069",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1069"
+        ],
+        [
+          "السموك · ص 105 · 1071",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1071"
+        ]
+      ],
+      "1069": [
+        [
+          "والسواري · ص 105 · 1067",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1067"
+        ],
+        [
+          "السموك · ص 105 · 1071",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1071"
+        ]
+      ],
+      "1071": [
+        [
+          "والسواري · ص 105 · 1067",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1067"
+        ],
+        [
+          "الروس · ص 105 · 1069",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1069"
+        ]
+      ],
+      "1090": [
+        [
+          "أكرهتها · ص 105 · 1092",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1092"
+        ],
+        [
+          "فاتتها · ص 105 · 1093",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1093"
+        ]
+      ],
+      "1092": [
+        [
+          "أدركتها · ص 105 · 1090",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1090"
+        ],
+        [
+          "فاتتها · ص 105 · 1093",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1093"
+        ]
+      ],
+      "1093": [
+        [
+          "أدركتها · ص 105 · 1090",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1090"
+        ],
+        [
+          "أكرهتها · ص 105 · 1092",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1092"
+        ]
+      ],
+      "1114": [
+        [
+          "وينفقون · ص 105 · 1115",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1115"
+        ]
+      ],
+      "1115": [
+        [
+          "الأحصار · ص 105 · 1114",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1114"
+        ]
+      ],
+      "1134": [
+        [
+          "ولحيته · ص 105 · 1136",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1136"
+        ],
+        [
+          "لايحتشم · ص 105 · 1137",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1137"
+        ]
+      ],
+      "1136": [
+        [
+          "دهن · ص 105 · 1134",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1134"
+        ],
+        [
+          "لايحتشم · ص 105 · 1137",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1137"
+        ]
+      ],
+      "1137": [
+        [
+          "دهن · ص 105 · 1134",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1134"
+        ],
+        [
+          "ولحيته · ص 105 · 1136",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1136"
+        ]
+      ],
+      "1147": [
+        [
+          "للجار · ص 105 · 1148",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1148"
+        ],
+        [
+          "والجارة · ص 105 · 1149",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1149"
+        ],
+        [
+          "غرفة · ص 105 · 1150",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1150"
+        ],
+        [
+          "غرفة · ص 105 · 1151",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1151"
+        ]
+      ],
+      "1148": [
+        [
+          "غرفوا · ص 105 · 1147",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1147"
+        ],
+        [
+          "والجارة · ص 105 · 1149",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1149"
+        ],
+        [
+          "غرفة · ص 105 · 1150",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1150"
+        ],
+        [
+          "غرفة · ص 105 · 1151",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1151"
+        ]
+      ],
+      "1149": [
+        [
+          "غرفوا · ص 105 · 1147",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1147"
+        ],
+        [
+          "للجار · ص 105 · 1148",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1148"
+        ],
+        [
+          "غرفة · ص 105 · 1150",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1150"
+        ],
+        [
+          "غرفة · ص 105 · 1151",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1151"
+        ]
+      ],
+      "1150": [
+        [
+          "غرفوا · ص 105 · 1147",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1147"
+        ],
+        [
+          "للجار · ص 105 · 1148",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1148"
+        ],
+        [
+          "والجارة · ص 105 · 1149",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1149"
+        ],
+        [
+          "غرفة · ص 105 · 1151",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1151"
+        ]
+      ],
+      "1151": [
+        [
+          "غرفوا · ص 105 · 1147",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1147"
+        ],
+        [
+          "للجار · ص 105 · 1148",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1148"
+        ],
+        [
+          "والجارة · ص 105 · 1149",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1149"
+        ],
+        [
+          "غرفة · ص 105 · 1150",
+          "https://habib-ibrahim.github.io/ArabicLiterature/wukala-1801.html?token=1150"
+        ]
+      ]
+    },
+    "reference_scope": "Count body lines containing indexed words, excluding headers, section titles and notes."
+  },
+  "quran": {
+    "metadata": {
+      "ids": [
+        526,
+        498,
+        1650,
+        3277
+      ],
+      "sha": "cc58dc5b2f8bf95465ac212ead76d136106b3865",
+      "v": {
+        "source_sha256": "1cc5a75239875040b644a6a3be7ce9edc22ceb894cb2fa4729ef2641a337c913",
+        "token_count": 77797,
+        "selected_count": 77209,
+        "file": "openiti_7aa5668ae4b76417864ba51f.json.gz",
+        "sha256": "4ac78def55e3cee61cfdb207bfbf7ec347828ceae7358c0531bd9c9354fcd36d"
+      },
+      "id": "openiti_7aa5668ae4b76417864ba51f",
+      "blobs": [
+        [
+          512,
+          "f10fe305f3c427fa31bf31a6a007dc1fd08570f0"
+        ],
+        [
+          480,
+          "cb7a1c42ece9e079fe1761b419848f223a799f5f"
+        ],
+        [
+          1632,
+          "1789116ce9af8c693bdaf7398a98dab9a12527e1"
+        ],
+        [
+          3264,
+          "1fd8b123b921317bb90573855b25cd436a72d8b2"
+        ]
+      ]
+    },
+    "layer": "4.0-phase1+L02.24",
+    "source_version": "0001Quran.Mushaf.QuranAnalysis001-ara1.mARkdown",
+    "scope": "Five excerpts in the notes to volume IV, p. 101. Exact surfaces in the two digital texts, with selected Muṣḥaf analyses after the same L02 overlay.",
+    "comparisons": "NFC-normalized triples. Differences in pointing, root or tag are retained."
+  },
+  "reader_uncompressed": "fe0e52015098c8d9fcc2395b3d2fdb7f0dbc94e2fe2092f04e7d1ed5cb12de68",
+  "audit_uncompressed": "7f731487a2e910e5b37ee87acc62d879a39d23d12bc6a76fbed5519f1fff76eb"
+}

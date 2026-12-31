@@ -1,0 +1,180 @@
+{
+  "release": "L18.1",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_52a3f1a5fdf0720c48bc0e40",
+  "words": 1151,
+  "passages": 49,
+  "reader_passages": 48,
+  "older_gaps": 37,
+  "phase_gaps": 19,
+  "overlay_changes": 7,
+  "reviewed_positions": 1151,
+  "remaining": 0,
+  "open": [],
+  "states": {
+    "revise": 365,
+    "keep": 767,
+    "supply": 18,
+    "split": 1
+  },
+  "candidate_matches": {
+    "exact": 212,
+    "outside": 123,
+    "empty": 18,
+    "pos": 8,
+    "root_pos": 14,
+    "marks": 8
+  },
+  "gaps_disposition": {
+    "supply": 18,
+    "split": 1
+  },
+  "new_token_analyses": 384,
+  "qualified": [
+    449,
+    1013,
+    1114
+  ],
+  "bracketed": [
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    828
+  ],
+  "priority": [
+    449,
+    1013,
+    1114
+  ],
+  "legacy_only": 20,
+  "gap_overlap": 17,
+  "lam": {
+    "negation": 9
+  },
+  "simile": 0,
+  "line_end": 1151,
+  "prefix_end": 1151,
+  "print_lines": 130,
+  "scan_checked": 1151,
+  "scan_pending": 0,
+  "priorities_revisited": 0,
+  "revised_positions": [],
+  "earlier_records_updated": 0,
+  "witness_comparisons": 4,
+  "print_references": 1151,
+  "anchor_only": [],
+  "final_counts": {},
+  "first_reviews": 1151,
+  "contexts": 121,
+  "individual_notes": 79,
+  "print_differences": [
+    148,
+    345,
+    404,
+    1137
+  ],
+  "segment_heads": [],
+  "split_positions": [
+    1137
+  ],
+  "joined_positions": [],
+  "insert_after": [],
+  "order_pairs": [],
+  "bracket_spans": [
+    [
+      477,
+      494
+    ],
+    [
+      828,
+      828
+    ]
+  ],
+  "difference_events": 4,
+  "print_kinds": {
+    "orthography": 1,
+    "substitution": 1,
+    "dotting": 1,
+    "spacing": 1
+  },
+  "substitutions": [
+    148,
+    345,
+    404
+  ],
+  "print_only_words": 0,
+  "parallel_examples": 5,
+  "parallel_sections": 1,
+  "witness_word_count": 1152,
+  "joined_words": 0,
+  "split_word_analyses": 2,
+  "duplicated_spans": [],
+  "uncertain_extent": [],
+  "heading_differences": 0,
+  "revision_types": {
+    "tags": 323,
+    "lexical": 29,
+    "wasl": 13
+  },
+  "batch_states": {
+    "revise": 365,
+    "keep": 767,
+    "supply": 18,
+    "split": 1
+  },
+  "batch_focus": {
+    "verbs": 226,
+    "nouns": 360,
+    "links": 343,
+    "masdars": 129,
+    "qualities": 89,
+    "witness": 4
+  },
+  "roles": {
+    "clitics": 25,
+    "passive": 12,
+    "printed": 4
+  },
+  "quran_words": 42,
+  "quran_matches": {
+    "exact": 40,
+    "different_tag": 2
+  },
+  "word_analyses": 1152,
+  "batches": {
+    "L18.1": {
+      "start": 1,
+      "end": 1151,
+      "words": 1151,
+      "states": {
+        "revise": 365,
+        "keep": 767,
+        "supply": 18,
+        "split": 1
+      },
+      "gaps": 19,
+      "priorities": 3,
+      "print_events": 4,
+      "print_pages": [
+        95,
+        105
+      ],
+      "anchors": 0
+    }
+  }
+}
