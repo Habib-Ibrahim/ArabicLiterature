@@ -1,0 +1,175 @@
+{
+  "release": "L14.1",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_e96fd32bb3c9c43a92a2c4e4",
+  "words": 3807,
+  "passages": 94,
+  "reader_passages": 93,
+  "older_gaps": 74,
+  "phase_gaps": 24,
+  "overlay_changes": 14,
+  "reviewed_positions": 3807,
+  "remaining": 0,
+  "open": [],
+  "states": {
+    "keep": 2670,
+    "revise": 1113,
+    "supply": 24
+  },
+  "candidate_matches": {
+    "outside": 326,
+    "marks": 33,
+    "exact": 687,
+    "root_pos": 35,
+    "empty": 24,
+    "pos": 32
+  },
+  "gaps_disposition": {
+    "supply": 24
+  },
+  "new_token_analyses": 1137,
+  "qualified": [
+    2181,
+    2293,
+    2733,
+    2736,
+    3052
+  ],
+  "bracketed": [
+    476,
+    881,
+    997,
+    2121,
+    2932,
+    2956
+  ],
+  "priority": [
+    2181,
+    2293,
+    2733,
+    2736,
+    3052
+  ],
+  "legacy_only": 53,
+  "gap_overlap": 21,
+  "lam": {
+    "negation": 54,
+    "question": 1
+  },
+  "simile": 0,
+  "line_end": 3807,
+  "prefix_end": 3807,
+  "print_lines": 380,
+  "scan_checked": 3807,
+  "scan_pending": 0,
+  "priorities_revisited": 0,
+  "revised_positions": [],
+  "earlier_records_updated": 0,
+  "witness_comparisons": 7,
+  "print_references": 3807,
+  "anchor_only": [],
+  "final_counts": {},
+  "first_reviews": 3807,
+  "contexts": 206,
+  "individual_notes": 166,
+  "print_differences": [
+    1616,
+    2882,
+    2937,
+    2948,
+    3330,
+    3450,
+    3452
+  ],
+  "segment_heads": [],
+  "split_positions": [],
+  "joined_positions": [],
+  "insert_after": [
+    2937
+  ],
+  "order_pairs": [],
+  "bracket_spans": [
+    [
+      476,
+      476
+    ],
+    [
+      881,
+      881
+    ],
+    [
+      997,
+      997
+    ],
+    [
+      2121,
+      2121
+    ],
+    [
+      2932,
+      2932
+    ],
+    [
+      2956,
+      2956
+    ]
+  ],
+  "difference_events": 7,
+  "print_kinds": {
+    "word": 3,
+    "insert": 1,
+    "spelling": 3
+  },
+  "substitutions": [
+    1616,
+    2882,
+    2948,
+    3330,
+    3450,
+    3452
+  ],
+  "print_only_words": 1,
+  "revision_types": {
+    "tags": 1032,
+    "lexical": 40,
+    "wasl": 41
+  },
+  "batch_states": {
+    "keep": 2670,
+    "revise": 1113,
+    "supply": 24
+  },
+  "batch_focus": {
+    "verbs": 692,
+    "nouns": 1082,
+    "links": 1237,
+    "qualities": 314,
+    "masdars": 475,
+    "witness": 7
+  },
+  "roles": {
+    "clitics": 65,
+    "passive": 51,
+    "printed": 7
+  },
+  "batches": {
+    "L14.1": {
+      "start": 1,
+      "end": 3807,
+      "words": 3807,
+      "states": {
+        "keep": 2670,
+        "revise": 1113,
+        "supply": 24
+      },
+      "gaps": 24,
+      "priorities": 5,
+      "print_events": 7,
+      "print_pages": [
+        19,
+        43
+      ],
+      "anchors": 0
+    }
+  }
+}
