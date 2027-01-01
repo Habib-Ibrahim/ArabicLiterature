@@ -1,0 +1,140 @@
+{
+  "release": "L20.1",
+  "layer": "4.0-phase1+L02.24",
+  "work": "openiti_cfcd201dbf8f845b9163efa5",
+  "words": 197,
+  "passages": 13,
+  "reader_passages": 12,
+  "older_gaps": 5,
+  "phase_gaps": 3,
+  "overlay_changes": 2,
+  "reviewed_positions": 197,
+  "remaining": 0,
+  "open": [],
+  "states": {
+    "keep": 134,
+    "revise": 60,
+    "supply": 3
+  },
+  "candidate_matches": {
+    "root_pos": 1,
+    "outside": 15,
+    "exact": 43,
+    "marks": 1,
+    "empty": 3
+  },
+  "gaps_disposition": {
+    "supply": 3
+  },
+  "new_token_analyses": 63,
+  "qualified": [
+    114,
+    175
+  ],
+  "bracketed": [
+    174
+  ],
+  "priority": [
+    114,
+    175
+  ],
+  "legacy_only": 2,
+  "gap_overlap": 3,
+  "lam": {},
+  "simile": 0,
+  "line_end": 197,
+  "prefix_end": 197,
+  "print_lines": 27,
+  "scan_checked": 197,
+  "scan_pending": 0,
+  "priorities_revisited": 0,
+  "revised_positions": [],
+  "earlier_records_updated": 0,
+  "witness_comparisons": 1,
+  "print_references": 197,
+  "anchor_only": [],
+  "final_counts": {},
+  "first_reviews": 197,
+  "contexts": 47,
+  "individual_notes": 57,
+  "print_differences": [
+    175
+  ],
+  "segment_heads": [],
+  "split_positions": [],
+  "joined_positions": [],
+  "insert_after": [],
+  "order_pairs": [],
+  "bracket_spans": [
+    [
+      174,
+      174
+    ]
+  ],
+  "difference_events": 1,
+  "print_kinds": {
+    "orthography": 1
+  },
+  "substitutions": [],
+  "print_only_words": 0,
+  "parallel_examples": 0,
+  "parallel_sections": 0,
+  "witness_word_count": 197,
+  "joined_words": 0,
+  "split_word_analyses": 0,
+  "duplicated_spans": [],
+  "uncertain_extent": [],
+  "heading_differences": 0,
+  "revision_types": {
+    "wasl": 1,
+    "tags": 57,
+    "lexical": 2
+  },
+  "batch_states": {
+    "keep": 134,
+    "revise": 60,
+    "supply": 3
+  },
+  "batch_focus": {
+    "verbs": 38,
+    "nouns": 47,
+    "links": 36,
+    "masdars": 48,
+    "qualities": 28
+  },
+  "roles": {
+    "clitics": 3,
+    "passive": 4,
+    "printed": 1
+  },
+  "word_analyses": 197,
+  "contrasts": 8,
+  "apparatus": 10,
+  "tentative_print": [
+    175
+  ],
+  "tentative_syntax": [
+    114
+  ],
+  "confirmed_substantive_differences": 0,
+  "batches": {
+    "L20.1": {
+      "start": 1,
+      "end": 197,
+      "words": 197,
+      "states": {
+        "keep": 134,
+        "revise": 60,
+        "supply": 3
+      },
+      "gaps": 3,
+      "priorities": 2,
+      "print_events": 1,
+      "print_pages": [
+        151,
+        152
+      ],
+      "anchors": 0
+    }
+  }
+}

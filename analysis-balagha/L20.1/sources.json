@@ -1,0 +1,1027 @@
+{
+  "parent": "e611380183a603c25ea7593ed737d40617994519",
+  "work": {
+    "id": "openiti_cfcd201dbf8f845b9163efa5",
+    "title": "BalaghaWaIjaz",
+    "author": "0255Jahiz",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0255Jahiz.BalaghaWaIjaz.Shamela0010428BK37-ara1.mARkdown",
+    "source_sha256": "734fa7aecc0902056cf121ce1ad2219c8ddad2181ce5afd211f2c38058d0a7b1",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0255Jahiz.BalaghaWaIjaz.Shamela0010428BK37-ara1.mARkdown",
+    "token_count": 197,
+    "passage_count": 13,
+    "passage_routes": [
+      [
+        0,
+        0,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "edition": "رسائل الجاحظ، تحقيق عبد السلام محمد هارون، ج ٤، ص ١٥١–١٥٢. العنوان في ص ١٤٩، الرسالة الثامنة عشرة.",
+  "pdf": "https://archive.org/download/2508091123FP/04_RasayilAljahiz.pdf",
+  "pdf_sha256": "0f92c740da772e0a9cc6f4d9abd70b519944b31c2627746a272868ae0499c029",
+  "offset": 0,
+  "openiti_url": "https://github.com/OpenITI/0275AH/blob/4062e52abe3e15aa12ba492a6cdbd7da57706b3d/data/0255Jahiz/0255Jahiz.BalaghaWaIjaz/0255Jahiz.BalaghaWaIjaz.Shamela0010428BK37-ara1.mARkdown",
+  "layer": "4.0-phase1+L02.24",
+  "old_source": {
+    "file": "n20/m0.md",
+    "repo": "OpenITI/0275AH",
+    "ref": "4062e52abe3e15aa12ba492a6cdbd7da57706b3d",
+    "path": "data/0255Jahiz/0255Jahiz.BalaghaWaIjaz/0255Jahiz.BalaghaWaIjaz.Shamela0010428BK37-ara1.mARkdown",
+    "sha": "536fe115eac4dfc3a6a150975e7cc77c680a10c9",
+    "len": 3741
+  },
+  "phase": {
+    "source_sha256": "734fa7aecc0902056cf121ce1ad2219c8ddad2181ce5afd211f2c38058d0a7b1",
+    "token_count": 197,
+    "selected_count": 194,
+    "file": "openiti_cfcd201dbf8f845b9163efa5.json.gz",
+    "sha256": "7de8da9a04d501d7cce9b486d0d8f96c4011a6ae90c786cf92711c9d45074d6d"
+  },
+  "overlay": {
+    "file": "l02-v24.json.gz",
+    "gzip": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+    "sha": "e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"
+  },
+  "overlay_positions": {
+    "20": "L02.3",
+    "147": "L02.3"
+  },
+  "base": {
+    "source_sha256": "734fa7aecc0902056cf121ce1ad2219c8ddad2181ce5afd211f2c38058d0a7b1",
+    "packs": [
+      [
+        1,
+        197,
+        "ArabicLiterature"
+      ]
+    ],
+    "predictions_sha256": "db73422c42327f59b814d3a391a1cebcbe3f8114b951d27ad3527e6e9c5e09b8"
+  },
+  "inputs": [
+    {
+      "file": "n20/0.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "e611380183a603c25ea7593ed737d40617994519",
+      "path": "data/openiti_cfcd201dbf8f845b9163efa5/0.json.gz",
+      "sha": "781a153f68b968e64822daedb44143469a7f9241",
+      "len": 2208
+    },
+    {
+      "file": "n20/1.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "e611380183a603c25ea7593ed737d40617994519",
+      "path": "analysis/openiti_cfcd201dbf8f845b9163efa5/1.json.gz",
+      "sha": "0c322610648f9854ab6566a805f5ed737993bf8f",
+      "len": 323
+    },
+    {
+      "file": "n20/table.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "e611380183a603c25ea7593ed737d40617994519",
+      "path": "analysis/openiti_cfcd201dbf8f845b9163efa5/table.json.gz",
+      "sha": "a164d2bcb1afc5ebc2b50ecabdf7d7d38efcb86d",
+      "len": 2706
+    },
+    {
+      "file": "n20/v4.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "e611380183a603c25ea7593ed737d40617994519",
+      "path": "analysis-v4-phase1/openiti_cfcd201dbf8f845b9163efa5.json.gz",
+      "sha": "ecaa2f3b6df17e41f8b9dea2d3b0ce36957df716",
+      "len": 2724
+    },
+    {
+      "file": "n20/cand.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "e611380183a603c25ea7593ed737d40617994519",
+      "path": "analysis-candidates-v4/openiti_cfcd201dbf8f845b9163efa5.json.gz",
+      "sha": "17523c9cc8f969cd041a07eb0a1f2f5467f20e27",
+      "len": 15362
+    }
+  ],
+  "candidates": {
+    "kind": "native-paired",
+    "version": "4.0-phase1",
+    "source_sha256": "734fa7aecc0902056cf121ce1ad2219c8ddad2181ce5afd211f2c38058d0a7b1",
+    "token_count": 197,
+    "url": "./analysis-candidates-v4/openiti_cfcd201dbf8f845b9163efa5.json.gz",
+    "candidate_sha256": "3e53f9ab56b1833ea4cc80c3311712a35dc88ca1975a3b610e190901545a0e78",
+    "provenance": "AAW2 v4 Phase I native token-specific candidates",
+    "counts": {
+      "tokens": 197,
+      "with_candidates": 194,
+      "with_alternatives": 173,
+      "context_selected": 194
+    }
+  },
+  "evidence": {
+    "batch": [
+      "L20.1"
+    ],
+    "checked_new": 197,
+    "checked_pages": [
+      151,
+      152
+    ],
+    "printed_positions": 197,
+    "witness_word_count": 197,
+    "joined_positions": [],
+    "split_positions": [],
+    "digital_only": [],
+    "bracket_spans": [
+      [
+        174,
+        174
+      ]
+    ],
+    "printed_line_scope": "Body lines with indexed words. Titles, running heads, footnotes and other material outside the indexed text are excluded.",
+    "reader_text_changed": false,
+    "title_page": 149,
+    "sections": [
+      [
+        1,
+        129
+      ],
+      [
+        130,
+        197
+      ]
+    ],
+    "headings": [],
+    "unindexed_passages": [
+      {
+        "index": 12,
+        "source_line": 64,
+        "page_marker": "PageV04P152",
+        "heading": "فصل منه",
+        "text": "ms1"
+      }
+    ],
+    "print_variants": [
+      175
+    ],
+    "provisional": [
+      114,
+      175
+    ],
+    "insert_after": [],
+    "print_only_words": 0,
+    "bracketed": [
+      174
+    ],
+    "comparisons": {
+      "2": [
+        [
+          "بحر · ص 151 · 4",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=4"
+        ],
+        [
+          "الجاحظ · ص 151 · 5",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=5"
+        ]
+      ],
+      "4": [
+        [
+          "عمرو · ص 151 · 2",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=2"
+        ],
+        [
+          "الجاحظ · ص 151 · 5",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=5"
+        ]
+      ],
+      "5": [
+        [
+          "عمرو · ص 151 · 2",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=2"
+        ],
+        [
+          "بحر · ص 151 · 4",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=4"
+        ]
+      ],
+      "14": [
+        [
+          "وذم · ص 151 · 16",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=16"
+        ]
+      ],
+      "16": [
+        [
+          "وحمد · ص 151 · 14",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=14"
+        ]
+      ],
+      "19": [
+        [
+          "والتكرار · ص 152 · 126",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=126"
+        ]
+      ],
+      "126": [
+        [
+          "والتكرار · ص 151 · 19",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=19"
+        ],
+        [
+          "والتقليل · ص 152 · 122",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=122"
+        ],
+        [
+          "والتطويل · ص 152 · 124",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=124"
+        ],
+        [
+          "والإكثار · ص 152 · 128",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=128"
+        ]
+      ],
+      "20": [
+        [
+          "وكل · ص 152 · 147",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=147"
+        ]
+      ],
+      "147": [
+        [
+          "وكل · ص 151 · 20",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=20"
+        ]
+      ],
+      "21": [
+        [
+          "فما · ص 152 · 134",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=134"
+        ]
+      ],
+      "134": [
+        [
+          "ما · ص 151 · 21",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=21"
+        ],
+        [
+          "وأما · ص 152 · 130",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=130"
+        ]
+      ],
+      "22": [
+        [
+          "فضل · ص 151 · 40",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=40"
+        ]
+      ],
+      "40": [
+        [
+          "فضل · ص 151 · 22",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=22"
+        ]
+      ],
+      "25": [
+        [
+          "وكان · ص 151 · 43",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=43"
+        ],
+        [
+          "وكان · ص 151 · 47",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=47"
+        ]
+      ],
+      "43": [
+        [
+          "وكان · ص 151 · 25",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=25"
+        ],
+        [
+          "وكان · ص 151 · 47",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=47"
+        ]
+      ],
+      "47": [
+        [
+          "وكان · ص 151 · 25",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=25"
+        ],
+        [
+          "وكان · ص 151 · 43",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=43"
+        ]
+      ],
+      "33": [
+        [
+          "السكت · ص 151 · 35",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=35"
+        ],
+        [
+          "الصمت · ص 151 · 80",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=80"
+        ]
+      ],
+      "35": [
+        [
+          "الصمت · ص 151 · 33",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=33"
+        ],
+        [
+          "الصمت · ص 151 · 80",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=80"
+        ]
+      ],
+      "80": [
+        [
+          "الصمت · ص 151 · 33",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=33"
+        ],
+        [
+          "السكت · ص 151 · 35",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=35"
+        ]
+      ],
+      "38": [
+        [
+          "كلامه · ص 151 · 73",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=73"
+        ],
+        [
+          "كلام · ص 152 · 103",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=103"
+        ]
+      ],
+      "73": [
+        [
+          "الكلم · ص 151 · 38",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=38"
+        ],
+        [
+          "كلام · ص 152 · 103",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=103"
+        ]
+      ],
+      "103": [
+        [
+          "الكلم · ص 151 · 38",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=38"
+        ],
+        [
+          "كلامه · ص 151 · 73",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=73"
+        ]
+      ],
+      "44": [
+        [
+          "الثرثارين · ص 151 · 45",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=45"
+        ],
+        [
+          "المتشدقين · ص 151 · 46",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=46"
+        ]
+      ],
+      "45": [
+        [
+          "يبغض · ص 151 · 44",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=44"
+        ],
+        [
+          "المتشدقين · ص 151 · 46",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=46"
+        ]
+      ],
+      "46": [
+        [
+          "يبغض · ص 151 · 44",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=44"
+        ],
+        [
+          "الثرثارين · ص 151 · 45",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=45"
+        ]
+      ],
+      "48": [
+        [
+          "وقيل · ص 151 · 67",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=67"
+        ]
+      ],
+      "67": [
+        [
+          "يقال · ص 151 · 48",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=48"
+        ]
+      ],
+      "49": [
+        [
+          "أسهلهم · ص 151 · 51",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=51"
+        ],
+        [
+          "وأحسنهم · ص 151 · 53",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=53"
+        ]
+      ],
+      "51": [
+        [
+          "أفصح · ص 151 · 49",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=49"
+        ],
+        [
+          "وأحسنهم · ص 151 · 53",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=53"
+        ],
+        [
+          "أسهل · ص 152 · 108",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=108"
+        ]
+      ],
+      "53": [
+        [
+          "أفصح · ص 151 · 49",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=49"
+        ],
+        [
+          "أسهلهم · ص 151 · 51",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=51"
+        ]
+      ],
+      "108": [
+        [
+          "أسهلهم · ص 151 · 51",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=51"
+        ],
+        [
+          "وأيسر · ص 152 · 110",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=110"
+        ]
+      ],
+      "55": [
+        [
+          "بلاغة · ص 152 · 197",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=197"
+        ]
+      ],
+      "197": [
+        [
+          "والبلاغة · ص 151 · 55",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=55"
+        ],
+        [
+          "عيا · ص 152 · 195",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=195"
+        ]
+      ],
+      "64": [
+        [
+          "الوصل · ص 151 · 66",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=66"
+        ]
+      ],
+      "66": [
+        [
+          "الفصل · ص 151 · 64",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=64"
+        ]
+      ],
+      "69": [
+        [
+          "ومن · ص 152 · 114",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=114"
+        ],
+        [
+          "من · ص 152 · 192",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=192"
+        ]
+      ],
+      "114": [
+        [
+          "من · ص 151 · 69",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=69"
+        ],
+        [
+          "من · ص 152 · 192",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=192"
+        ]
+      ],
+      "192": [
+        [
+          "من · ص 151 · 69",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=69"
+        ],
+        [
+          "ومن · ص 152 · 114",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=114"
+        ]
+      ],
+      "70": [
+        [
+          "ووزن · ص 151 · 72",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=72"
+        ],
+        [
+          "وخاف · ص 151 · 74",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=74"
+        ]
+      ],
+      "72": [
+        [
+          "خزن · ص 151 · 70",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=70"
+        ],
+        [
+          "وخاف · ص 151 · 74",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=74"
+        ],
+        [
+          "ووجه · ص 152 · 96",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=96"
+        ]
+      ],
+      "74": [
+        [
+          "خزن · ص 151 · 70",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=70"
+        ],
+        [
+          "ووزن · ص 151 · 72",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=72"
+        ]
+      ],
+      "96": [
+        [
+          "ووزن · ص 151 · 72",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=72"
+        ]
+      ],
+      "76": [
+        [
+          "وحسن · ص 151 · 79",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=79"
+        ]
+      ],
+      "79": [
+        [
+          "وحسن · ص 151 · 76",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=76"
+        ]
+      ],
+      "78": [
+        [
+          "حكم · ص 151 · 81",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=81"
+        ]
+      ],
+      "81": [
+        [
+          "محمود · ص 151 · 78",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=78"
+        ]
+      ],
+      "82": [
+        [
+          "وربما · ص 152 · 88",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=88"
+        ]
+      ],
+      "88": [
+        [
+          "وربما · ص 152 · 82",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=82"
+        ]
+      ],
+      "85": [
+        [
+          "مذموما · ص 152 · 87",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=87"
+        ],
+        [
+          "أحمد · ص 152 · 91",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=91"
+        ]
+      ],
+      "87": [
+        [
+          "محمودا · ص 152 · 85",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=85"
+        ],
+        [
+          "أحمد · ص 152 · 91",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=91"
+        ]
+      ],
+      "91": [
+        [
+          "محمودا · ص 152 · 85",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=85"
+        ],
+        [
+          "مذموما · ص 152 · 87",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=87"
+        ]
+      ],
+      "94": [
+        [
+          "ولكل · ص 152 · 99",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=99"
+        ],
+        [
+          "ولكل · ص 152 · 102",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=102"
+        ]
+      ],
+      "99": [
+        [
+          "ولكل · ص 152 · 94",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=94"
+        ],
+        [
+          "ولكل · ص 152 · 102",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=102"
+        ]
+      ],
+      "102": [
+        [
+          "ولكل · ص 152 · 94",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=94"
+        ],
+        [
+          "ولكل · ص 152 · 99",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=99"
+        ]
+      ],
+      "101": [
+        [
+          "المقال · ص 152 · 133",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=133"
+        ]
+      ],
+      "133": [
+        [
+          "مقال · ص 152 · 101",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=101"
+        ]
+      ],
+      "110": [
+        [
+          "أسهل · ص 152 · 108",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=108"
+        ]
+      ],
+      "115": [
+        [
+          "أقدر · ص 152 · 121",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=121"
+        ]
+      ],
+      "121": [
+        [
+          "قدر · ص 152 · 115",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=115"
+        ]
+      ],
+      "117": [
+        [
+          "القليل · ص 152 · 120",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=120"
+        ]
+      ],
+      "120": [
+        [
+          "الكثير · ص 152 · 117",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=117"
+        ]
+      ],
+      "122": [
+        [
+          "والتطويل · ص 152 · 124",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=124"
+        ],
+        [
+          "والتكرار · ص 152 · 126",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=126"
+        ],
+        [
+          "والإكثار · ص 152 · 128",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=128"
+        ]
+      ],
+      "124": [
+        [
+          "والتقليل · ص 152 · 122",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=122"
+        ],
+        [
+          "والتكرار · ص 152 · 126",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=126"
+        ],
+        [
+          "والإكثار · ص 152 · 128",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=128"
+        ]
+      ],
+      "128": [
+        [
+          "والتقليل · ص 152 · 122",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=122"
+        ],
+        [
+          "والتطويل · ص 152 · 124",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=124"
+        ],
+        [
+          "والتكرار · ص 152 · 126",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=126"
+        ]
+      ],
+      "123": [
+        [
+          "للتعريف · ص 152 · 125",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=125"
+        ],
+        [
+          "للتوكيد · ص 152 · 127",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=127"
+        ],
+        [
+          "للتشديد · ص 152 · 129",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=129"
+        ]
+      ],
+      "125": [
+        [
+          "للتخفيف · ص 152 · 123",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=123"
+        ],
+        [
+          "للتوكيد · ص 152 · 127",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=127"
+        ],
+        [
+          "للتشديد · ص 152 · 129",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=129"
+        ]
+      ],
+      "127": [
+        [
+          "للتخفيف · ص 152 · 123",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=123"
+        ],
+        [
+          "للتعريف · ص 152 · 125",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=125"
+        ],
+        [
+          "للتشديد · ص 152 · 129",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=129"
+        ]
+      ],
+      "129": [
+        [
+          "للتخفيف · ص 152 · 123",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=123"
+        ],
+        [
+          "للتعريف · ص 152 · 125",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=125"
+        ],
+        [
+          "للتوكيد · ص 152 · 127",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=127"
+        ]
+      ],
+      "130": [
+        [
+          "فما · ص 152 · 134",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=134"
+        ]
+      ],
+      "138": [
+        [
+          "وتجاوز · ص 152 · 152",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=152"
+        ]
+      ],
+      "152": [
+        [
+          "وجاوز · ص 152 · 138",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=138"
+        ]
+      ],
+      "149": [
+        [
+          "أفرط · ص 152 · 168",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=168"
+        ],
+        [
+          "فرط · ص 152 · 183",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=183"
+        ]
+      ],
+      "168": [
+        [
+          "أفرط · ص 152 · 149",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=149"
+        ],
+        [
+          "فرط · ص 152 · 183",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=183"
+        ]
+      ],
+      "183": [
+        [
+          "أفرط · ص 152 · 149",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=149"
+        ],
+        [
+          "أفرط · ص 152 · 168",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=168"
+        ],
+        [
+          "وتناهت · ص 152 · 185",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=185"
+        ]
+      ],
+      "151": [
+        [
+          "طباعه · ص 152 · 158",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=158"
+        ]
+      ],
+      "158": [
+        [
+          "طبعه · ص 152 · 151",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=151"
+        ]
+      ],
+      "155": [
+        [
+          "عاد · ص 152 · 171",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=171"
+        ]
+      ],
+      "171": [
+        [
+          "عاد · ص 152 · 155",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=155"
+        ]
+      ],
+      "160": [
+        [
+          "حارا · ص 152 · 161",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=161"
+        ]
+      ],
+      "161": [
+        [
+          "البارد · ص 152 · 160",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=160"
+        ],
+        [
+          "حارا · ص 152 · 172",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=172"
+        ]
+      ],
+      "172": [
+        [
+          "حارا · ص 152 · 161",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=161"
+        ]
+      ],
+      "163": [
+        [
+          "ضارا · ص 152 · 164",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=164"
+        ]
+      ],
+      "164": [
+        [
+          "النافع · ص 152 · 163",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=163"
+        ]
+      ],
+      "165": [
+        [
+          "وكالثلج · ص 152 · 174",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=174"
+        ]
+      ],
+      "174": [
+        [
+          "كالصندل · ص 152 · 165",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=165"
+        ]
+      ],
+      "170": [
+        [
+          "مؤذيا · ص 152 · 173",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=173"
+        ]
+      ],
+      "173": [
+        [
+          "حكه · ص 152 · 170",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=170"
+        ]
+      ],
+      "175": [
+        [
+          "يحركها · ص 152 · 179",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=179"
+        ]
+      ],
+      "179": [
+        [
+          "يطفىء · ص 152 · 175",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=175"
+        ]
+      ],
+      "176": [
+        [
+          "وكثيره · ص 152 · 178",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=178"
+        ]
+      ],
+      "178": [
+        [
+          "قليله · ص 152 · 176",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=176"
+        ]
+      ],
+      "185": [
+        [
+          "فرط · ص 152 · 183",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=183"
+        ]
+      ],
+      "184": [
+        [
+          "سماجته · ص 152 · 186",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=186"
+        ]
+      ],
+      "186": [
+        [
+          "قبحه · ص 152 · 184",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=184"
+        ]
+      ],
+      "187": [
+        [
+          "واستظرف · ص 152 · 188",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=188"
+        ]
+      ],
+      "188": [
+        [
+          "استملح · ص 152 · 187",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=187"
+        ]
+      ],
+      "191": [
+        [
+          "عد · ص 152 · 193",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=193"
+        ]
+      ],
+      "193": [
+        [
+          "ذهب · ص 152 · 191",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=191"
+        ]
+      ],
+      "194": [
+        [
+          "والإيجاز · ص 152 · 196",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=196"
+        ]
+      ],
+      "196": [
+        [
+          "الإكثار · ص 152 · 194",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=194"
+        ]
+      ],
+      "195": [
+        [
+          "بلاغة · ص 152 · 197",
+          "https://habib-ibrahim.github.io/ArabicLiterature/balagha-2001.html?token=197"
+        ]
+      ]
+    },
+    "reference_scope": "Count body lines containing indexed words, excluding headers, section titles and notes.",
+    "printed_notes": 10,
+    "uncertain_print": [
+      175
+    ],
+    "tentative_syntax": [
+      114
+    ],
+    "bracket_extent": "[و]كالثلج",
+    "collation_scope": "Words and boundaries. The uncertain spelling at 175 is a proposed representation of the print. Diacritics, punctuation and ordinary final yāʾ dotting are not counted as differences."
+  },
+  "reader_uncompressed": "8815f58092bafd1addce9454cdc9e7a365356e80bb277db6e1326e1e537a9e3a",
+  "audit_uncompressed": "aae81764e307e6b89d65dff467f1f5bfff09b3712384238d04e8e795a3e594c5"
+}
