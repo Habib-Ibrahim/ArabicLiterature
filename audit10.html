@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عشرة أعمال | مراجعة التحليل العربي</title>
+<style>
+:root{--ink:#172e32;--muted:#52666b;--green:#006253;--paper:#f8f7f2;--rule:#d8dfdb;--rust:#864220}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.76 "Segoe UI",Tahoma,Arial,sans-serif}
+main,header>div{max-width:1180px;margin:auto;padding:16px 24px}header{background:#123a3a;color:white;border-bottom:4px solid #cbad6d}header a{color:#e6f4ed}a{color:var(--green);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0 0 .45rem}h1{font-size:clamp(1.65rem,3.8vw,2.4rem);font-family:Georgia,"Times New Roman",serif}h2{font-size:1.32rem}h3{font-size:1.1rem}
+small,summary,.sub,.meta{color:var(--muted);font-size:.87rem}header .sub{color:#cae3df;letter-spacing:.04em}
+nav,.flex,.bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.spread{justify-content:space-between}
+nav a{text-decoration:none;border-bottom:2px solid transparent;padding:8px 0 3px}nav a.sel{border-color:#e4c487;color:white}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}.stats>div,article,.card,details{padding:14px 18px;border:1px solid var(--rule);border-radius:8px;background:white;min-width:0}
+.stats b{display:block;color:var(--green);font:600 1.65rem/1.35 Georgia,serif;font-variant-numeric:tabular-nums}
+article{margin:16px 0;border-right:4px solid var(--green);overflow-wrap:anywhere}article.auto{border-right-color:#6781a1}article.open,article.hold{border-right-color:#aa743e}
+.card,details{margin:12px 0}article details{padding:8px 12px;background:#fcfcfa}summary{cursor:pointer;color:var(--green)}
+select,input,textarea,button{box-sizing:border-box;font:inherit;font-size:.94rem;border-radius:6px;border:1px solid #b2c5bd;color:var(--ink);background:white;min-height:40px;padding:4px 10px;max-width:100%}button{cursor:pointer}button.main,button:hover{background:var(--green);color:white}button:disabled{opacity:.5;cursor:default}
+textarea{width:100%;min-height:70px}label{font-size:.86rem;color:var(--muted)}input[type=search]{width:260px}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #cf993c;outline-offset:3px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}th{font-size:.86rem;color:#495e61;background:#eef3f1}tr:last-child td{border-bottom:0}tbody tr:hover{background:#faf9f2}td.num,th.num{text-align:left}
+tbody td:first-child{white-space:nowrap}td.name{min-width:190px}.tbl{overflow:auto;background:white;border-radius:8px;border:1px solid var(--rule);margin:10px 0}
+.pill{display:inline-block;font-size:.82rem;padding:.1rem .57rem;background:#e6f3ed;color:var(--green);border-radius:5px}.pill.auto{color:#284b72;background:#e8f0fa}.pill.open,.hold>.flex .state{color:#85471f;background:#fff0d9}
+.quote{font:1.45rem/1.8 "Traditional Arabic","Times New Roman",serif;margin:12px 0}.quote mark{background:#fbe2a5;border-radius:5px;padding:1px 5px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 12px}.reading{background:#f4f6f5;border:1px solid #e7ece9;border-radius:7px;padding:10px 14px;min-width:0}.reading.new{background:#eff8f3}
+code,.id{font:.83rem/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.id{color:var(--muted)}.reading b{font-size:1.19rem}.new b{color:var(--green)}.warn{color:var(--rust)}.pager{margin:10px 0}.bar{margin:15px 0}.bar>*{margin-top:4px}.notes{padding-top:10px}.hidden,[hidden]{display:none!important}.line{padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.saved{font-weight:bold;color:var(--green)}.diff{font-family:"Times New Roman",serif;font-size:1.2rem;max-height:240px;overflow:auto;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:680px){main,header>div{padding:12px}.stats{grid-template-columns:1fr 1fr;gap:6px}.stats>div,article,.card,details{padding:10px}.stats b{font-size:1.4rem}.cols{grid-template-columns:1fr}.flex,.bar{gap:6px 10px}nav{gap:6px 12px}body{font-size:16px}.quote{font-size:1.28rem}th,td{padding:8px}.bar input[type=search]{width:100%}select{max-width:100%}.tbl{font-size:15px}h2{font-size:1.12rem}}
+.sourcePeek{border-right:3px solid #c8a05a;background:#faf6ec;margin-top:12px;padding:8px 14px}.strip{font-size:1.12rem;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}.sourceRow h3,.witness h3{margin:0}.sourceRow .tiny{font-size:.92rem;color:var(--muted)}.pin{margin-block:14px}.sourceRow .strip{font-size:1.27rem}.sourceRow .reading{line-height:1.5}.leadmsg{background:#fffae9;padding:.6em 1em;border-radius:6px;margin:12px 0}
+</style></head>
+<body><header><div>
+<div class="flex spread"><a href="./">مكتبة الأدب العربي</a><span class="sub" dir="ltr">L73.1 – L82.1  /  AAW2 v4 + L02.24</span></div>
+<h1>من المنفردات والوحدان إلى عيون الأخبار</h1>
+<nav id="links"><a data-k="index" href="audit10.html">الأعمال العشرة</a><a data-k="source" href="?view=source">أسطر المصدر</a><a data-k="review" href="?view=review">المواضع المدروسة</a><a data-k="pairs" href="?view=pairs">النصوص المتوازية</a><a data-k="mine" href="?view=mine">قراراتي</a></nav>
+</div></header>
+<main><div id="status" role="status">جارٍ التحقّق من ملفّات المراجعة…</div>
+<section id="intro"></section><div id="tools"></div><div id="top"></div><section id="items"></section><div id="bottom"></div>
+<details id="more"><summary>المنهج والمصادر والتنزيل</summary>
+<p>تتبع الأعمال العشرة ترتيب الفهرس بعد «الكنى والأسماء». جرت مطابقة الكلمات المرقّمة مع ملفات OpenITI المثبّتة، ومع مرشّحات الإصدار الرابع، ثمّ استُبعدت من التعديل المواضع المحفوظة في الطبقة السابقة.</p>
+<p>«سياق رقمي» قراءة دُرست على حدة دون مقابلة النسخة المطبوعة. «آليّ» اقتراح مبنيّ على سياق قصير أو نمط متكرّر، وقد يشير إلى نظير في عمل سابق. لا تعني المطابقة اعتماد القراءة. قد يكون حقل الجذر في الأعلام والمُعرّبات مفتاحًا لفظيًّا.</p>
+<p>يضمّ السجلّ كلّ فراغ في التحليل ومقترحات محدّدة لتعديل قراءات مختارة. غياب الموضع عن القائمة لا يثبت صحّة تحليله. يحافظ عرض السياق على حدود الفقرة، ويعرض سطر المصدر السابق منفصلًا عند مطلعها. أرقام الأسطر للملفّ الرقمي. لم يتغيّر نصّ أو معرّف أو اختيار منشور.</p>
+<p>تُحفظ قراراتك محليًّا في هذا المتصفّح، ويمكن تصديرها من «قراراتي». تفتح روابط المواضع النصّ الكامل في القارئ.</p>
+<div class="flex"><a href="./analysis-batch10/studies.csv" download>الدراسات الموضعية CSV</a><a href="./analysis-batch10/manifest.json">بيانات المصادر والبصمات</a><a href="./analysis-batch10/register.csv.gz" download>السجلّ الكامل CSV.GZ</a><a href="./analysis-batch10/source-lines.json.gz" download>أسطر المصدر JSON.GZ</a><a href="https://github.com/Habib-Ibrahim/ArabicLiterature/tree/main/analysis-batch10">ملفّات المستودع</a></div>
+<p class="sub" lang="en" dir="ltr">OpenITI · CC BY-NC-SA 4.0 · Provisional audit layer · Original text and prior selections are preserved.</p></details></main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),base='./analysis-batch10/',params=new URLSearchParams(location.search),work=Number(params.get('work')),view=params.get('view')||(work?'work':'index'),token=Number(params.get('token')),fmt=n=>Number(n||0).toLocaleString('en-US'),esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])),bdi=x=>'<bdi dir="ltr">'+esc(x)+'</bdi>';
+let M,B,W,A=[],L=[],page=0,size=12,docs={},refs={},mine={},idkey='arabic-audit-b10-1',pairData;
+const states={supply:'استكمال فراغ',revise:'تعديل مقترح',hold:'معلّق',split:'فصل مقترح',keep:'تعليق على القراءة'},evs={auto:'آليّ',open:'بلا مرشّح',context:'سياق رقمي'},kinds={sky:'أنواء ونجوم',place:'موضع',letter:'اسم حرف',kunya:'كنية',chain:'أداء الرواية',nisba:'نسبة',name:'أعلام',syntax:'تركيب',formula:'صيغة متكرّرة',parallel:'نظير سابق',form:'صيغة معجمية',term:'مصطلح',gap:'فراغ',study:'دراسة موضعية'},pool={empty:'قائمة فارغة',present:'ضمن المرشّحات',outside:'خارج القائمة الأصلية',selected:'القراءة المختارة'};
+function problem(e){$('#status').innerHTML='<p class="card warn">تعذّر تحميل الملفّ الموثّق. '+esc(e.message)+'</p>';console.error(e)}
+async function fetchFile(file,hash){
+ let res=await fetch(file);if(!res.ok)throw Error(file+' '+res.status);
+ let b=new Uint8Array(await res.arrayBuffer());
+ if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ if(hash){const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');if(h!==hash)throw Error('SHA-256 '+file)}
+ return JSON.parse(new TextDecoder().decode(b))
+}
+function stats(xs){return '<div class="stats">'+xs.map(([n,s])=>'<div><b dir="ltr">'+fmt(n)+'</b><small>'+s+'</small></div>').join('')+'</div>'}
+function target(w,n){return w.id+'.w'+String(n).padStart(8,'0')}
+function gotoWork(w,n,tag){return '<a href="?work='+w.i+(n?'&amp;token='+n:'')+'">'+esc(tag||w.title)+'</a>'}
+function reader(w,n,p){return './?work='+w.id+'&passage='+p+'&token='+target(w,n)}
+function link(u,v){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+v+'</a>'}
+function save(text,name,type='text/csv;charset=utf-8'){let a=document.createElement('a');let url=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function csv(rows,name){save('\ufeff'+rows.map(a=>a.map(c=>{let v=String(c??'');if(/^[=+@-]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n'),name+'.csv')}
+function norm(s){return String(s).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').toLowerCase().trim()}
+function index(){
+ const t=M.total;
+ $('#intro').innerHTML=stats([[t.positions,'موضعًا فُحص آليًّا'],[t.gaps,'فراغًا في المنشور'],[t.supply,'استكمالًا مقترحًا'],[t.revise,'تعديلًا مقترحًا'],[t.gapHold,'فراغًا بلا حسم']])+
+ '<p>دُرس '+fmt(t.context)+' موضعًا على حدة من النصوص الرقمية. ويضمّ السجلّ '+fmt(t.auto)+' اقتراحًا آليًّا للمراجعة. حُفظت التصحيحات السابقة وعددها '+fmt(t.locked)+'.</p>'+
+ '<div class="card"><div class="flex spread"><b>شواهد من الأعمال</b><a href="?view=review">كلّ القراءات الموضعية</a></div><div class="flex">'+gotoWork(B[0],1159,'أيوب السختياني في سطرين')+gotoWork(B[1],16209,'عطف قتيبة في السند')+gotoWork(B[3],1053,'«فم أئمة الدين»')+gotoWork(B[6],49730,'حكاية الوزن «تفعلت»')+gotoWork(B[7],14188,'فصل «ذوالرمة»')+'</div><div class="flex"><a href="?view=source">أسطر التراجم والروايات والمواضع خارج الترقيم · '+fmt(M.headings.other)+'</a><a href="?view=source&amp;work=8&amp;kind=lunar">منازل القمر الثماني والعشرون</a><a href="?view=pairs&amp;pair=0">بين الصحيحين</a></div></div>';
+ $('#tools').innerHTML='<div class="bar"><input id="q" type="search" placeholder="العنوان أو المؤلّف أو رقم الطبقة" aria-label="بحث في الأعمال"><button id="summary">تنزيل الحصيلة CSV</button><a href="?work=1">ابدأ بالمنفردات والوحدان</a></div>';
+ let head=['الطبقة','المؤلّف والعمل','المواضع','الفراغات','استكمال','تعديل','فصل','معلّق','دراسة موضعية'];
+ let vals=w=>{let t=w.counts;return [t.positions,t.gaps,t.supply,t.revise,t.split,t.hold,(t.context||0)].map(n=>n||0)};
+ let filtered=()=>B.filter(w=>norm([w.author,w.title,w.code,w.release,w.version].join(' ')).includes(norm($('#q').value)));
+ function draw(){let f=filtered();$('#items').innerHTML='<span class="sub">'+f.length+' / 10</span><div class="tbl"><table><thead><tr>'+head.map((x,i)=>'<th class="'+(i>1?'num':'')+'">'+x+'</th>').join('')+'</tr></thead><tbody>'+f.map(w=>'<tr><td>'+bdi(w.release)+'</td><td class="name">'+gotoWork(w)+'<br><small>'+esc(w.author)+'</small></td>'+vals(w).map((v,j)=>'<td class="num">'+(j===0||!v?fmt(v):'<a href="?work='+w.i+'&amp;filter='+['','gap','supply','revise','split','hold','study'][j]+'">'+fmt(v)+'</a>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+ $('#q').oninput=draw;draw();$('#summary').onclick=()=>csv([head,...filtered().map(w=>[w.release,w.author+' · '+w.title,...vals(w)])],'L73-L82')
+}
+async function loadWork(w){
+ let a=await fetchFile(base+w.file,w.hash);
+ if(a.work!==w.id||a.source!==w.source||a.version!==M.version||a.release!==w.release||a.rows.length!==w.counts.rows)throw Error(w.release);
+ let clips=a.clips.map(([lo,txt])=>[lo,txt.split(' ')]),j=0;docs[w.i]=a;
+ for(let r of a.rows){
+  while(j+1<clips.length && clips[j+1][0]<=r[0])j++;
+  let [lo,words]=clips[j],at=r[0]-lo,p=r[13],start=a.passageStarts[p],end=(a.passageStarts[p+1]||w.counts.positions+1)-1;
+  if(words[at]!==r[1] || start>r[0]||end<r[0])throw Error(w.release+' #'+r[0]);
+  let prior=r[0]-start<8?a.lead[start-1]:null;
+  let key=target(w,r[0]),x={w,r,key,prior,left:words.slice(Math.max(start-lo,at-8,0),at).join(' '),right:words.slice(at+1,Math.min(end-lo+1,at+9)).join(' ')};
+  if(view==='review'&&r[5]!=='study'||view==='mine'&&!mine[key])continue;
+  A.push(x);refs[key]=x
+ }
+}
+function reading(z){return z&&z.length?'<div><b>'+esc(z[0])+'</b> · '+esc(z[1])+' · <code>'+esc(z[2])+'</code></div>':'<span class="sub">—</span>'}
+function card(x){
+ const {w,r,key,left,right}=x,[n,u,b,z,st,k,note,pg,line,parts,ev,src,ln,p,ref]=r,m=mine[key]||{};
+ let loc='',detail='';
+ let lead=x.prior?'<div class="sourcePeek"><div class="flex spread"><small>السطر السابق خارج الترقيم</small><a href="?view=source&amp;work='+w.i+'&amp;line='+x.prior[0]+'">السطر '+x.prior[0]+'</a></div><div class="strip">'+esc(x.prior[1])+'</div></div>':'';
+ return '<article id="r'+w.i+'-'+n+'" class="'+ev+' '+st+'" data-key="'+key+'"><div class="flex spread"><div class="flex"><span class="pill state">'+states[st]+'</span><span class="pill '+ev+'">'+evs[ev]+'</span><small>'+kinds[k]+' · '+pool[src]+'</small></div>'+gotoWork(w,n,(work?'':w.title+' · ')+w.release+' / '+n)+'</div>'+
+ lead+'<div class="quote">'+esc(left)+' <mark>'+esc(u)+'</mark> '+esc(right)+'</div><div class="cols"><div class="reading"><small>التحليل المنشور</small>'+reading(b)+'</div><div class="reading new"><small>'+(st==='keep'?'القراءة المُبْقاة':st==='hold'?'لا اقتراح معتمد':'المقترح')+'</small>'+(parts?parts.map(reading).join(''):reading(z))+'</div></div>'+
+ '<p>'+esc(note)+'</p><div class="flex meta">'+loc+link(reader(w,n,p),'القارئ والفقرة')+link(w.origin+'#L'+ln,'المصدر · '+ln)+(ref?link('./'+M.prior[ref[0]]+'?token='+ref[1],bdi(ref.join(' / '))):'')+'<span>'+detail+'</span><span class="saved">'+esc(m.decision||'')+'</span></div>'+
+ '<details><summary>الفقرة كاملة وقرار المراجع</summary><div class="par"></div><form><div class="flex"><select name="decision" aria-label="القرار">'+['أوافق على المقترح','أحافظ على المنشور','قراءة أخرى','للمراجعة'].map(v=>'<option '+(v===m.decision?'selected':'')+'>'+v+'</option>').join('')+'</select><input name="reading" placeholder="القراءة البديلة" aria-label="القراءة البديلة" value="'+esc(m.reading)+'"></div><textarea name="note" aria-label="ملاحظة" placeholder="ملاحظة أو إحالة">'+esc(m.note)+'</textarea><div class="flex"><button class="main">حفظ محليّ</button><button type="button" class="erase">إزالة قراري</button><span class="msg sub" role="status"></span></div></form></details></article>'
+}
+const blocks=new Map();
+async function para(x,box){
+ if(box.dataset.done)return;
+ let [n,u]=x.r,p=x.r[13],url='./data/'+x.w.id+'/'+(p-p%32)+'.json.gz';
+ box.innerText='جارٍ تحميل الفقرة…';
+ try{
+ if(!blocks.has(url))blocks.set(url,fetchFile(url).catch(e=>{blocks.delete(url);throw e}));
+ let block=await blocks.get(url),obj=block.find(v=>v.passage.index===p);
+ if(!obj||!obj.tokens.some(t=>t[0]===n&&t[1]===u))throw Error('passage');
+ let j=0,txt=esc(obj.passage.text).replace(/[ء-يٮپگچژڤی]+/g,v=>{let entry=obj.tokens[j++];if(!entry||entry[1]!==v)throw Error('token');return entry[0]===n?'<mark>'+v+'</mark>':v});
+ if(j!==obj.tokens.length)throw Error('tokens');
+ box.className='par quote';box.innerHTML=txt;box.dataset.done=1
+ }catch(e){box.innerHTML='تعذّر عرض الفقرة هنا. '+link(reader(x.w,n,p),'افتحها في القارئ')}
+}
+function bind(){
+ for(let article of document.querySelectorAll('article[data-key]')){
+ let key=article.dataset.key,x=refs[key],form=article.querySelector('form'),dd=article.querySelector('details');
+ dd.ontoggle=()=>{if(dd.open)para(x,dd.querySelector('.par'))};
+ function set(val){
+ let next={...mine};if(val)next[key]=val;else delete next[key];
+ try{localStorage.setItem(idkey,JSON.stringify(next));mine=next;article.querySelector('.saved').innerText=val?.decision||'';form.querySelector('.msg').innerText=val?'حُفظ محليًّا':'أُزيل القرار'}catch(e){form.querySelector('.msg').innerText='تعذّر الحفظ في المتصفّح'}
+ }
+ form.onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(form));if(data.decision==='قراءة أخرى'&&!data.reading.trim()){form.querySelector('.msg').innerText='أدخل القراءة البديلة';return}set({...data,id:key,source:x.w.source,release:x.w.release,surface:x.r[1]})};
+ form.querySelector('.erase').onclick=()=>{set(null);form.elements.reading.value='';form.elements.note.value='';if(view==='mine')filter()}
+ }
+}
+function draw(){
+ let n=Math.max(1,Math.ceil(L.length/size));page=Math.min(Math.max(0,page),n-1);
+ let pager='<div class="flex pager"><span>'+fmt(L.length)+' موضعًا</span>'+(n>1?'<button data-turn="-1" '+(page?'':'disabled')+'>السابق</button><span>صفحة '+fmt(page+1)+' من '+fmt(n)+'</span><button data-turn="1" '+(page+1<n?'':'disabled')+'>التالي</button>':'')+'</div>';
+ $('#top').innerHTML=pager;$('#bottom').innerHTML=L.length>size?pager:'';
+ $('#items').innerHTML=L.length?L.slice(page*size,(page+1)*size).map(card).join(''):'<p class="card">لا مواضع مطابقة. اختر فئة أخرى أو أزل قيد البحث.</p>';
+ for(let b of document.querySelectorAll('[data-turn]'))b.onclick=()=>{page+=Number(b.dataset.turn);draw();$('#tools').scrollIntoView()};
+ bind()
+}
+function filter(){
+ let q=norm($('#q').value),what=$('#state').value,rule=$('#kind').value;
+ L=A.filter(x=>{
+ let r=x.r;
+ if(view==='mine'&&!mine[x.key]||what==='gap'&&r[2].length||what==='study'&&r[5]!=='study'||what==='mine'&&!mine[x.key]||what==='outside'&&r[11]!=='outside'||what in evs&&r[10]!==what||what in states&&r[4]!==what||rule&&rule!==r[5])return false;
+ if(!q)return true;
+ if(/^\d+$/.test(q))return r[0]===Number(q);
+ return norm([x.left,r[1],x.right,r[2].join(' '),r[3].join(' '),r[6],x.w.title,x.w.release].join(' ')).includes(q)
+ });page=0;draw()
+}
+function rows(){
+ let t=W?.counts;
+ if(W)$('#intro').innerHTML='<div class="flex spread"><h2>'+esc(W.author)+' · '+esc(W.title)+'</h2>'+bdi(W.release)+'</div><div class="id">'+esc(W.version)+'</div>'+
+ stats([[t.positions,'موضعًا فُحص'],[t.gaps,'فراغًا في المنشور'],[t.supply,'استكمالًا مقترحًا'],[t.revise,'تعديلًا مقترحًا'],[t.hold,'معلّقًا']])+
+ '<div class="flex"><a href="?work='+W.i+'">سجلّ العمل</a>'+link('./?work='+W.id,'النصّ الكامل')+link(W.origin,'نسخة المصدر')+'<a href="?view=source&amp;work='+W.i+'&amp;kind=all">أسطر المصدر</a>'+(W.i>1?gotoWork(B[W.i-2],null,'العمل السابق'):'')+(W.i<B.length?gotoWork(B[W.i],null,'العمل التالي'):'')+'</div><p class="sub">شملت الدراسة الموضعية '+fmt((t.context||0))+' موضعًا. سائر الاقتراحات آلية. حُفظت '+fmt(t.locked)+' قراءة سابقة. يُمكن البحث برقم الكلمة في السجلّ.</p>';
+ else $('#intro').innerHTML='<h2>'+({review:'مواضع دُرست على حدة في الأعمال العشرة',mine:'قرارات هذا المتصفّح'}[view]||'السجلّ')+'</h2><p class="sub">'+(view==='mine'?'تصدير القرارات يحفظ نسخة منها على جهازك.':'قراءات من السياق الرقمي دون مقابلة المطبوع. تعرض كل بطاقة الكلمة ورقمها ورابطًا إلى ملفّ المصدر.')+'</p>';
+ let options={all:'كلّ السجلّ',study:'دراسة موضعية',gap:'جميع الفراغات',...states,...evs,outside:'تعديل خارج القائمة',mine:'بقرار محليّ'};
+ let opt=o=>Object.entries(o).map(([v,s])=>'<option value="'+v+'">'+s+'</option>').join('');
+ $('#tools').innerHTML='<div class="bar"><input id="q" type="search" aria-label="البحث" placeholder="كلمة أو سياق أو رقم"><select id="state" aria-label="الحالة">'+opt(options)+'</select><select id="kind" aria-label="النوع"><option value="">كلّ الأنواع</option>'+opt(Object.fromEntries(Object.entries(kinds).filter(([k])=>A.some(x=>x.r[5]===k))))+'</select><button id="clear">مسح القيود</button><button id="csv">تنزيل النتائج CSV</button><button id="notes">تصدير قراراتي JSON</button></div>';
+ if(token)$('#q').value=String(token);
+ if(params.get('filter') in options)$('#state').value=params.get('filter');
+ $('#q').oninput=filter;$('#state').onchange=filter;$('#kind').onchange=filter;
+ $('#clear').onclick=()=>{$('#state').value='all';$('#kind').value='';$('#q').value='';filter()};
+ $('#notes').onclick=()=>save(JSON.stringify(Object.values(mine),null,2),'L73-L82-decisions.json','application/json');
+ $('#csv').onclick=()=>csv([['release','token_id','surface','context','old','new','split','state','type','evidence','candidate','note','source_line','reader','decision','reading','comment'],...L.map(x=>{let r=x.r,m=mine[x.key]||{};return [x.w.release,x.key,r[1],[x.left,'‹'+r[1]+'›',x.right].join(' '),r[2].join(' / '),r[3].join(' / '),r[9]?JSON.stringify(r[9]):'',r[4],r[5],r[10],r[11],r[6],r[12],new URL(reader(x.w,r[0],r[13]),location.href).href,m.decision,m.reading,m.note]})],(W?.release||'L73-L82')+'-review');
+ filter();
+ if(token&&!L.length&&W&&token>0&&token<=t.positions){let p=docs[W.i].passageStarts.findLastIndex(n=>n<=token);$('#items').innerHTML='<p class="card">هذا المعرّف خارج قائمة الملاحظات. '+link(reader(W,token,p),'انتقل إلى الموضع في القارئ')+'</p>'}
+}
+
+const bookName=w=>w.author+' · '+w.title;
+function pages(list,row,label,amount=16){
+ let n=Math.max(1,Math.ceil(list.length/amount));page=Math.max(0,Math.min(n-1,page));
+ let bar='<div class="flex pager"><span>'+fmt(list.length)+' '+label+'</span>'+(n>1?'<button data-turn="-1" '+(page?'':'disabled')+'>السابق</button><span>صفحة '+fmt(page+1)+' من '+fmt(n)+'</span><button data-turn="1" '+(page+1<n?'':'disabled')+'>التالي</button>':'')+'</div>';
+ $('#top').innerHTML=bar;$('#bottom').innerHTML=n>1?bar:'';
+ $('#items').innerHTML=list.length?list.slice(page*amount,(page+1)*amount).map(row).join(''):'<p class="card">لا نتائج مطابقة. غيّر قيد البحث.</p>';
+ for(let a of document.querySelectorAll('[data-turn]'))a.onclick=()=>{page+=Number(a.dataset.turn);pages(list,row,label,amount);$('#tools').scrollIntoView()}
+}
+async function sourceLines(){
+ const data=await fetchFile(base+'source-lines.json.gz',M.markerHash);
+ const kinds={person:'تراجم المنفردات',isnad:'روايات الصحيح',place:'مواضع مكة',title:'العناوين'},h=M.headings;
+ const line=Number(params.get('line'));
+ const list=B.flatMap(w=>data[w.i].map(r=>({w,r,lunar:w.i===8&&/^### \|\| \d+-/.test(r[2])})));
+ if(list.length!==h.title+h.other||list.filter(x=>x.lunar).length!==28)throw Error('source index');
+ $('#intro').innerHTML='<h2>أسطر المصدر خارج ترقيم القارئ</h2>'+stats([[h.person,'سطرًا في التراجم'],[h.isnad,'سطرًا في الروايات'],[h.place,'سطرًا في معجم المواضع'],[h.title,'سطرًا من العناوين']])+
+ '<p>في الأسطر الموسومة بعلامة '+bdi('$')+' ومشتقّاتها '+fmt(h.otherWords)+' كلمة عربية بحسب تقطيع القارئ. يعرض الفهرس الأسطر كما وردت في الملفّ، ولا يضيفها إلى عدد مواضع التحليل. ويمكن إظهار العناوين مع هذه الأسطر.</p><p class="sub">يمثّل الرقمان أقرب موضعين مرقّمين قبل السطر وبعده. قد تفصل بينهما عدّة أسطر من المصدر. يُبحث في السطر أو برقم سطر الملفّ.</p>';
+ const opts={special:'تراجم وروايات ومواضع',all:'كلّ الأسطر',...kinds,lunar:'منازل القمر'};
+ $('#tools').innerHTML='<div class="bar"><input id="q" type="search" aria-label="نص السطر" placeholder="نص أو رقم السطر"><select id="which" aria-label="العمل"><option value="">كلّ الأعمال</option>'+B.map(w=>'<option value="'+w.i+'">'+esc(w.title)+'</option>').join('')+'</select><select id="type" aria-label="نوع السطر">'+Object.entries(opts).map(([v,s])=>'<option value="'+v+'">'+s+'</option>').join('')+'</select><button id="clear">مسح القيود</button><button id="ex">تنزيل النتائج CSV</button></div>';
+ if(W)$('#which').value=String(W.i);
+ $('#type').value=params.get('kind') in opts?params.get('kind'):(W||line?'all':'special');
+ if(line)$('#q').value=String(line);
+ function filtered(){
+  let q=norm($('#q').value),wk=Number($('#which').value),t=$('#type').value;
+  return list.filter(({w,r,lunar})=>(!wk||wk===w.i)&&(t==='all'||(t==='special'?r[9]!=='title':t==='lunar'?lunar:r[9]===t))&&(!q||(/^\d+$/.test(q)?r[0]===Number(q):norm(r[2]).includes(q))))
+ }
+ function side(w,n,p,txt,label){
+  return '<div class="reading"><small>'+label+' · '+(p==null?'—':link(reader(w,n,p),'الموضع '+n))+'</small><div class="tiny">'+esc(txt)+'</div></div>'
+ }
+ function row({w,r}){
+  let [ln,code,raw,k,p1,p2,n,s1,s2,kind]=r;
+  return '<article class="sourceRow"><div class="flex spread"><h3>'+gotoWork(w,null,bookName(w))+'</h3><div class="flex"><span class="pill">'+kinds[kind]+'</span><a href="?view=source&amp;work='+w.i+'&amp;line='+ln+'">السطر '+ln+'</a></div></div><div class="quote strip">'+esc(raw)+'</div><div class="cols">'+side(w,k,p1,s1,'قبل')+side(w,k+1,p2,s2,'بعد')+'</div><div class="flex meta">'+link(w.origin+'#L'+ln,'افتح ملفّ المصدر')+'<span>'+n+' كلمة عربية</span></div></article>'
+ }
+ function draw(){page=0;pages(filtered(),row,'سطرًا')}
+ $('#which').onchange=draw;$('#q').oninput=draw;$('#type').onchange=()=>{if($('#type').value==='lunar')$('#which').value='8';draw()};
+ $('#clear').onclick=()=>{$('#which').value='';$('#q').value='';$('#type').value='all';draw()};
+ $('#ex').onclick=()=>csv([['release','work','source_line','kind','raw_line','words','before','after','left_context','right_context','source'],...filtered().map(({w,r})=>[w.release,w.title,r[0],r[9],r[2],r[6],r[4]==null?'':r[3],r[5]==null?'':r[3]+1,r[7],r[8],w.origin+'#L'+r[0]])],'L73-L82-source');
+ draw()
+}
+async function pairs(){
+ const data=await fetchFile(base+'comparisons.json.gz',M.parallelHash);
+ const get=i=>i<=10?B[i-1]:M.previous[i],entries=data.spans.map((s,k)=>({...s,k})),paired=Number(params.get('pair'));
+ const books=[...new Set(entries.flatMap(z=>[z.left,z.right]))].sort((a,b)=>a-b);
+ if(entries.length!==M.spans||entries.some(z=>z.text.split(' ').length!==z.length))throw Error('parallels');
+ $('#intro').innerHTML='<h2>النصوص المتوازية</h2><p>مختارات من '+fmt(M.spans)+' موضعًا في '+fmt(M.pairs)+' زوجًا من الأعمال، تشمل كتبًا من الدفعة السابقة. تتطابق في كلّ شاهد اثنتا عشرة كلمة متتالية على الأقلّ بالرسم نفسه في القارئ، مع إهمال الترقيم والتشكيل. رُوعيت حدود العناوين في الملفّين. قد يكون المشترك إسنادًا أو صيغة أو خبرًا أو بيتًا، ولا يثبت التطابق اتّجاه النقل.</p>';
+ $('#tools').innerHTML='<div class="bar"><input id="q" type="search" aria-label="الشاهد" placeholder="ابحث في الشواهد"><select id="which" aria-label="عمل المقارنة"><option value="">جميع الأعمال</option>'+books.map(i=>'<option value="'+i+'">'+esc(bookName(get(i)))+'</option>').join('')+'</select><button id="clear">عرض الكلّ</button><button id="ex">تنزيل النتائج CSV</button></div>';
+ let only=params.has('pair')&&Number.isInteger(paired)&&entries[paired]?paired:-1;
+ if(W)$('#which').value=String(W.i);
+ function f(){
+  let w=Number($('#which').value),q=norm($('#q').value);
+  return entries.filter(z=>(only===-1||z.k===only)&&(!w||z.left===w||z.right===w)&&(!q||norm(z.text).includes(q)))
+ }
+ function witness(w,n,p,len,ln,end){
+  return '<div class="reading witness"><h3>'+esc(bookName(w))+'</h3><div class="flex">'+bdi(w.release)+link(reader(w,n,p),bdi(n+'–'+(n+len-1)))+link(w.origin+'#L'+ln+(end!==ln?'-L'+end:''),'المصدر')+'</div></div>'
+ }
+ function row(z){
+  return '<article><div class="flex spread"><span class="pill">'+z.length+' كلمة متتالية</span><a href="?view=pairs&amp;pair='+z.k+'">الشاهد '+(z.k+1)+'</a></div><div class="quote">'+esc(z.text)+'</div><div class="cols">'+witness(get(z.left),z.start,z.p,z.length,z.line,z.end)+witness(get(z.right),z.other,z.q,z.length,z.otherLine,z.otherEnd)+'</div></article>'
+ }
+ function draw(){page=0;pages(f(),row,'شاهدًا',10)}
+ $('#which').onchange=$('#q').oninput=()=>{only=-1;draw()};$('#clear').onclick=()=>{only=-1;$('#which').value='';$('#q').value='';draw()};
+ $('#ex').onclick=()=>csv([['left','right','start','other','length','text','source_left','source_right'],...f().map(z=>[get(z.left).release,get(z.right).release,z.start,z.other,z.length,z.text,get(z.left).origin+'#L'+z.line,get(z.right).origin+'#L'+z.otherLine])],'L73-L82-parallels');
+ draw()
+}
+(async()=>{
+ M=await fetchFile(base+'manifest.json','4604f7ab85cb364c7e54ea9eddd03776f171fd72080901807186e9d6ab1d9c30');B=M.works;W=B[work-1];
+ try{mine=JSON.parse(localStorage.getItem(idkey)||'{}')||{}}catch{}
+ document.querySelector('[data-k="'+(view==='source'||view==='pairs'||view==='review'||view==='mine'?view:'index')+'"]').classList.add('sel');
+ if(view==='source')await sourceLines();
+ else if(view==='pairs')await pairs();
+ else if((view==='index'||view==='work')&&!W)index();
+ else{
+ let ws=W?[W]:view==='mine'?B.filter(w=>Object.values(mine).some(m=>m.source===w.source)):B;
+ for(let j=0;j<ws.length;j+=4){$('#status').innerText='جارٍ التحقّق من الأعمال '+Math.min(j+4,ws.length)+' / '+ws.length;await Promise.all(ws.slice(j,j+4).map(loadWork))}
+ A.sort((a,b)=>a.w.i-b.w.i||a.r[0]-b.r[0]);rows()
+ }
+ $('#status').innerText=''
+})().catch(problem)
+</script></body></html>
