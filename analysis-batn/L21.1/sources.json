@@ -1,0 +1,297 @@
+{
+  "parent": "59d70d537e8304cbec6bdaa9c1019c7ba5a6ce89",
+  "work": {
+    "id": "openiti_c0c977529fad6e70f1cb7668",
+    "title": "TafdilBatn",
+    "author": "0255Jahiz",
+    "century_ah": 3,
+    "date_basis": "author_death",
+    "genre": null,
+    "source_uri": "https://github.com/OpenITI/0275AH",
+    "source_version": "0255Jahiz.TafdilBatn.Shamela0010428BK38-ara1.mARkdown",
+    "source_sha256": "73b027edd3762e49c12e4d5d7e129e5d15082327abaf28648a6af9685d20088b",
+    "source_license": "CC BY-NC-SA 4.0",
+    "source_attribution": "OpenITI; exact source version 0255Jahiz.TafdilBatn.Shamela0010428BK38-ara1.mARkdown",
+    "token_count": 1754,
+    "passage_count": 61,
+    "passage_routes": [
+      [
+        0,
+        32,
+        "../ArabicLiterature/data/"
+      ]
+    ]
+  },
+  "edition": "رسائل الجاحظ، تحقيق عبد السلام محمد هارون، ج ٤، ص ١٥٥–١٦٦. العنوان في ص ١٥٣، الرسالة التاسعة عشرة.",
+  "pdf": "https://archive.org/download/2508091123FP/04_RasayilAljahiz.pdf",
+  "pdf_sha256": "0f92c740da772e0a9cc6f4d9abd70b519944b31c2627746a272868ae0499c029",
+  "offset": 0,
+  "openiti_url": "https://github.com/OpenITI/0275AH/blob/4062e52abe3e15aa12ba492a6cdbd7da57706b3d/data/0255Jahiz/0255Jahiz.TafdilBatn/0255Jahiz.TafdilBatn.Shamela0010428BK38-ara1.mARkdown",
+  "layer": "4.0-phase1+L02.24",
+  "old_source": {
+    "file": "n21/m0.md",
+    "repo": "OpenITI/0275AH",
+    "ref": "4062e52abe3e15aa12ba492a6cdbd7da57706b3d",
+    "path": "data/0255Jahiz/0255Jahiz.TafdilBatn/0255Jahiz.TafdilBatn.Shamela0010428BK38-ara1.mARkdown",
+    "sha": "f8e715f29e716d5d24535e0ed1cd0aa1af995e31",
+    "len": 19898
+  },
+  "phase": {
+    "source_sha256": "73b027edd3762e49c12e4d5d7e129e5d15082327abaf28648a6af9685d20088b",
+    "token_count": 1754,
+    "selected_count": 1731,
+    "file": "openiti_c0c977529fad6e70f1cb7668.json.gz",
+    "sha256": "bc7f8c3338004743977c6114ef743c050db4aeb6b8f9eddb6b551867b318125d"
+  },
+  "overlay": {
+    "file": "l02-v24.json.gz",
+    "gzip": "c933dda90bb4e15ec6b885f1187a4ede204238facab594011228cb10ea3b8a46",
+    "sha": "e99a65341671e974b3d77e47e4395e73beffe6a7827eae7dc8e233a456ba304f"
+  },
+  "overlay_positions": {
+    "240": "L02.1",
+    "308": "L02.5",
+    "352": "L02.3",
+    "402": "L02.4",
+    "489": "L02.2",
+    "552": "L02.5",
+    "569": "L02.5",
+    "984": "L02.3",
+    "987": "L02.3",
+    "1176": "L02.3",
+    "1200": "L02.2",
+    "1223": "L02.3",
+    "1229": "L02.3",
+    "1681": "L02.4"
+  },
+  "base": {
+    "source_sha256": "73b027edd3762e49c12e4d5d7e129e5d15082327abaf28648a6af9685d20088b",
+    "packs": [
+      [
+        1,
+        1754,
+        "ArabicLiterature"
+      ]
+    ],
+    "predictions_sha256": "10db00b5b452f6840330352e19778ddad9640780575af472f597761e1f0f56fd"
+  },
+  "inputs": [
+    {
+      "file": "n21/0.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "59d70d537e8304cbec6bdaa9c1019c7ba5a6ce89",
+      "path": "data/openiti_c0c977529fad6e70f1cb7668/0.json.gz",
+      "sha": "20cae8be0b8086125ba25f508915e10e3b5603de",
+      "len": 8338
+    },
+    {
+      "file": "n21/32.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "59d70d537e8304cbec6bdaa9c1019c7ba5a6ce89",
+      "path": "data/openiti_c0c977529fad6e70f1cb7668/32.json.gz",
+      "sha": "79e6bfd48793b43eae177f6c23200eac13de0567",
+      "len": 8813
+    },
+    {
+      "file": "n21/1.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "59d70d537e8304cbec6bdaa9c1019c7ba5a6ce89",
+      "path": "analysis/openiti_c0c977529fad6e70f1cb7668/1.json.gz",
+      "sha": "177077efecfdd3596bf59aed15ba9b79da03ab04",
+      "len": 2904
+    },
+    {
+      "file": "n21/table.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "59d70d537e8304cbec6bdaa9c1019c7ba5a6ce89",
+      "path": "analysis/openiti_c0c977529fad6e70f1cb7668/table.json.gz",
+      "sha": "8769d4fe4b79b2afb7aad6ee099449a5a27ec5f3",
+      "len": 15860
+    },
+    {
+      "file": "n21/v4.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "59d70d537e8304cbec6bdaa9c1019c7ba5a6ce89",
+      "path": "analysis-v4-phase1/openiti_c0c977529fad6e70f1cb7668.json.gz",
+      "sha": "5bc7c50889b22e4ab28af13ec5bfaadf585f653c",
+      "len": 16749
+    },
+    {
+      "file": "n21/cand.gz",
+      "repo": "Habib-Ibrahim/ArabicLiterature",
+      "ref": "59d70d537e8304cbec6bdaa9c1019c7ba5a6ce89",
+      "path": "analysis-candidates-v4/openiti_c0c977529fad6e70f1cb7668.json.gz",
+      "sha": "f7d89fc9982005985ae57e8928ad4cb7b4601be7",
+      "len": 99551
+    }
+  ],
+  "candidates": {
+    "kind": "native-paired",
+    "version": "4.0-phase1",
+    "source_sha256": "73b027edd3762e49c12e4d5d7e129e5d15082327abaf28648a6af9685d20088b",
+    "token_count": 1754,
+    "url": "./analysis-candidates-v4/openiti_c0c977529fad6e70f1cb7668.json.gz",
+    "candidate_sha256": "c00f659caf9f33280ea53e04cb04fbe6bae36b444f5e1de6bf7805a26c0e83e3",
+    "provenance": "AAW2 v4 Phase I native token-specific candidates",
+    "counts": {
+      "tokens": 1754,
+      "with_candidates": 1731,
+      "with_alternatives": 1636,
+      "context_selected": 1731
+    }
+  },
+  "evidence": {
+    "batch": [
+      "L21.1"
+    ],
+    "checked_new": 1754,
+    "checked_pages": [
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166
+    ],
+    "printed_positions": 1754,
+    "witness_word_count": 1757,
+    "joined_positions": [],
+    "split_positions": [],
+    "digital_only": [],
+    "bracket_spans": [
+      [
+        147,
+        147
+      ],
+      [
+        323,
+        323
+      ],
+      [
+        429,
+        429
+      ],
+      [
+        436,
+        436
+      ],
+      [
+        973,
+        973
+      ]
+    ],
+    "reader_text_changed": false,
+    "title_page": 153,
+    "sections": [
+      [
+        1,
+        551
+      ],
+      [
+        552,
+        592
+      ],
+      [
+        593,
+        1147
+      ],
+      [
+        1148,
+        1417
+      ],
+      [
+        1418,
+        1657
+      ],
+      [
+        1658,
+        1754
+      ]
+    ],
+    "headings": [],
+    "unindexed_passages": [
+      {
+        "index": 60,
+        "source_line": 215,
+        "page_marker": "PageV04P166",
+        "heading": "فصل منه",
+        "text": "ms6"
+      }
+    ],
+    "print_variants": [
+      432,
+      565,
+      615,
+      1495,
+      1527,
+      1684,
+      1740
+    ],
+    "provisional": [
+      80,
+      700,
+      1611
+    ],
+    "insert_after": [
+      565
+    ],
+    "print_only_words": 3,
+    "bracketed": [
+      147,
+      323,
+      429,
+      436,
+      973
+    ],
+    "printed_notes": 28,
+    "apparatus_links": 30,
+    "reference_scope": "All positions have print pages. Line numbers are partial. These are body lines counted from 1, excluding titles, section headings and footnotes. Unavailable line numbers are blank. Groups in the page view follow the digital paragraphs except on page 160, which follows the print lines.",
+    "collation_scope": "Word forms and boundaries. The final hamza at 615 is a preferred representation. Ordinary final yāʾ dotting, punctuation and vocalization are excluded.",
+    "review_method": "The six sections were collated with the volume IV scans. The publication register was rebuilt in a second pass over the pinned sources. Summary counts describe that pass."
+  },
+  "quran": {
+    "metadata": {
+      "ids": [
+        3096,
+        3097,
+        1969,
+        986
+      ],
+      "sha": "cc58dc5b2f8bf95465ac212ead76d136106b3865",
+      "v": {
+        "source_sha256": "1cc5a75239875040b644a6a3be7ce9edc22ceb894cb2fa4729ef2641a337c913",
+        "token_count": 77797,
+        "selected_count": 77209,
+        "file": "openiti_7aa5668ae4b76417864ba51f.json.gz",
+        "sha256": "4ac78def55e3cee61cfdb207bfbf7ec347828ceae7358c0531bd9c9354fcd36d"
+      },
+      "id": "openiti_7aa5668ae4b76417864ba51f",
+      "blobs": [
+        [
+          3072,
+          "ea59fd3bb5ccd25070431d84c7c16da48978c8f2"
+        ],
+        [
+          1952,
+          "720c5c5f28164869b20fa23a79d17d854c2564b6"
+        ],
+        [
+          960,
+          "8f966ed91fa46dae33d5edd1f678a2424fae2415"
+        ]
+      ]
+    },
+    "layer": "4.0-phase1+L02.24",
+    "source_version": "0001Quran.Mushaf.QuranAnalysis001-ara1.mARkdown",
+    "scope": "Three quotations spanning four verses. Hārūn’s reference to 51:41 is editorial and counted separately.",
+    "comparisons": "NFC-normalized lemma, root and POS compared with the selected Muṣḥaf analysis."
+  },
+  "reader_uncompressed": "1ccc781baf38cbbdf5250e7014048cd3fa1634384c9c639d83d3c62cfee73cc0",
+  "audit_uncompressed": "3541f53c1a924692a1896fa2f5ce8c391f060b4ec414ca59386e1532b248d024"
+}
