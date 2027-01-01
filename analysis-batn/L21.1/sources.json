@@ -160,6 +160,7 @@
       166
     ],
     "printed_positions": 1754,
+    "print_lines": 192,
     "witness_word_count": 1757,
     "joined_positions": [],
     "split_positions": [],
@@ -251,9 +252,9 @@
     ],
     "printed_notes": 28,
     "apparatus_links": 30,
-    "reference_scope": "All positions have print pages. Line numbers are partial. These are body lines counted from 1, excluding titles, section headings and footnotes. Unavailable line numbers are blank. Groups in the page view follow the digital paragraphs except on page 160, which follows the print lines.",
+    "reference_scope": "All body lines counted from 1 on each page. Titles, section headings and footnotes are excluded. Blank print lines mark digital-only material. Page links on these rows point to the site of the repetition.",
     "collation_scope": "Word forms and boundaries. The final hamza at 615 is a preferred representation. Ordinary final yāʾ dotting, punctuation and vocalization are excluded.",
-    "review_method": "The six sections were collated with the volume IV scans. The publication register was rebuilt in a second pass over the pinned sources. Summary counts describe that pass."
+    "review_method": "All six excerpts now have line references. Line 2 replaces the original line 1 reference at 429. Analysis decisions and source identifiers are unchanged."
   },
   "quran": {
     "metadata": {
@@ -292,6 +293,7 @@
     "scope": "Three quotations spanning four verses. Hārūn’s reference to 51:41 is editorial and counted separately.",
     "comparisons": "NFC-normalized lemma, root and POS compared with the selected Muṣḥaf analysis."
   },
-  "reader_uncompressed": "1ccc781baf38cbbdf5250e7014048cd3fa1634384c9c639d83d3c62cfee73cc0",
-  "audit_uncompressed": "3541f53c1a924692a1896fa2f5ce8c391f060b4ec414ca59386e1532b248d024"
+  "line_index_revision": "8bd1bc0d8b37e8057a5593133714d13f7e1cfc48",
+  "reader_uncompressed": "96d0337486e151237a4bf3495862f0831b9d31168926a21afdd21083d0c4efe9",
+  "audit_uncompressed": "d22ecbefa449ca1f980b7d4f50b0b061917078a214e3e9371080289df64e2569"
 }

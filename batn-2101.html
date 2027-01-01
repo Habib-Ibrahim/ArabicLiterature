@@ -29,7 +29,7 @@ async function getAudit(){
  const r=await fetch('./analysis-batn/L21.1/audit.json.gz');if(!r.ok)throw Error('fetch');
  let a=new Uint8Array(await r.arrayBuffer());
  if(a[0]===31&&a[1]===139)a=new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
- if(Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')!=='3541f53c1a924692a1896fa2f5ce8c391f060b4ec414ca59386e1532b248d024')throw Error('audit digest');
+ if(Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('')!=='d22ecbefa449ca1f980b7d4f50b0b061917078a214e3e9371080289df64e2569')throw Error('audit digest');
  return JSON.parse(new TextDecoder().decode(a))
 }</script><script>"use strict";
 const $=id=>document.getElementById(id);
@@ -124,7 +124,7 @@ function para(item){
 function linePage(pg){
  const ns=byPage.get(pg),hits=new Set(D.words.map((_,i)=>i+1).filter(choose));
  let out='<article class="lines"><div class="row spread"><h2>ص '+num(pg)+'</h2>'+ext(D.pdf+'#page='+(pg+D.offset),'صورة الصفحة')+'</div>';
- out+='<p class="tiny muted">'+(pg===160?'أرقام الأسطر للمتن، دون العناوين والحواشي.':'عُرضت كلمات الصفحة في فقرات النصّ الرقميّ. الأرقام تدلّ على مواضع الكلمات في السجلّ.')+' المعقوفان من الطبعة، واللون الذهبي للفروق والخطّ المنقّط لمواضع المراجعة. اضغط على كلمة لفتح تحليلها.</p>';
+ out+='<p class="tiny muted">الأرقام لأسطر المتن دون العناوين والحواشي. المعقوفان من الطبعة، واللون الذهبي للفروق والخطّ المنقّط لمواضع المراجعة. اضغط على كلمة لفتح تحليلها.</p>';
  for(const [ln,ids] of ns){
   const heading=D.sections.find(x=>x.start===ids[0]);
   if(heading)out+='<h3 class="section-title">'+num(D.sections.indexOf(heading)+1)+' · '+esc(heading.title)+'</h3>';
@@ -133,7 +133,7 @@ function linePage(pg){
    const css=[v?'variantWord':'',D.stats.priority.includes(n)?'inDoubt':'',(q||filter)&&hits.has(n)?'hit':''].join(' ');
    return (n===773?'<span class="hemistich" aria-label="فاصل الشطرين"> ⁕ </span>':'')+'<button class="'+css+'" data-word="'+n+'" title="#'+n+' · '+esc(D.words[n-1][0])+'">'+esc(text)+'</button>'+(v?.action==='insert'?'<span class="variantWord printOnly" title="الطبع وحده · افتح تحليل درك"> '+esc(v.printed)+'</span>':'');
   });
-  out+='<div class="bodyLine"><span class="muted">'+(pg===160?num(ln):num(ids[0]))+'</span><div class="text">'+words.join(' ')+'</div></div>';
+  out+='<div class="bodyLine"><span class="muted">'+(num(ln))+'</span><div class="text">'+words.join(' ')+'</div></div>';
  }
  return out+'</article>'
 }
@@ -259,11 +259,11 @@ function init(d){
  D=d;G=false;let st=D.stats;view='review';
  D.words.forEach(([,p,pg],i)=>{
   let n=i+1;if(D.rows[n].s==='extra')return;
-  const ln=pg===160?D.line_map[n]:D.words[n-1][1]+1;if(!byPage.has(pg))byPage.set(pg,new Map());
+  const ln=D.line_map[n];if(!byPage.has(pg))byPage.set(pg,new Map());
   const m=byPage.get(pg);if(!m.has(ln))m.set(ln,[]);m.get(ln).push(n)
  });
  const common={gaps:'فراغات التحليل · '+num(st.phase_gaps),older:'الفراغات القديمة · '+num(st.older_gaps),notes:'القراءات',changes:'تعديلات التحليل',text:'النص الكامل',mine:'قراراتي'};
- const list={lines:'صفحات الطبعة',print:'فروق النصّ · '+num(st.difference_events),priority:'للنظر · '+num(st.priority.length),contrasts:'موازنات · '+num(st.contrasts),apparatus:'إحالات الحواشي · '+num(st.apparatus),parallels:'مقاطع الآيات · '+num(st.parallel_examples),qwords:'كلمات الشواهد · '+num(st.quran_words),bracketed:'بين معقوفين · '+num(st.bracketed.length),lam:'مواضع لم · '+num(D.lam.length)};
+ const list={lines:'أسطر الطبعة · '+num(st.print_lines),print:'فروق النصّ · '+num(st.difference_events),priority:'للنظر · '+num(st.priority.length),contrasts:'موازنات · '+num(st.contrasts),apparatus:'إحالات الحواشي · '+num(st.apparatus),parallels:'مقاطع الآيات · '+num(st.parallel_examples),qwords:'كلمات الشواهد · '+num(st.quran_words),bracketed:'بين معقوفين · '+num(st.bracketed.length),lam:'مواضع لم · '+num(D.lam.length)};
  fields={review:'السجل الكامل',...list,...common,...freshTopics};
  if(Object.hasOwn(fields,params.get('view')))view=params.get('view');if(['all','prefix'].includes(params.get('view')))view='review';
  let n=Number(params.get('token'));token=Number.isInteger(n)&&n>=1&&n<=D.words.length?n:0;
@@ -274,7 +274,7 @@ function init(d){
  $('title').textContent=D.name;document.title=D.name+' · '+D.release;$('ver').textContent=D.release;
  const base='https://habib-ibrahim.github.io/ArabicLiterature/';$('other').href=base+'balagha-2001.html';
  $('other').textContent='البلاغة والإيجاز ←';
- $('stat').textContent=num(st.words)+' موضعًا · '+num(st.print_pages)+' صفحة · ثلاثة مواضع للنظر';
+ $('stat').textContent=num(st.words)+' موضعًا · '+num(st.print_pages)+' صفحة · '+num(st.print_lines)+' سطرًا · '+num(st.priority.length)+' للمراجعة';
  $('lead').textContent='قوبلت الفصول الستّة بطبعة هارون، ج ٤، ص ١٥٥–١٦٦. أُبقي '+num(st.states.keep)+' تحليلًا، واقتُرح تعديل '+num(st.states.revise)+' تحليلًا، وسُدّ '+num(st.states.supply)+' فراغًا. في ص ١٥٩ سقطت من النصّ الرقميّ «ولا مع الاعترام» بين «دَرَك» و«فَلَج». افتح «دَرَك» لرؤية تحليل الكلمات الثلاث.';
  $('shortcuts').innerHTML=navbtn(432,'الجهة')+navbtn(565,'دَرَك')+navbtn(684,'خُمْصانة')+navbtn(1206,'بَطَنَ')+navbtn(1495,'نفيسًا')+navbtn(1556,'أوكتا');
  $('collTitle').textContent='فروق النصّ الرقميّ عن طبعة هارون · '+num(st.difference_events);
@@ -287,7 +287,7 @@ function init(d){
  }).join('');
  if(view==='print'&&!token)$('witness').open=true;
  $('ref').textContent=D.cite;$('ref').dir=G?'ltr':'rtl';
- $('route').innerHTML=[ext(D.pdf+'#page='+D.words[0][2],'الطبعة المصوّرة'),ext(D.origin,'نسخة OpenITI'),ext('https://github.com/Habib-Ibrahim/ArabicLiterature/tree/main/'+D.directory,'ملفات التدقيق'),ext(base+D.directory+'/review.csv','السجلّ الكامل CSV'),ext(base+D.directory+'/print-only.csv','زيادات الطبع CSV'),ext(base+D.directory+'/quran-words.csv','كلمات الشواهد CSV'),ext(base+D.directory+'/contrasts.csv','الموازنات CSV'),ext(base+D.directory+'/apparatus.csv','حواشي الطبعة CSV'),ext(base+D.directory+'/'+'Batn'+'-Audit-'+D.release+'.zip','نسخة بلا اتصال'),ext(D.pdf+'#page=153','صفحة العنوان')].join(' · ');
+ $('route').innerHTML=[ext(D.pdf+'#page='+D.words[0][2],'الطبعة المصوّرة'),ext(D.origin,'نسخة OpenITI'),ext('https://github.com/Habib-Ibrahim/ArabicLiterature/tree/main/'+D.directory,'ملفات التدقيق'),ext(base+D.directory+'/review.csv','السجلّ الكامل CSV'),ext(base+D.directory+'/print-lines.csv','فهرس الأسطر CSV'),ext(base+D.directory+'/print-only.csv','زيادات الطبع CSV'),ext(base+D.directory+'/quran-words.csv','كلمات الشواهد CSV'),ext(base+D.directory+'/contrasts.csv','الموازنات CSV'),ext(base+D.directory+'/apparatus.csv','حواشي الطبعة CSV'),ext(base+D.directory+'/'+'Batn'+'-Audit-'+D.release+'.zip','نسخة بلا اتصال'),ext(D.pdf+'#page=153','صفحة العنوان')].join(' · ');
  $('state').innerHTML=pick({'':'كل الحالات',...Object.fromEntries(Object.keys(st.states).map(k=>[k,states[k]])),tags:'الوسم أو التقسيم · '+num(st.revision_types.tags),lexical:'المدخل أو الجذر · '+num(st.revision_types.lexical),wasl:'همزة الوصل · '+num(st.revision_types.wasl||0)},'');
  $('folio').innerHTML='<option value="">كل الصفحات</option>'+[...new Set(D.words.map(x=>x[2]))].map(f=>'<option value="'+f+'">ص '+num(f)+'</option>').join('');
  printList(!!token);

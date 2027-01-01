@@ -81,7 +81,31 @@ assert all(R[n]['candidate']=='empty' for n in gaps)
 assert [n for s,t in source['evidence']['sections']for n in range(s,t+1)]==list(R)
 assert [(d['start'],d['end'])for d in D['sections']]==[(1,551),(552,592),(593,1147),(1148,1417),(1418,1657),(1658,1754)]
 assert Counter(e['revision'] for e in R.values()if e['s']=='revise')==stats['revision_types']
-assert len(D['line_map'])==stats['documented_line_positions']==136
+assert len(D['line_map'])==stats['documented_line_positions']==1754
+L=rows('print-lines.csv')
+assert len(L)==stats['print_lines']==source['evidence']['print_lines']==192
+printed=[int(v)for t in L for v in t['reader_ordinals'].split()]
+assert printed==[i for i in R if i not in stats['digital_only']]
+assert len(printed)==stats['documented_line_positions']
+assert sum(int(t['print_words'])for t in L)==stats['witness_word_count']
+assert [int(t['line'])for t in L if t['page']=='158'][1]==2 and D['line_map']['429']==2
+for page in source['evidence']['checked_pages']:
+ lines=[t for t in L if int(t['page'])==page]
+ assert [int(t['line'])for t in lines]==list(range(1,len(lines)+1))
+ for row in lines:
+  ids=list(map(int,row['reader_ordinals'].split()))
+  assert ids[0]==int(row['start']) and ids[-1]==int(row['end']) and len(ids)==int(row['reader_words'])
+  assert all(D['line_map'][str(i)]==int(row['line']) and W[i-1][2]==page for i in ids)
+  assert len(row['normalized_line'].split())==int(row['print_words'])
+  tokens=[]
+  for i in ids:
+   v=D['collation'].get(str(i),{})
+   token=W[i-1][0]
+   if i in stats['bracketed']:token='['+token+']'
+   if v.get('action')=='insert':token+=' '+v['printed']
+   elif v:token=v['printed']
+   tokens.append(token)
+  assert row['normalized_line']==' '.join(tokens)
 for n,e in R.items():
  z=e['z']
  assert len(z)==3 and len(set(t.count('@') for t in z))==1 and set(z[2].split('@'))<=D['labels'].keys()
@@ -173,4 +197,4 @@ with ZipFile(root/(name+'.zip'))as z:
  body=z.read(name+'.html')
  assert gzip.decompress((root/'audit.json.gz').read_bytes()) in body
 if len(sys.argv)>1:assert sha(Path(sys.argv[1]).read_bytes())==source['pdf_sha256']
-print(D['release'],'OK',len(R),'positions,',len(pages),'pages,',len(gaps),'gaps,',len(ords('priority')),'for review')
+print(D['release'],'OK',len(R),'positions,',len(pages),'pages,',len(L),'lines,',len(gaps),'gaps,',len(ords('priority')),'for review')

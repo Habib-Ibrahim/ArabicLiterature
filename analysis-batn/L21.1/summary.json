@@ -54,7 +54,7 @@
   "scan_checked": 1754,
   "scan_pending": 0,
   "print_pages": 12,
-  "documented_line_positions": 136,
+  "documented_line_positions": 1754,
   "revised_positions": [],
   "witness_comparisons": 7,
   "print_references": 1754,
@@ -174,5 +174,7 @@
       ],
       "anchors": 0
     }
-  }
+  },
+  "print_lines": 192,
+  "digital_only": []
 }
